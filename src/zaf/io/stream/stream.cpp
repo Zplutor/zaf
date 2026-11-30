@@ -126,7 +126,7 @@ std::size_t Stream::Write(const void* data, std::size_t size) {
 
 const std::byte* Stream::UnderlyingBuffer() const noexcept {
 
-    auto memory_stream = Ptr().Query<IMemoryStream>(IID_IMemoryStream);
+    auto memory_stream = Ptr().TryQuery<IMemoryStream>(IID_IMemoryStream);
     if (memory_stream) {
         return memory_stream->GetMemory();
     }

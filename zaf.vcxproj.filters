@@ -226,9 +226,6 @@
     <Filter Include="zaf\graphic\internal">
       <UniqueIdentifier>{91286bba-edd5-4f62-8306-c441a40848c4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zaf\core\event\internal">
-      <UniqueIdentifier>{8ea3f090-4889-4397-a315-05465eed3c47}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\zaf\application.cpp">
@@ -3324,9 +3321,6 @@
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\canvas\draw_image_options.h">
       <Filter>zaf\graphic\canvas</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\core\event\event_store.h">
-      <Filter>zaf\core\event</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

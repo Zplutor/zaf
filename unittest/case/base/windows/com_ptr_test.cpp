@@ -108,7 +108,7 @@ TEST(COMPtrTest, CopyConstruction) {
         zaf::COMPtr<BaseObject> object(new BaseObject());
         zaf::COMPtr<BaseObject> copy_object(object);
 
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object.Inner(), copy_object.Inner());
         ASSERT_EQ(object.Inner()->ReferenceCount(), 2);
     }
@@ -118,15 +118,15 @@ TEST(COMPtrTest, CopyConstruction) {
         zaf::COMPtr<BaseObject> object;
         zaf::COMPtr<BaseObject> copy_object(object);
 
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_FALSE(copy_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_FALSE(copy_object);
     }
 
     //Copy construct from valid derived COMPtr.
     {
         zaf::COMPtr<DerivedObject> derived_object(new DerivedObject());
         zaf::COMPtr<BaseObject> base_object(derived_object);
-        ASSERT_TRUE(base_object.IsValid());
+        ASSERT_TRUE(base_object);
         ASSERT_EQ(base_object.Inner(), derived_object.Inner());
         ASSERT_EQ(base_object->ReferenceCount(), 2);
     }
@@ -135,8 +135,8 @@ TEST(COMPtrTest, CopyConstruction) {
     {
         zaf::COMPtr<DerivedObject> derived_object;
         zaf::COMPtr<BaseObject> base_object(derived_object);
-        ASSERT_FALSE(derived_object.IsValid());
-        ASSERT_FALSE(base_object.IsValid());
+        ASSERT_FALSE(derived_object);
+        ASSERT_FALSE(base_object);
     }
 
     //Implicit convert from derived COMPtr.
@@ -166,7 +166,7 @@ TEST(COMPtrTest, CopyAssignment) {
         other_object = object;
 
         ASSERT_TRUE(*is_deleted);
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object.Inner(), other_object.Inner());
         ASSERT_EQ(object.Inner()->ReferenceCount(), 2);
     }
@@ -177,8 +177,8 @@ TEST(COMPtrTest, CopyAssignment) {
         zaf::COMPtr<BaseObject> other_object;
         other_object = object;
 
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_FALSE(other_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_FALSE(other_object);
     }
 
     //Copy assign from valid derived COMPtr.
@@ -189,7 +189,7 @@ TEST(COMPtrTest, CopyAssignment) {
         base_object = derived_object;
 
         ASSERT_TRUE(*is_deleted);
-        ASSERT_TRUE(base_object.IsValid());
+        ASSERT_TRUE(base_object);
         ASSERT_EQ(base_object.Inner(), derived_object.Inner());
         ASSERT_EQ(base_object->ReferenceCount(), 2);
     }
@@ -200,15 +200,15 @@ TEST(COMPtrTest, CopyAssignment) {
         zaf::COMPtr<BaseObject> base_object;
         base_object = derived_object;
 
-        ASSERT_FALSE(derived_object.IsValid());
-        ASSERT_FALSE(base_object.IsValid());
+        ASSERT_FALSE(derived_object);
+        ASSERT_FALSE(base_object);
     }
 
     //Self copy assignment.
     {
         zaf::COMPtr<BaseObject> object{ new BaseObject() };
         object = object;
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object->ReferenceCount(), 1);
     }
 
@@ -218,10 +218,10 @@ TEST(COMPtrTest, CopyAssignment) {
         zaf::COMPtr<BaseObject> base_object{ derived_object };
 
         base_object = derived_object;
-        ASSERT_TRUE(base_object.IsValid());
+        ASSERT_TRUE(base_object);
         ASSERT_EQ(base_object->ReferenceCount(), 2);
 
-        ASSERT_TRUE(derived_object.IsValid());
+        ASSERT_TRUE(derived_object);
         ASSERT_EQ(derived_object->ReferenceCount(), 2);
     }
 }
@@ -236,8 +236,8 @@ TEST(COMPtrTest, MoveConstruction) {
         zaf::COMPtr<BaseObject> other_object(std::move(object));
 
         ASSERT_FALSE(*is_deleted);
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_TRUE(other_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_TRUE(other_object);
         ASSERT_EQ(other_object.Inner()->ReferenceCount(), 1);
     }
 
@@ -246,8 +246,8 @@ TEST(COMPtrTest, MoveConstruction) {
         zaf::COMPtr<BaseObject> object;
         zaf::COMPtr<BaseObject> other_object(std::move(object));
 
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_FALSE(other_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_FALSE(other_object);
     }
 
     //Move construct from valid derived object.
@@ -257,8 +257,8 @@ TEST(COMPtrTest, MoveConstruction) {
         zaf::COMPtr<BaseObject> base_object(std::move(derived_object));
 
         ASSERT_FALSE(*is_deleted);
-        ASSERT_FALSE(derived_object.IsValid());
-        ASSERT_TRUE(base_object.IsValid());
+        ASSERT_FALSE(derived_object);
+        ASSERT_TRUE(base_object);
         ASSERT_EQ(base_object.Inner()->ReferenceCount(), 1);
     }
 
@@ -267,8 +267,8 @@ TEST(COMPtrTest, MoveConstruction) {
         zaf::COMPtr<DerivedObject> derived_object;
         zaf::COMPtr<BaseObject> base_object(std::move(derived_object));
 
-        ASSERT_FALSE(derived_object.IsValid());
-        ASSERT_FALSE(base_object.IsValid());
+        ASSERT_FALSE(derived_object);
+        ASSERT_FALSE(base_object);
     }
 }
 
@@ -283,8 +283,8 @@ TEST(COMPtrTest, MoveAssignment) {
         other_object = std::move(object);
 
         ASSERT_TRUE(*is_deleted);
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_TRUE(other_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_TRUE(other_object);
         ASSERT_EQ(other_object.Inner()->ReferenceCount(), 1);
     }
 
@@ -294,8 +294,8 @@ TEST(COMPtrTest, MoveAssignment) {
         zaf::COMPtr<BaseObject> other_object;
         other_object = std::move(object);
 
-        ASSERT_FALSE(object.IsValid());
-        ASSERT_FALSE(other_object.IsValid());
+        ASSERT_FALSE(object);
+        ASSERT_FALSE(other_object);
     }
 
     //Move assign from valid derived object.
@@ -306,8 +306,8 @@ TEST(COMPtrTest, MoveAssignment) {
         base = std::move(derived);
 
         ASSERT_TRUE(*is_deleted);
-        ASSERT_FALSE(derived.IsValid());
-        ASSERT_TRUE(base.IsValid());
+        ASSERT_FALSE(derived);
+        ASSERT_TRUE(base);
         ASSERT_EQ(base->ReferenceCount(), 1);
     }
 
@@ -317,15 +317,15 @@ TEST(COMPtrTest, MoveAssignment) {
         zaf::COMPtr<BaseObject> base;
         base = std::move(derived);
 
-        ASSERT_FALSE(derived.IsValid());
-        ASSERT_FALSE(base.IsValid());
+        ASSERT_FALSE(derived);
+        ASSERT_FALSE(base);
     }
 
     //Self move assignment.
     {
         zaf::COMPtr<BaseObject> object{ new BaseObject() };
         object = std::move(object);
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object->ReferenceCount(), 1);
     }
 
@@ -335,10 +335,10 @@ TEST(COMPtrTest, MoveAssignment) {
         zaf::COMPtr<BaseObject> base_object{ derived_object };
 
         base_object = std::move(derived_object);
-        ASSERT_TRUE(base_object.IsValid());
+        ASSERT_TRUE(base_object);
         ASSERT_EQ(base_object->ReferenceCount(), 1);
 
-        ASSERT_FALSE(derived_object.IsValid());
+        ASSERT_FALSE(derived_object);
     }
 }
 
@@ -385,12 +385,12 @@ TEST(COMPtrTest, IsValid) {
 
     {
         zaf::COMPtr<BaseObject> object;
-        ASSERT_FALSE(object.IsValid());
+        ASSERT_FALSE(object);
     }
 
     {
         zaf::COMPtr<BaseObject> object(new BaseObject());
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
     }
 }
 
@@ -400,13 +400,13 @@ TEST(COMPtrTest, Reset) {
     {
         zaf::COMPtr<BaseObject> object;
         object.Reset();
-        ASSERT_FALSE(object.IsValid());
+        ASSERT_FALSE(object);
     }
 
     {
         zaf::COMPtr<BaseObject> object;
         object.Reset(new BaseObject());
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object->ReferenceCount(), 1);
     }
 
@@ -414,7 +414,7 @@ TEST(COMPtrTest, Reset) {
         zaf::COMPtr<BaseObject> object{ new BaseObject() };
         auto is_deleted = object->IsDeleted();
         object.Reset();
-        ASSERT_FALSE(object.IsValid());
+        ASSERT_FALSE(object);
         ASSERT_TRUE(*is_deleted);
     }
 
@@ -423,7 +423,7 @@ TEST(COMPtrTest, Reset) {
         zaf::COMPtr<BaseObject> object{ new BaseObject() };
         object.Reset(object.Inner());
 
-        ASSERT_TRUE(object.IsValid());
+        ASSERT_TRUE(object);
         ASSERT_EQ(object->ReferenceCount(), 1);
     }
 }
@@ -437,7 +437,7 @@ TEST(COMPtrTest, ResetAsVoid) {
     HRESULT hresult = object->QueryInterface(IID_IUnknown, unknown.ResetAsVoid());
 
     ASSERT_EQ(hresult, S_OK);
-    ASSERT_TRUE(unknown.IsValid());
+    ASSERT_TRUE(unknown);
     ASSERT_EQ(object.Inner(), unknown.Inner());
     ASSERT_EQ(object->ReferenceCount(), 2);
 }
@@ -450,41 +450,41 @@ TEST(COMObjecTest, OperatorArrow) {
 }
 
 
-TEST(COMPtrTest, Query) {
+TEST(COMPtrTest, TryQuery) {
 
     zaf::COMPtr<BaseObject> object(new BaseObject());
 
     {
-        auto unknown = object.Query<IUnknown>();
-        ASSERT_TRUE(unknown.IsValid());
+        auto unknown = object.TryQuery<IUnknown>();
+        ASSERT_TRUE(unknown);
         ASSERT_EQ(object.Inner(), unknown.Inner());
 
-        auto ole_object = object.Query<IOleObject>();
-        ASSERT_FALSE(ole_object.IsValid());
+        auto ole_object = object.TryQuery<IOleObject>();
+        ASSERT_FALSE(ole_object);
     }
 
     {
-        auto unknown = object.Query<IUnknown>(IID_IUnknown);
-        ASSERT_TRUE(unknown.IsValid());
+        auto unknown = object.TryQuery<IUnknown>(IID_IUnknown);
+        ASSERT_TRUE(unknown);
         ASSERT_EQ(object.Inner(), unknown.Inner());
 
-        auto ole_object = object.Query<IOleObject>(IID_IOleObject);
-        ASSERT_FALSE(ole_object.IsValid());
+        auto ole_object = object.TryQuery<IOleObject>(IID_IOleObject);
+        ASSERT_FALSE(ole_object);
     }
 }
 
 
-TEST(COMPtrTest, ToCOMPtr) {
+TEST(COMPtrTest, AdoptCOMPtr) {
 
     {
         auto ptr = new BaseObject();
-        auto com_ptr = zaf::ToCOMPtr(ptr);
+        auto com_ptr = zaf::AdoptCOMPtr(ptr);
         ASSERT_EQ(com_ptr->ReferenceCount(), 1);
     }
 
     {
         auto ptr = new BaseObject();
-        auto com_ptr = zaf::ToCOMPtrNotOwn(ptr);
+        auto com_ptr = zaf::RetainCOMPtr(ptr);
         ASSERT_EQ(com_ptr->ReferenceCount(), 2);
         ptr->Release();
     }

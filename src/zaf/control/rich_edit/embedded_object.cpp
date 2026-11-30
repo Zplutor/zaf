@@ -12,7 +12,7 @@ Point GetObjectPositionInScreenInPixels(
     const OLEInterface& ole_interface, 
     std::size_t char_index) {
 
-    auto text_document = ole_interface.Ptr().Query<ITextDocument>();
+    auto text_document = ole_interface.Ptr().TryQuery<ITextDocument>();
     if (!text_document) {
         return {};
     }
@@ -39,7 +39,7 @@ Point GetObjectPositionInScreenInPixels(
 std::shared_ptr<EmbeddedObject> EmbeddedObject::TryFromCOMPtr(
     const COMPtr<IUnknown>& ptr) noexcept {
 
-    auto ole_object_impl = ptr.Query<internal::OLEObjectImpl>(internal::IID_OLEObjectImpl);
+    auto ole_object_impl = ptr.TryQuery<internal::OLEObjectImpl>(internal::IID_OLEObjectImpl);
     if (ole_object_impl) {
         return ole_object_impl->EmbeddedObject();
     }

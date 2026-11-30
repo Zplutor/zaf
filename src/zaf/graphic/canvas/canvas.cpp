@@ -463,7 +463,7 @@ d2d::Geometry Canvas::ExtractSnappedGeometry(const d2d::Geometry& geometry) cons
     // So we need to extract the inner geometry from the wrapper object.
 
     auto snapped_path_geometry = 
-        geometry.Ptr().Query<internal::SnappedPathGeometry>(internal::IID_SnappedPathGeometry);
+        geometry.Ptr().TryQuery<internal::SnappedPathGeometry>(internal::IID_SnappedPathGeometry);
 
     if (snapped_path_geometry) {
         return d2d::Geometry{ snapped_path_geometry->Inner() };

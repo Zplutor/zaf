@@ -264,7 +264,7 @@ void RichEdit::PaintEmbeddedObjects(Canvas& canvas, const zaf::Rect& dirty_rect)
             return;
         }
 
-        auto text_document = ole_interface.Ptr().Query<ITextDocument>();
+        auto text_document = ole_interface.Ptr().TryQuery<ITextDocument>();
         if (!text_document) {
             return;
         }
@@ -480,7 +480,7 @@ std::wstring RichEdit::GetTextInRange(const Range& range) const {
     //EM_RANGETEXT returns inconsistent string with other text getting methods, like WCH_EMBEDDING
     //chars will be replaced to spaces. So we use ITextDocument instead.
 
-    auto text_document = this->GetOLEInterface().Ptr().Query<ITextDocument>();
+    auto text_document = this->GetOLEInterface().Ptr().TryQuery<ITextDocument>();
     if (!text_document) {
         return {};
     }
