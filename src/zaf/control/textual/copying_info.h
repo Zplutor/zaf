@@ -5,7 +5,7 @@
     Defines the zaf::textual::CopyingInfo class.
 */
 
-#include <zaf/base/event/event_info.h>
+#include <zaf/core/event/event_info.h>
 #include <zaf/base/range.h>
 #include <zaf/clipboard/data_object.h>
 

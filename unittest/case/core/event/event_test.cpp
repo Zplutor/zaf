@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <zaf/application.h>
-#include <zaf/base/event/event.h>
+#include <zaf/core/event/event.h>
 
 static_assert(!std::is_copy_constructible_v<zaf::Event<int>>);
 static_assert(!std::is_copy_assignable_v<zaf::Event<int>>);

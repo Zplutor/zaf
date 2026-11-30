@@ -1,7 +1,7 @@
 #pragma once
 
 #include <optional>
-#include <zaf/base/event/event_info.h>
+#include <zaf/core/event/event_info.h>
 #include <zaf/window/message/message.h>
 
 namespace zaf {

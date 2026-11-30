@@ -73,7 +73,7 @@
     <Filter Include="case\base\windows\registry">
       <UniqueIdentifier>{4881bfee-e85d-406f-8253-0cc407f40937}</UniqueIdentifier>
     </Filter>
-    <Filter Include="case\base\event">
+    <Filter Include="case\core\event">
       <UniqueIdentifier>{2fe45b27-03ba-4754-8874-4abfe4107a6f}</UniqueIdentifier>
     </Filter>
     <Filter Include="case\clipboard">
@@ -409,8 +409,8 @@
     <ClCompile Include="unittest\case\control\rich_edit_test.cpp">
       <Filter>case\control</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\event\event_test.cpp">
-      <Filter>case\base\event</Filter>
+    <ClCompile Include="unittest\case\core\event\event_test.cpp">
+      <Filter>case\core\event</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\windows\global_mem_test.cpp">
       <Filter>case\base\windows</Filter>

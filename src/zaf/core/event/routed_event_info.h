@@ -1,26 +1,27 @@
 #pragma once
 
-#include <zaf/base/event/event_info.h>
+#include <zaf/core/event/event_info.h>
 
 namespace zaf {
 
 class RoutedEventSharedState {
 public:
-    explicit RoutedEventSharedState(const std::shared_ptr<Object>& source) : source_(source) {
+    explicit RoutedEventSharedState(std::shared_ptr<Object> source) noexcept : 
+        source_(std::move(source)) {
 
     }
 
     virtual ~RoutedEventSharedState() = default;
 
-    const std::shared_ptr<Object>& Source() const {
+    const std::shared_ptr<Object>& Source() const noexcept {
         return source_;
     }
 
-    bool IsHandled() const {
+    bool IsHandled() const noexcept {
         return is_handled_;
     }
 
-    void MarkAsHandled() {
+    void MarkAsHandled() noexcept {
         is_handled_ = true;
     }
 
@@ -33,24 +34,24 @@ private:
 class RoutedEventInfo : public EventInfo {
 public:
     RoutedEventInfo(
-        const std::shared_ptr<RoutedEventSharedState>& state,
-        const std::shared_ptr<Object>& sender) 
+        std::shared_ptr<RoutedEventSharedState> state,
+        std::shared_ptr<Object> sender) noexcept
         :
         EventInfo(state->Source()),
-        state_(state),
-        sender_(sender) {
+        state_(std::move(state)),
+        sender_(std::move(sender)) {
 
     }
 
-    const std::shared_ptr<Object>& Sender() const {
+    const std::shared_ptr<Object>& Sender() const noexcept {
         return sender_;
     }
 
-    bool IsHandled() const {
+    bool IsHandled() const noexcept {
         return state_->IsHandled();
     }
 
-    void MarkAsHandled() const {
+    void MarkAsHandled() const noexcept {
         state_->MarkAsHandled();
     }
 

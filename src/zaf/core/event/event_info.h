@@ -6,13 +6,13 @@ namespace zaf {
 
 class EventInfo {
 public:
-    explicit EventInfo(const std::shared_ptr<Object>& source) : source_(source) {
+    explicit EventInfo(std::shared_ptr<Object> source) noexcept : source_(std::move(source)) {
 
     }
 
     virtual ~EventInfo() = default;
 
-    const std::shared_ptr<Object>& Source() const {
+    const std::shared_ptr<Object>& Source() const noexcept {
         return source_;
     }
 

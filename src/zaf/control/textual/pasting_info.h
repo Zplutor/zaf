@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zaf/base/event/event_info.h>
+#include <zaf/core/event/event_info.h>
 #include <zaf/clipboard/data_object.h>
 
 namespace zaf {

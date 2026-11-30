@@ -109,7 +109,7 @@
     <Filter Include="zaf\control\property_grid">
       <UniqueIdentifier>{911b72c6-c587-4dca-a2fe-3c49df6ad566}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zaf\base\event">
+    <Filter Include="zaf\core\event">
       <UniqueIdentifier>{2ad894ba-24eb-46df-87df-a53de41e3a1c}</UniqueIdentifier>
     </Filter>
     <Filter Include="zaf\control\event">
@@ -225,6 +225,9 @@
     </Filter>
     <Filter Include="zaf\graphic\internal">
       <UniqueIdentifier>{91286bba-edd5-4f62-8306-c441a40848c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="zaf\core\event\internal">
+      <UniqueIdentifier>{8ea3f090-4889-4397-a315-05465eed3c47}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -2059,11 +2062,11 @@
     <ClInclude Include="src\zaf\control\property_grid\textual_control_config.h">
       <Filter>zaf\control\property_grid</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\event\event_info.h">
-      <Filter>zaf\base\event</Filter>
+    <ClInclude Include="src\zaf\core\event\event_info.h">
+      <Filter>zaf\core\event</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\event\routed_event_info.h">
-      <Filter>zaf\base\event</Filter>
+    <ClInclude Include="src\zaf\core\event\routed_event_info.h">
+      <Filter>zaf\core\event</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\event\double_click_info.h">
       <Filter>zaf\control\event</Filter>
@@ -2218,8 +2221,8 @@
     <ClInclude Include="src\zaf\control\rich_edit\object_info.h">
       <Filter>zaf\control\rich_edit</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\event\event.h">
-      <Filter>zaf\base\event</Filter>
+    <ClInclude Include="src\zaf\core\event\event.h">
+      <Filter>zaf\core\event</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\rich_edit\text_flag.h">
       <Filter>zaf\control\rich_edit</Filter>
@@ -3321,6 +3324,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\canvas\draw_image_options.h">
       <Filter>zaf\graphic\canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\core\event\event_store.h">
+      <Filter>zaf\core\event</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

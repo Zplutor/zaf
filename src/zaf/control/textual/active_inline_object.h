@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zaf/base/event/event.h>
+#include <zaf/core/event/event.h>
 #include <zaf/control/textual/inline_object.h>
 #include <zaf/control/textual/active_inline_object_events.h>
 

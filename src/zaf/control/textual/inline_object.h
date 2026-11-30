@@ -1,7 +1,7 @@
 #pragma once
 
 #include <optional>
-#include <zaf/base/event/event.h>
+#include <zaf/core/event/event.h>
 #include <zaf/base/non_copyable.h>
 #include <zaf/base/range.h>
 #include <zaf/control/textual/inline_object_events.h>
