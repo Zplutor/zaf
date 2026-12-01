@@ -347,20 +347,38 @@ TEST(COMPtrTest, OperatorBool) {
 
     {
         zaf::COMPtr<BaseObject> object;
-        bool has_value{};
-        if (object) {
-            has_value = true;
+        {
+            bool has_value{};
+            if (object) {
+                has_value = true;
+            }
+            ASSERT_FALSE(has_value);
         }
-        ASSERT_FALSE(has_value);
+        {
+            bool has_value{ true };
+            if (!object) {
+                has_value = false;
+            }
+            ASSERT_FALSE(has_value);
+        }
     }
 
     {
         zaf::COMPtr<BaseObject> object(new BaseObject());
-        bool has_value{};
-        if (object) {
-            has_value = true;
+        {
+            bool has_value{};
+            if (object) {
+                has_value = true;
+            }
+            ASSERT_TRUE(has_value);
         }
-        ASSERT_TRUE(has_value);
+        {
+            bool has_value{ true };
+            if (!object) {
+                has_value = false;
+            }
+            ASSERT_TRUE(has_value);
+        }
     }
 }
 
@@ -370,27 +388,99 @@ TEST(COMPtrTest, CompareWithNullptr) {
     {
         zaf::COMPtr<BaseObject> object;
         ASSERT_TRUE(object == nullptr);
+        ASSERT_TRUE(nullptr == object);
         ASSERT_FALSE(object != nullptr);
+        ASSERT_FALSE(nullptr != object);
     }
 
     {
         zaf::COMPtr<BaseObject> object(new BaseObject());
         ASSERT_FALSE(object == nullptr);
+        ASSERT_FALSE(nullptr == object);
         ASSERT_TRUE(object != nullptr);
+        ASSERT_TRUE(nullptr != object);
     }
 }
 
 
-TEST(COMPtrTest, IsValid) {
+TEST(COMPtrTest, CompareTwoPtrs) {
+
+    auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
+    auto com_ptr2 = zaf::MakeCOMPtr<BaseObject>();
+    bool is_less = com_ptr1.Inner() < com_ptr2.Inner();
+
+    // ==
+    ASSERT_TRUE(com_ptr1 == com_ptr1);
+    ASSERT_FALSE(com_ptr1 == com_ptr2);
+
+    // !=
+    ASSERT_FALSE(com_ptr1 != com_ptr1);
+    ASSERT_TRUE(com_ptr1 != com_ptr2);
+
+    // <
+    ASSERT_FALSE(com_ptr1 < com_ptr1);
+    if (is_less) {
+        ASSERT_TRUE(com_ptr1 < com_ptr2);
+        ASSERT_FALSE(com_ptr2 < com_ptr1);
+    }
+    else {
+        ASSERT_FALSE(com_ptr1 < com_ptr2);
+        ASSERT_TRUE(com_ptr2 < com_ptr1);
+    }
+
+    // <=
+    ASSERT_TRUE(com_ptr1 <= com_ptr1);
+    if (is_less) {
+        ASSERT_TRUE(com_ptr1 <= com_ptr2);
+        ASSERT_FALSE(com_ptr2 <= com_ptr1);
+    }
+    else {
+        ASSERT_FALSE(com_ptr1 <= com_ptr2);
+        ASSERT_TRUE(com_ptr2 <= com_ptr1);
+    }
+
+    // >
+    ASSERT_FALSE(com_ptr1 > com_ptr1);
+    if (is_less) {
+        ASSERT_FALSE(com_ptr1 > com_ptr2);
+        ASSERT_TRUE(com_ptr2 > com_ptr1);
+    }
+    else {
+        ASSERT_TRUE(com_ptr1 > com_ptr2);
+        ASSERT_FALSE(com_ptr2 > com_ptr1);
+    }
+
+    // >=
+    ASSERT_TRUE(com_ptr1 >= com_ptr1);
+    if (is_less) {
+        ASSERT_FALSE(com_ptr1 >= com_ptr2);
+        ASSERT_TRUE(com_ptr2 >= com_ptr1);
+    }
+    else {
+        ASSERT_TRUE(com_ptr1 >= com_ptr2);
+        ASSERT_FALSE(com_ptr2 >= com_ptr1);
+    }
+}
+
+
+TEST(COMPtrTest, Hash) {
 
     {
-        zaf::COMPtr<BaseObject> object;
-        ASSERT_FALSE(object);
+        zaf::COMPtr<BaseObject> null_ptr;
+        ASSERT_EQ(
+            std::hash<zaf::COMPtr<BaseObject>>()(null_ptr),
+            std::hash<BaseObject*>()(nullptr));
     }
 
     {
-        zaf::COMPtr<BaseObject> object(new BaseObject());
-        ASSERT_TRUE(object);
+        auto com_ptr = zaf::MakeCOMPtr<BaseObject>();
+        auto com_ptr_copy = com_ptr;
+        ASSERT_EQ(
+            std::hash<zaf::COMPtr<BaseObject>>()(com_ptr),
+            std::hash<zaf::COMPtr<BaseObject>>()(com_ptr_copy));
+        ASSERT_EQ(
+            std::hash<zaf::COMPtr<BaseObject>>()(com_ptr),
+            std::hash<BaseObject*>()(com_ptr.Inner()));
     }
 }
 
@@ -474,12 +564,48 @@ TEST(COMPtrTest, TryQuery) {
 }
 
 
+TEST(COMPtrTest, Query) {
+
+    zaf::COMPtr<BaseObject> object(new BaseObject());
+
+    {
+        auto unknown = object.Query<IUnknown>();
+        ASSERT_TRUE(unknown);
+        ASSERT_EQ(object.Inner(), unknown.Inner());
+
+        ASSERT_THROW(object.Query<IOleObject>(), zaf::COMError);
+    }
+
+    {
+        auto unknown = object.Query<IUnknown>(IID_IUnknown);
+        ASSERT_TRUE(unknown);
+        ASSERT_EQ(object.Inner(), unknown.Inner());
+
+        ASSERT_THROW(object.Query<IOleObject>(IID_IOleObject), zaf::COMError);
+    }
+}
+
+
 TEST(COMPtrTest, AdoptCOMPtr) {
+
+    {
+        auto com_ptr = zaf::AdoptCOMPtr<BaseObject>(nullptr);
+        ASSERT_FALSE(com_ptr);
+    }
 
     {
         auto ptr = new BaseObject();
         auto com_ptr = zaf::AdoptCOMPtr(ptr);
         ASSERT_EQ(com_ptr->ReferenceCount(), 1);
+    }
+}
+
+
+TEST(COMPtrTest, RetainCOMPtr) {
+
+    {
+        auto com_ptr = zaf::RetainCOMPtr<BaseObject>(nullptr);
+        ASSERT_FALSE(com_ptr);
     }
 
     {
@@ -491,3 +617,56 @@ TEST(COMPtrTest, AdoptCOMPtr) {
 }
 
 
+TEST(COMPtrTest, Hash) {
+
+    auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
+    auto com_ptr2 = com_ptr1;
+
+    ASSERT_EQ(
+        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr1),
+        std::hash<BaseObject*>()(com_ptr1.Inner()));
+
+    ASSERT_EQ(
+        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr1),
+        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr2));
+}
+
+
+TEST(COMPtrTest, UseInMap) {
+
+    auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
+    auto com_ptr2 = zaf::MakeCOMPtr<BaseObject>();
+
+    std::map<zaf::COMPtr<BaseObject>, int> map;
+    map[com_ptr1] = 10;
+    map[com_ptr2] = 20;
+    ASSERT_EQ(map.size(), 2);
+
+    auto iterator1 = map.find(com_ptr1);
+    ASSERT_NE(iterator1, map.end());
+    ASSERT_EQ(iterator1->second, 10);
+
+    auto iterator2 = map.find(com_ptr2);
+    ASSERT_NE(iterator2, map.end());
+    ASSERT_EQ(iterator2->second, 20);
+}
+
+
+TEST(COMPtrTest, UseInUnorderedMap) {
+
+    auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
+    auto com_ptr2 = zaf::MakeCOMPtr<BaseObject>();
+    std::unordered_map<zaf::COMPtr<BaseObject>, int> map;
+
+    map[com_ptr1] = 10;
+    map[com_ptr2] = 20;
+    ASSERT_EQ(map.size(), 2);
+
+    auto iterator1 = map.find(com_ptr1);
+    ASSERT_NE(iterator1, map.end());
+    ASSERT_EQ(iterator1->second, 10);
+
+    auto iterator2 = map.find(com_ptr2);
+    ASSERT_NE(iterator2, map.end());
+    ASSERT_EQ(iterator2->second, 20);
+}

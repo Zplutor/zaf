@@ -2,11 +2,13 @@
 
 /**
 @file
-    Defines the `zaf::COMPtr` class template and related utility functions.
+    Defines the `zaf::COMPtr` class template, related utility functions, and the `std::hash`
+    specialization.
 */
 
-#include <unknwn.h>
+#include <functional>
 #include <type_traits>
+#include <unknwn.h>
 #include <zaf/base/windows/com_error.h>
 
 namespace zaf {
@@ -69,7 +71,7 @@ public:
     Destructs the instance, releases the underlying COM pointer if it is not null.
     */
     virtual ~COMPtr() noexcept {
-        Reset();
+        Reset(nullptr);
     }
 
     /**
@@ -307,7 +309,7 @@ public:
     */
     template<typename I>
     COMPtr<I> Query() const {
-        return Query(__uuidof(I));
+        return Query<I>(__uuidof(I));
     }
 
     /**
@@ -345,20 +347,6 @@ public:
     */
     T* operator->() const noexcept {
         return inner_;
-    }
-
-    /**
-    Compares the instance with a nullptr, checking whether the instance is null.
-    */
-    bool operator==(std::nullptr_t null) const noexcept {
-        return !IsValid();
-    }
-
-    /**
-    Compares the instance with a nullptr, checking whether the instance is not null.
-    */
-    bool operator!=(std::nullptr_t null) const noexcept {
-        return IsValid();
     }
 
     /**
@@ -433,6 +421,10 @@ Adopts the specified raw COM pointer into a COMPtr without calling AddRef() on t
 @return
     A COMPtr that manages the specified COM pointer. It is null if `ptr` is null.
 
+@details
+    This utility function is equivalent to constructing a COMPtr with the raw pointer, but
+    eliminates the need to explicitly specify the type of the COMPtr.
+
 @see zaf::RetainCOMPtr()
 
 @relatesalso zaf::COMPtr
@@ -471,5 +463,26 @@ COMPtr<T> RetainCOMPtr(T* ptr) noexcept {
     }
     return COMPtr<T>{ ptr };
 }
+
+}  // zaf
+
+
+namespace std {
+
+/**
+The `std::hash` specialization for `zaf::COMPtr`.
+
+@tparam T
+    The type of the COM interface that the `zaf::COMPtr` manages.
+
+@details
+    The hash value is calculated from the underlying COM pointer.
+*/
+template<typename T>
+struct hash<zaf::COMPtr<T>> {
+    std::size_t operator()(const zaf::COMPtr<T>& ptr) const noexcept {
+        return std::hash<T*>()(ptr.Inner());
+    }
+};
 
 }

@@ -71,7 +71,7 @@ public:
         Returns ture if the COMObject is not null; otherwise, false.
     */
     explicit operator bool() const noexcept {
-        return ptr_.IsValid();
+        return !!ptr_;
     }
 
     /**
