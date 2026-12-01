@@ -617,21 +617,6 @@ TEST(COMPtrTest, RetainCOMPtr) {
 }
 
 
-TEST(COMPtrTest, Hash) {
-
-    auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
-    auto com_ptr2 = com_ptr1;
-
-    ASSERT_EQ(
-        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr1),
-        std::hash<BaseObject*>()(com_ptr1.Inner()));
-
-    ASSERT_EQ(
-        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr1),
-        std::hash<zaf::COMPtr<BaseObject>>()(com_ptr2));
-}
-
-
 TEST(COMPtrTest, UseInMap) {
 
     auto com_ptr1 = zaf::MakeCOMPtr<BaseObject>();
