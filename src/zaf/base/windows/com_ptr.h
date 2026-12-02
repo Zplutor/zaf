@@ -70,7 +70,7 @@ public:
     /**
     Destructs the instance, releases the underlying COM pointer if it is not null.
     */
-    virtual ~COMPtr() noexcept {
+    ~COMPtr() noexcept {
         Reset(nullptr);
     }
 
