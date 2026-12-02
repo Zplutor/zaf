@@ -264,7 +264,7 @@ public:
         interface ID is obtained from the type using `__uuidof(I)`.
 
     @return
-        A new COMPtr that manages the queried interface pointer. It it null if the query fails.
+        A new COMPtr that manages the queried interface pointer. It is null if the query fails.
     */
     template<typename I>
     COMPtr<I> TryQuery() const noexcept {
@@ -282,7 +282,7 @@ public:
         The interface ID of the COM interface to query for.
 
     @return
-        A new COMPtr that manages the queried interface pointer. It it null if the query fails.
+        A new COMPtr that manages the queried interface pointer. It is null if the query fails.
     */
     template<typename I>
     COMPtr<I> TryQuery(const IID& iid) const noexcept {
