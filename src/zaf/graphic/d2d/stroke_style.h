@@ -1,16 +1,23 @@
 ﻿#pragma once
 
 #include <vector>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/graphic/d2d/dash_style.h>
 #include <zaf/graphic/d2d/line_cap.h>
 #include <zaf/graphic/d2d/line_join.h>
 
 namespace zaf::d2d {
 
-class StrokeStyle : public COMObject<ID2D1StrokeStyle> {
+class StrokeStyle {
 public:
-    using COMObject::COMObject;
+    explicit StrokeStyle(COMPtr<ID2D1StrokeStyle> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<ID2D1StrokeStyle>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     LineCap GetStartCap() const {
         return static_cast<LineCap>(Ptr()->GetStartCap());
@@ -48,6 +55,9 @@ public:
         Ptr()->GetDashes(dash_pattern.data(), count);
         return dash_pattern;
     }
+
+private:
+    COMPtr<ID2D1StrokeStyle> ptr_;
 };
 
 }

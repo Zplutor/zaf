@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/d2d/geometry.h>
 #include <zaf/graphic/rounded_rect.h>
 
@@ -7,10 +8,12 @@ namespace zaf::d2d {
 
 class RoundedRectangleGeometry : public Geometry {
 public:
-    RoundedRectangleGeometry() = default;
     RoundedRectangleGeometry(COMPtr<ID2D1RoundedRectangleGeometry> inner) : 
         Geometry(inner),
-        inner_(std::move(inner)) { }
+        inner_(std::move(inner)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     RoundedRect GetRoundedRect() const {
         D2D1_ROUNDED_RECT rounded_rect = { 0 };

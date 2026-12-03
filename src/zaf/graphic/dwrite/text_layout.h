@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <string>
 #include <vector>
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/base/range.h>
 #include <zaf/graphic/d2d/brush.h>
@@ -23,10 +24,12 @@ namespace zaf::dwrite {
  */
 class TextLayout : public TextFormat {
 public:
-    TextLayout() = default;
     explicit TextLayout(COMPtr<IDWriteTextLayout> inner) : 
         TextFormat(inner),
-        inner_(std::move(inner)) { }
+        inner_(std::move(inner)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     /**
      Get the layout maximum width.

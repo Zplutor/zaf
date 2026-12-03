@@ -78,9 +78,9 @@ DataObject Clipboard::GetDataObject() {
 }
 
 
-void Clipboard::SetDataObject(const DataObject& data_object) {
+void Clipboard::SetDataObject(const std::optional<DataObject>& data_object) {
 
-    HRESULT hresult = OleSetClipboard(data_object.Ptr().Inner());
+    HRESULT hresult = OleSetClipboard(data_object ? data_object->Ptr().Inner() : nullptr);
     ZAF_THROW_IF_COM_ERROR(hresult);
 }
 

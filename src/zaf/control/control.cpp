@@ -853,8 +853,8 @@ void Control::RepaintUsingCachedPainting(Canvas& canvas, const zaf::Rect& dirty_
     //Repaint the actual dirty rect is it is not empty.
     if (!calculate_result.actual_dirty_rect.IsEmpty()) {
 
-        cached_renderer_.BeginDraw();
-        Canvas cached_painting_canvas(cached_renderer_);
+        cached_renderer_->BeginDraw();
+        Canvas cached_painting_canvas(*cached_renderer_);
         {
             auto layer_guard = cached_painting_canvas.PushRegion(
                 zaf::Rect{ Point{}, control_size },
@@ -866,7 +866,7 @@ void Control::RepaintUsingCachedPainting(Canvas& canvas, const zaf::Rect& dirty_
                 true, 
                 false);
         }
-        cached_renderer_.EndDraw();
+        cached_renderer_->EndDraw();
 
         //Update valid cached rect after repainting.
         valid_cached_renderer_rect_ = calculate_result.new_valid_cached_rect;
@@ -875,7 +875,7 @@ void Control::RepaintUsingCachedPainting(Canvas& canvas, const zaf::Rect& dirty_
     //Paint into canvas from cached renderer.
     DrawImageOptions options;
     options.source_rect = dirty_rect;
-    canvas.DrawBitmap(cached_renderer_.GetBitmap(), dirty_rect, options);
+    canvas.DrawBitmap(cached_renderer_->GetBitmap(), dirty_rect, options);
 }
 
 
@@ -991,9 +991,6 @@ void Control::DrawBackgroundImage(Canvas& canvas, const zaf::Rect& background_re
     }
     
     auto render_bitmap = background_image->CreateRenderBitmap(canvas.Renderer());
-    if (!render_bitmap) {
-        return;
-    }
 
     internal::DrawImage(
         canvas,
@@ -1530,7 +1527,7 @@ void Control::SetIsCachedPaintingEnabled(bool value) {
 
 
 void Control::ReleaseCachedPaintingRenderer() {
-    cached_renderer_ = {};
+    cached_renderer_.reset();
     valid_cached_renderer_rect_ = {};
 }
 

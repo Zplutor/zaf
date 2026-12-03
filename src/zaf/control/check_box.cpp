@@ -105,14 +105,7 @@ void CheckBox::PaintBox(Canvas& canvas, const zaf::Rect& box_rect) const {
         constexpr float MarkStrokeWidth = 1.5f;
 
         auto path = canvas.CreateSnappedPathGeometry(MarkStrokeWidth);
-        if (!path) {
-            return;
-        }
-
         auto sink = path.Open();
-        if (!sink) {
-            return;
-        }
 
         zaf::Rect mark_rect = box_rect;
         mark_rect.Inflate(-2);

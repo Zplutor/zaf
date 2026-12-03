@@ -16,20 +16,27 @@ static void DrawMemberAvatarImagesToConversationAvatarRenderer(
     const std::vector<zaf::Rect>& member_avatar_rects,
     zaf::d2d::Renderer& renderer);
 
-zaf::wic::BitmapSource ConversationAvatarManager::GetConversationAvatarImage(const std::shared_ptr<Conversation>& conversation) {
+std::optional<zaf::wic::BitmapSource> ConversationAvatarManager::GetConversationAvatarImage(
+    const std::shared_ptr<Conversation>& conversation) {
 
     auto iterator = conversation_avatar_images_.find(conversation->id);
     if (iterator == conversation_avatar_images_.end()) {
 
         auto avatar_image = GenerateConversationAvatarImage(conversation);
-        iterator = conversation_avatar_images_.insert(std::make_pair(conversation->id, avatar_image)).first;
+        if (!avatar_image) {
+            return std::nullopt;
+        }
+
+        iterator = conversation_avatar_images_.insert(
+            std::make_pair(conversation->id, *avatar_image)).first;
     }
 
     return iterator->second;
 }
 
 
-zaf::wic::BitmapSource ConversationAvatarManager::GenerateConversationAvatarImage(const std::shared_ptr<Conversation>& conversation) {
+std::optional<zaf::wic::BitmapSource> ConversationAvatarManager::GenerateConversationAvatarImage(
+    const std::shared_ptr<Conversation>& conversation) {
 
     Id current_user_id = Service::GetInstance().GetCurrentUserId();
 
@@ -39,7 +46,7 @@ zaf::wic::BitmapSource ConversationAvatarManager::GenerateConversationAvatarImag
         other_members.end());
 
     if (other_members.empty()) {
-        return zaf::wic::BitmapSource();
+        return std::nullopt;
     }
 
     if (other_members.size() == 1) {
@@ -57,16 +64,10 @@ zaf::wic::BitmapSource ConversationAvatarManager::CombineMultiUserConversationAv
     zaf::wic::BitmapCreateOptions options;
     options.pixel_format = zaf::wic::PixelFormat::BGR32;
     auto image_source = zaf::wic::ImagingFactory::Instance().CreateBitmap(image_size, options);
-    if (!image_source) {
-        return zaf::wic::BitmapSource();
-    }
 
     zaf::d2d::RendererProperties renderer_properties;
-    auto renderer = 
+    auto renderer =
         zaf::GraphicFactory::Instance().CreateBitmapRenderer(image_source, renderer_properties);
-    if (!renderer) {
-        return zaf::wic::BitmapSource();
-    }
 
     auto member_avatar_images = GetConversationMemberAvatarImages(member_ids);
     auto member_avatar_cell_rects = GetAvatarCellRects(image_size, member_avatar_images.size());
@@ -88,7 +89,7 @@ static std::vector<zaf::wic::BitmapSource> GetConversationMemberAvatarImages(con
             continue;
         }
 
-        member_avatar_images.push_back(image);
+        member_avatar_images.push_back(*image);
         if (member_avatar_images.size() >= 9) {
             break;
         }
@@ -194,10 +195,6 @@ static void DrawMemberAvatarImagesToConversationAvatarRenderer(
             zaf::wic::ImageInterpolationMode::Fant);
 
         auto render_bitmap = renderer.CreateBitmap(bitmap_scaler);
-        if (!render_bitmap) {
-            continue;
-        }
-
         renderer.DrawBitmap(
             render_bitmap, 
             avatar_rect,

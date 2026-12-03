@@ -6,19 +6,10 @@
 
 using namespace zaf::clipboard;
 
-TEST(DataObjectTest, Construct) {
+TEST(DataObjectTest, Create) {
 
-    //DataObject created with the default constructor is invalid.
-    {
-        DataObject data_object;
-        ASSERT_FALSE(data_object);
-    }
-
-    //DataObject created with Create() is valid.
-    {
-        DataObject data_object = DataObject::Create();
-        ASSERT_TRUE(data_object);
-    }
+    DataObject data_object = DataObject::Create();
+    ASSERT_TRUE(data_object.Ptr());
 }
 
 

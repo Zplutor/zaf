@@ -1,4 +1,5 @@
 #include <zaf/graphic/d2d/bitmap_renderer.h>
+#include <zaf/base/error/precondition_error.h>
 
 namespace zaf::d2d {
 
@@ -6,6 +7,7 @@ BitmapRenderer::BitmapRenderer(COMPtr<ID2D1BitmapRenderTarget> ptr) :
     Renderer(ptr), 
     ptr_(std::move(ptr)) {
 
+    ZAF_EXPECT(ptr_);
 }
 
 

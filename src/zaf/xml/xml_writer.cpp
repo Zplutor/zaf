@@ -18,8 +18,6 @@ COMPtr<IXmlWriter> CreateIXmlWriter() {
 
 XMLWriter::XMLWriter(Stream stream) {
 
-    ZAF_EXPECT(stream);
-
     inner_ = CreateIXmlWriter();
 
     HRESULT hresult = inner_->SetOutput(stream.Ptr().Inner());
@@ -28,8 +26,6 @@ XMLWriter::XMLWriter(Stream stream) {
 
 
 XMLWriter::XMLWriter(Stream stream, const XMLOutputOptions& options) {
-
-    ZAF_EXPECT(stream);
 
     COMPtr<IXmlWriterOutput> output;
     HRESULT hresult = CreateXmlWriterOutputWithEncodingCodePage(

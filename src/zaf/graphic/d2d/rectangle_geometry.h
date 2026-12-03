@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/rect.h>
 #include <zaf/graphic/d2d/geometry.h>
 
@@ -12,10 +13,12 @@ namespace zaf::d2d {
  */
 class RectangleGeometry : public Geometry {
 public:
-    RectangleGeometry() = default;
     explicit RectangleGeometry(COMPtr<ID2D1RectangleGeometry> inner) :
         Geometry(inner),
-        inner_(std::move(inner)) { }
+        inner_(std::move(inner)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     /**
      Get the rectangle area.

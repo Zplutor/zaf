@@ -293,7 +293,7 @@ void WindowLifecycleFacet::HandleWMDESTROY() {
     HWND old_handle = Handle();
 
     auto& state_data = HandleStateData();
-    state_data.renderer = {};
+    state_data.renderer.reset();
     if (state_data.tooltip_window) {
         state_data.tooltip_window->Destroy();
         state_data.tooltip_window.reset();

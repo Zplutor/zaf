@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <zaf/control/label.h>
 #include <zaf/control/list_control.h>
 #include "entity/conversation.h"
@@ -10,7 +11,7 @@ class ConversationItem : public zaf::ListItem {
 public:
     void LoadConversation(
         const std::shared_ptr<Conversation>& conversation, 
-        const zaf::wic::BitmapSource& avatar_image);
+        const std::optional<zaf::wic::BitmapSource>& avatar_image);
 
     void Initialize() override;
 

@@ -1,8 +1,9 @@
 #pragma once
 
 #include <memory>
-#include <zaf/base/com_object.h>
 #include <zaf/base/direct2d.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/d2d/geometry_sink.h>
 
@@ -13,7 +14,7 @@ namespace zaf::d2d {
 
  This is a base class of all concrete geometry.
  */
-class Geometry : public COMObject<ID2D1Geometry>{
+class Geometry {
 public:
     /**
      Specifies the different methods by which two geometries can be combined.
@@ -75,9 +76,18 @@ public:
     }
 
 public:
-    using COMObject::COMObject;
+    explicit Geometry(COMPtr<ID2D1Geometry> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
 
     virtual ~Geometry() = default;
+
+    const COMPtr<ID2D1Geometry>& Ptr() const noexcept {
+        return ptr_;
+    }
+
+private:
+    COMPtr<ID2D1Geometry> ptr_;
 };
 
 }

@@ -1,4 +1,5 @@
 #include <zaf/graphic/d2d/window_renderer.h>
+#include <zaf/base/error/precondition_error.h>
 
 namespace zaf::d2d {
 
@@ -6,6 +7,7 @@ WindowRenderer::WindowRenderer(COMPtr<ID2D1HwndRenderTarget> ptr) :
     Renderer(ptr), 
     ptr_(std::move(ptr)) {
 
+    ZAF_EXPECT(ptr_);
 }
 
 

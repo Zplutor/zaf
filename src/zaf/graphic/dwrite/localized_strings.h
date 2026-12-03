@@ -4,7 +4,8 @@
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/internal/enumerator.h>
 
 namespace zaf::dwrite {
@@ -12,13 +13,19 @@ namespace zaf::dwrite {
 /**
  Represents a collection of strings indexed by locale name.   
  */
-class LocalizedStrings : public COMObject<IDWriteLocalizedStrings> {
+class LocalizedStrings {
 public:
     typedef internal::ComContainerEnumerator<LocalizedStrings, std::pair<std::wstring, std::wstring>> Enumerator;
     typedef internal::ComContainerEnumerator<LocalizedStrings, std::wstring> StringEnumerator;
 
 public:
-    using COMObject::COMObject;
+    explicit LocalizedStrings(COMPtr<IDWriteLocalizedStrings> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IDWriteLocalizedStrings>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
      Gets the number of language/string pairs.
@@ -69,6 +76,9 @@ public:
      Get an enumerator for strings.
      */
     StringEnumerator GetStringEnumerator() const;
+
+private:
+    COMPtr<IDWriteLocalizedStrings> ptr_;
 };
 
 }

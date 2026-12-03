@@ -1,8 +1,10 @@
 #pragma once
 
 #include <memory>
-#include <zaf/base/com_object.h>
+#include <optional>
 #include <zaf/base/direct2d.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/d2d/bitmap_brush.h>
 #include <zaf/graphic/d2d/solid_color_brush.h>
@@ -28,11 +30,17 @@ namespace zaf::d2d {
 
 class BitmapRenderer;
 
-class Renderer : public COMObject<ID2D1RenderTarget> {
+class Renderer {
 public:
-    using COMObject::COMObject;
+    explicit Renderer(COMPtr<ID2D1RenderTarget> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
 
     virtual ~Renderer() = default;
+
+    const COMPtr<ID2D1RenderTarget>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     float GetDPI() const noexcept {
         float x{};
@@ -77,14 +85,14 @@ public:
         const Point& to_point,
         const Brush& brush,
         float stroke_width,
-        const StrokeStyle& stroke_style) noexcept {
+        const StrokeStyle* stroke_style) noexcept {
 
         Ptr()->DrawLine(
             from_point.ToD2D1POINT2F(),
             to_point.ToD2D1POINT2F(),
             brush.Ptr().Inner(),
             stroke_width,
-            stroke_style.Ptr().Inner());
+            stroke_style ? stroke_style->Ptr().Inner() : nullptr);
     }
 
     void FillRectangle(const Rect& rect, const Brush& brush) noexcept {
@@ -95,13 +103,13 @@ public:
         const Rect& rect,
         const Brush& brush,
         float stroke_width,
-        const StrokeStyle& stroke_style) noexcept {
+        const StrokeStyle* stroke_style) noexcept {
 
         Ptr()->DrawRectangle(
             rect.ToD2D1RECTF(),
             brush.Ptr().Inner(),
             stroke_width,
-            stroke_style.Ptr().Inner());
+            stroke_style ? stroke_style->Ptr().Inner() : nullptr);
     }
 
     void FillRoundedRectangle(const RoundedRect& rounded_rect, const Brush& brush) noexcept {
@@ -112,13 +120,13 @@ public:
         const RoundedRect& rounded_rect,
         const Brush& brush,
         float stroke_width,
-        const StrokeStyle& stroke_style) noexcept {
+        const StrokeStyle* stroke_style) noexcept {
 
         Ptr()->DrawRoundedRectangle(
             rounded_rect.ToD2D1ROUNDEDRECT(),
             brush.Ptr().Inner(),
             stroke_width,
-            stroke_style.Ptr().Inner());
+            stroke_style ? stroke_style->Ptr().Inner() : nullptr);
     }
 
     void FillEllipse(const Ellipse& ellipse, const Brush& brush) noexcept {
@@ -129,37 +137,37 @@ public:
         const Ellipse& ellipse,
         const Brush& brush,
         float stroke_width,
-        const StrokeStyle& stroke_style) noexcept {
+        const StrokeStyle* stroke_style) noexcept {
 
         Ptr()->DrawEllipse(
             ellipse.ToD2D1ELLIPSE(),
             brush.Ptr().Inner(),
             stroke_width,
-            stroke_style.Ptr().Inner());
+            stroke_style ? stroke_style->Ptr().Inner() : nullptr);
     }
 
     void FillGeometry(
         const Geometry& geometry,
         const Brush& brush,
-        const Brush& opacity_brush) noexcept {
+        const Brush* opacity_brush) noexcept {
 
         Ptr()->FillGeometry(
             geometry.Ptr().Inner(),
             brush.Ptr().Inner(),
-            opacity_brush.Ptr().Inner());
+            opacity_brush ? opacity_brush->Ptr().Inner() : nullptr);
     }
 
     void DrawGeometry(
         const Geometry& geometry,
         const Brush& brush,
         float stroke_width,
-        const StrokeStyle& stroke_style) noexcept {
+        const StrokeStyle* stroke_style) noexcept {
 
         Ptr()->DrawGeometry(
             geometry.Ptr().Inner(),
             brush.Ptr().Inner(),
             stroke_width,
-            stroke_style.Ptr().Inner());
+            stroke_style ? stroke_style->Ptr().Inner() : nullptr);
     }
 
     void DrawTextFormat(
@@ -224,6 +232,8 @@ public:
 
 private:
     Layer InnerCreateLayer(const Size* size);
+
+    COMPtr<ID2D1RenderTarget> ptr_;
 };
 
 }

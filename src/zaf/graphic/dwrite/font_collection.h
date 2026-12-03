@@ -3,7 +3,9 @@
 #include <dwrite.h>
 #include <memory>
 #include <string>
-#include <zaf/base/com_object.h>
+#include <optional>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/graphic/dwrite/font_family.h>
 #include <zaf/internal/enumerator.h>
 
@@ -16,12 +18,18 @@ namespace zaf::dwrite {
  The font collection can be used to discover what font families and fonts are available, and to
  obtain some metadata about the fonts.
  */
-class FontCollection : public COMObject<IDWriteFontCollection> {
+class FontCollection {
 public:
     typedef internal::ComContainerEnumerator<FontCollection, FontFamily> Enumerator;
 
 public:
-    using COMObject::COMObject;
+    explicit FontCollection(COMPtr<IDWriteFontCollection> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IDWriteFontCollection>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
      Gets the number of font families in the collection.
@@ -54,14 +62,17 @@ public:
          An output parameter indicating the error, if any.
 
      @return
-         Return nullptr if font family not found, or error occurs.
+         The font family if it is found; otherwise `std::nullopt`.
      */
-    FontFamily FindFontFamily(const std::wstring& family_name) const;
+    std::optional<FontFamily> FindFontFamily(const std::wstring& family_name) const;
 
     /**
      Get an enumerator for font families.
      */
     Enumerator GetEnumerator() const;
+
+private:
+    COMPtr<IDWriteFontCollection> ptr_;
 };
 
 }

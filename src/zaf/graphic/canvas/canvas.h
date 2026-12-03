@@ -802,14 +802,14 @@ private:
         const Point& to_point,
         const d2d::Brush& brush,
         float stroke_width,
-        const d2d::StrokeStyle& stroke_style) noexcept;
+        const std::optional<d2d::StrokeStyle>& stroke_style) noexcept;
 
     void InnerFillRectangle(const Rect& rect, const d2d::Brush& brush) noexcept;
     void InnerDrawRectangle(
         const Rect& rect,
         const d2d::Brush& brush,
         float stroke_width,
-        const d2d::StrokeStyle& stroke_style) noexcept;
+        const std::optional<d2d::StrokeStyle>& stroke_style) noexcept;
 
     void InnerFillRoundedRectangle(
         const RoundedRect& rounded_rect,
@@ -818,21 +818,21 @@ private:
         const RoundedRect& rounded_rect,
         const d2d::Brush& brush,
         float stroke_width,
-        const d2d::StrokeStyle& stroke_style) noexcept;
+        const std::optional<d2d::StrokeStyle>& stroke_style) noexcept;
 
     void InnerFillEllipse(const Ellipse& ellipse, const d2d::Brush& brush) noexcept;
     void InnerDrawEllipse(
         const Ellipse& ellipse,
         const d2d::Brush& brush,
         float stroke_width,
-        const d2d::StrokeStyle& stroke_style) noexcept;
+        const std::optional<d2d::StrokeStyle>& stroke_style) noexcept;
 
     void InnerFillGeometry(const d2d::Geometry& geometry, const d2d::Brush& brush) noexcept;
     void InnerDrawGeometry(
         const d2d::Geometry& geometry,
         const d2d::Brush& brush,
         float stroke_width,
-        const d2d::StrokeStyle& stroke_style) noexcept;
+        const std::optional<d2d::StrokeStyle>& stroke_style) noexcept;
 
     d2d::Geometry ExtractSnappedGeometry(const d2d::Geometry& geometry) const noexcept;
 

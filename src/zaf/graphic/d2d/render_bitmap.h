@@ -1,7 +1,8 @@
 #pragma once
 
-#include <zaf/base/com_object.h>
 #include <zaf/base/direct2d.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/d2d/bitmap_properties.h>
 #include <zaf/graphic/rect.h>
@@ -10,9 +11,15 @@ namespace zaf::d2d {
 
 class Renderer;
 
-class RenderBitmap : public COMObject<ID2D1Bitmap> {
+class RenderBitmap {
 public:
-    using COMObject::COMObject;
+    explicit RenderBitmap(COMPtr<ID2D1Bitmap> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<ID2D1Bitmap>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
      Get the size, in device-independent pixels (DIPs), of the bitmap.
@@ -54,6 +61,9 @@ public:
         const d2d::Renderer& renderer,
         const Rect& renderer_rect,
         const Point& to_position);
+
+private:
+    COMPtr<ID2D1Bitmap> ptr_;
 };
 
 }

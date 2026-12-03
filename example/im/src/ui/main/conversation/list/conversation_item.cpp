@@ -189,11 +189,13 @@ void ConversationItem::Paint(zaf::Canvas& canvas, const zaf::Rect& dirty_rect) c
 
 void ConversationItem::LoadConversation(
     const std::shared_ptr<Conversation>& conversation,
-    const zaf::wic::BitmapSource& avatar_image) {
+    const std::optional<zaf::wic::BitmapSource>& avatar_image) {
 
-    conversation_ = conversation;    
+    conversation_ = conversation;
 
-    avatar_view_->SetImageSource(avatar_image);
+    if (avatar_image) {
+        avatar_view_->SetImageSource(*avatar_image);
+    }
 
     auto unread_count = Service::GetInstance().GetConversationUnreadMessageCount(conversation_->id);
     unread_count_bubble_->SetUnreadCount(unread_count);
@@ -377,10 +379,6 @@ void ConversationItem::UnreadCountBubble::PaintNormalBubble(zaf::Canvas& canvas)
     text_format_properties.font_size = 10;
     text_format_properties.font_weight = zaf::FontWeight::Regular;
     auto text_format = zaf::GraphicFactory::Instance().CreateTextFormat(text_format_properties);
-    if (!text_format) {
-        return;
-    }
-
     text_format.SetTextAlignment(zaf::dwrite::TextAlignment::Center);
     text_format.SetParagraphAlignment(zaf::dwrite::ParagraphAlignment::Center);
     text_format.SetWordWrapping(zaf::dwrite::WordWrapping::NoWrap);

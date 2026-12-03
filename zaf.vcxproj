@@ -464,7 +464,6 @@
     <ClInclude Include="src\zaf\base\byte_array.h" />
     <ClInclude Include="src\zaf\base\closure.h" />
     <ClInclude Include="src\zaf\base\code_page.h" />
-    <ClInclude Include="src\zaf\base\com_object.h" />
     <ClInclude Include="src\zaf\base\container\utility\copy.h" />
     <ClInclude Include="src\zaf\base\error\contract_error.h" />
     <ClInclude Include="src\zaf\base\error\logic_error_base.h" />

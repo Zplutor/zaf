@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <zaf/graphic/d2d/geometry.h>
 #include <zaf/graphic/matrix.h>
 #include <zaf/graphic/rect.h>
@@ -21,7 +22,7 @@ public:
     
     void SetGeometricMask(const Geometry& value) {
         geometric_mask_ = value;
-        inner_.geometricMask = geometric_mask_.Ptr().Inner();
+        inner_.geometricMask = geometric_mask_->Ptr().Inner();
     }
 
     void SetMaskTransform(const TransformMatrix& value) {
@@ -42,7 +43,7 @@ public:
 
 private:
     D2D1_LAYER_PARAMETERS inner_{};
-    Geometry geometric_mask_;
+    std::optional<Geometry> geometric_mask_;
 };
 
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/d2d/brush.h>
 #include <zaf/graphic/d2d/interpolation_mode.h>
 #include <zaf/graphic/d2d/render_bitmap.h>
@@ -8,11 +9,12 @@ namespace zaf::d2d {
 
 class BitmapBrush : public Brush {
 public:
-    BitmapBrush() = default;
-
     explicit BitmapBrush(COMPtr<ID2D1BitmapBrush> ptr) : 
         Brush(ptr),
-        ptr_(std::move(ptr)) { }
+        ptr_(std::move(ptr)) {
+
+        ZAF_EXPECT(ptr_);
+    }
 
     const RenderBitmap GetBitmap() const {
         COMPtr<ID2D1Bitmap> inner;

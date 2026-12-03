@@ -15,7 +15,6 @@ TEST(ReferencedGlobalMemStreamTest, CreateOnMutableGlobalMem) {
     {
         auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Fixed);
         auto stream = Stream::CreateOnGlobalMem(mem);
-        ASSERT_TRUE(stream);
         ASSERT_TRUE(stream.CanWrite());
         stream.Write("112", 3);
 
@@ -38,7 +37,6 @@ TEST(ReferencedGlobalMemStreamTest, CreateOnConstGlobalMem) {
     {
         const auto mem = GlobalMem::FromString(L"tees", GlobalMemFlags::Fixed);
         auto stream = Stream::CreateOnGlobalMem(mem);
-        ASSERT_TRUE(stream);
         ASSERT_FALSE(stream.CanWrite());
 
         wchar_t buffer[4]{};

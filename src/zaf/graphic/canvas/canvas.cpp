@@ -52,9 +52,8 @@ T Canvas::SnapToPixelsIfNeeded(const T& object, float stroke_width) const noexce
 
 void Canvas::PushInitialState() {
 
-    internal::CanvasStateData state_data;
+    internal::CanvasStateData state_data{ renderer_.CreateSolidColorBrush(Color::White()) };
     state_data.pixel_snap_mode = PixelSnapMode::Snap;
-    state_data.brush = renderer_.CreateSolidColorBrush(Color::White());
     states_.push(std::move(state_data));
 }
 
@@ -220,14 +219,14 @@ void Canvas::InnerDrawLine(
     const Point& to_point,
     const d2d::Brush& brush,
     float stroke_width,
-    const d2d::StrokeStyle& stroke_style) noexcept {
+    const std::optional<d2d::StrokeStyle>& stroke_style) noexcept {
 
     renderer_.DrawLine(
         SnapToPixelsIfNeeded(from_point, stroke_width),
         SnapToPixelsIfNeeded(to_point, stroke_width),
         brush,
         stroke_width,
-        stroke_style);
+        stroke_style ? &*stroke_style : nullptr);
 }
 
 
@@ -275,9 +274,13 @@ void Canvas::InnerDrawRectangle(
     const Rect& rect,
     const d2d::Brush& brush,
     float stroke_width,
-    const d2d::StrokeStyle& stroke_style) noexcept {
+    const std::optional<d2d::StrokeStyle>& stroke_style) noexcept {
 
-    renderer_.DrawRectangle(SnapToPixelsIfNeeded(rect, stroke_width), brush, stroke_width, stroke_style);
+    renderer_.DrawRectangle(
+        SnapToPixelsIfNeeded(rect, stroke_width),
+        brush,
+        stroke_width,
+        stroke_style ? &*stroke_style : nullptr);
 }
 
 
@@ -332,13 +335,13 @@ void Canvas::InnerDrawRoundedRectangle(
     const RoundedRect& rounded_rect,
     const d2d::Brush& brush,
     float stroke_width,
-    const d2d::StrokeStyle& stroke_style) noexcept {
+    const std::optional<d2d::StrokeStyle>& stroke_style) noexcept {
 
     renderer_.DrawRoundedRectangle(
         SnapToPixelsIfNeeded(rounded_rect, stroke_width),
         brush,
         stroke_width,
-        stroke_style);
+        stroke_style ? &*stroke_style : nullptr);
 }
 
 
@@ -386,42 +389,42 @@ void Canvas::InnerDrawEllipse(
     const Ellipse& ellipse,
     const d2d::Brush& brush,
     float stroke_width,
-    const d2d::StrokeStyle& stroke_style) noexcept {
+    const std::optional<d2d::StrokeStyle>& stroke_style) noexcept {
 
     renderer_.DrawEllipse(
         SnapToPixelsIfNeeded(ellipse, stroke_width),
         brush,
         stroke_width,
-        stroke_style);
+        stroke_style ? &*stroke_style : nullptr);
 }
 
 
 void Canvas::FillGeometry(const Geometry& geometry) {
-    ZAF_EXPECT(geometry);
+    ZAF_EXPECT(geometry.Ptr());
     InnerFillGeometry(geometry, CurrentState().brush);
 }
 
 
 void Canvas::FillGeometry(const Geometry& geometry, const Color& color) {
-    ZAF_EXPECT(geometry);
+    ZAF_EXPECT(geometry.Ptr());
     InnerFillGeometry(geometry, renderer_.CreateSolidColorBrush(color));
 }
 
 
 void Canvas::InnerFillGeometry(const Geometry& geometry, const d2d::Brush& brush) noexcept {
-    renderer_.FillGeometry(ExtractSnappedGeometry(geometry), brush, Brush{});
+    renderer_.FillGeometry(ExtractSnappedGeometry(geometry), brush, nullptr);
 }
 
 
 void Canvas::DrawGeometry(const Geometry& geometry) {
-    ZAF_EXPECT(geometry);
+    ZAF_EXPECT(geometry.Ptr());
     const auto& state = CurrentState();
     InnerDrawGeometry(geometry, state.brush, state.stroke_width, state.stroke_style);
 }
 
 
 void Canvas::DrawGeometry(const Geometry& geometry, const Color& color) {
-    ZAF_EXPECT(geometry);
+    ZAF_EXPECT(geometry.Ptr());
     const auto& state = CurrentState();
     InnerDrawGeometry(
         geometry,
@@ -436,7 +439,7 @@ void Canvas::DrawGeometry(
     const Color& color,
     float stroke_width) {
 
-    ZAF_EXPECT(geometry);
+    ZAF_EXPECT(geometry.Ptr());
     InnerDrawGeometry(
         geometry,
         renderer_.CreateSolidColorBrush(color),
@@ -449,9 +452,13 @@ void Canvas::InnerDrawGeometry(
     const Geometry& geometry,
     const d2d::Brush& brush,
     float stroke_width,
-    const d2d::StrokeStyle& stroke_style) noexcept {
+    const std::optional<d2d::StrokeStyle>& stroke_style) noexcept {
 
-    renderer_.DrawGeometry(ExtractSnappedGeometry(geometry), brush, stroke_width, stroke_style);
+    renderer_.DrawGeometry(
+        ExtractSnappedGeometry(geometry),
+        brush,
+        stroke_width,
+        stroke_style ? &*stroke_style : nullptr);
 }
 
 
@@ -478,7 +485,7 @@ void Canvas::DrawTextFormat(
     const TextFormat& text_format, 
     const Rect& rect) {
 
-    ZAF_EXPECT(text_format);
+    ZAF_EXPECT(text_format.Ptr());
 
     const auto& state = CurrentState();
     InnerDrawTextFormat(text, text_format, rect, state.brush);
@@ -491,7 +498,7 @@ void Canvas::DrawTextFormat(
     const Rect& rect,
     const Color& color) {
 
-    ZAF_EXPECT(text_format);
+    ZAF_EXPECT(text_format.Ptr());
 
     InnerDrawTextFormat(text, text_format, rect, renderer_.CreateSolidColorBrush(color));
 }
@@ -508,7 +515,7 @@ void Canvas::InnerDrawTextFormat(
 
 
 void Canvas::DrawTextLayout(const TextLayout& text_layout, const Point& position) {
-    ZAF_EXPECT(text_layout);
+    ZAF_EXPECT(text_layout.Ptr());
     InnerDrawTextLayout(text_layout, position, CurrentState().brush);
 }
 
@@ -518,7 +525,7 @@ void Canvas::DrawTextLayout(
     const Point& position, 
     const Color& color) {
 
-    ZAF_EXPECT(text_layout);
+    ZAF_EXPECT(text_layout.Ptr());
     InnerDrawTextLayout(text_layout, position, renderer_.CreateSolidColorBrush(color));
 }
 
@@ -537,7 +544,7 @@ void Canvas::DrawBitmap(
     const Rect& destination_rect, 
     const DrawImageOptions& options) {
 
-    ZAF_EXPECT(bitmap);
+    ZAF_EXPECT(bitmap.Ptr());
 
     renderer_.DrawBitmap(
         bitmap, 

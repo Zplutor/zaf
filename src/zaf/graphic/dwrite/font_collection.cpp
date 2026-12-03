@@ -14,7 +14,7 @@ FontFamily FontCollection::GetFontFamily(std::size_t index) const {
 }
 
 
-FontFamily FontCollection::FindFontFamily(const std::wstring& family_name) const {
+std::optional<FontFamily> FontCollection::FindFontFamily(const std::wstring& family_name) const {
 
     UINT32 index = 0;
     BOOL is_found = FALSE;
@@ -25,9 +25,7 @@ FontFamily FontCollection::FindFontFamily(const std::wstring& family_name) const
     if (is_found) {
         return GetFontFamily(index);
     }
-    else {
-        return FontFamily();
-    }
+    return std::nullopt;
 }
 
 

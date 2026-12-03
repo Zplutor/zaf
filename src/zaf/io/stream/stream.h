@@ -9,7 +9,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 
 namespace zaf {
 
@@ -40,7 +41,7 @@ enum class SeekOrigin {
 /**
 An encapsulation class for the IStream interface.
 */
-class Stream : public COMObject<IStream> {
+class Stream {
 public:
     /**
     Creates a memory stream with the specified initial size.
@@ -202,7 +203,31 @@ public:
     static Stream FromFile(const std::filesystem::path& path);
 
 public:
-    using COMObject::COMObject;
+    /**
+    Constructs the instance with the specified COM pointer.
+
+    @param ptr
+        The COM pointer that the instance owns.
+
+    @pre
+        ptr is not null.
+
+    @throw zaf::PreconditionError
+        Thrown if the precondition is violated.
+    */
+    explicit Stream(COMPtr<IStream> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    /**
+    Gets the underlying COM pointer.
+
+    @return
+        The COM pointer that the instance owns.
+    */
+    const COMPtr<IStream>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
     Gets the size of the stream.
@@ -306,6 +331,9 @@ public:
         Only memory streams support getting the underlying buffer.
     */
     const std::byte* UnderlyingBuffer() const noexcept;
+
+private:
+    COMPtr<IStream> ptr_;
 };
 
 }

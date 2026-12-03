@@ -5,6 +5,7 @@
     Defines the zaf::clipboard::Clipboard class.
 */
 
+#include <optional>
 #include <string_view>
 #include <zaf/clipboard/data_object.h>
 #include <zaf/clipboard/format_type.h>
@@ -69,8 +70,7 @@ public:
     Sets data in the specified data object to the clipboard.
 
     @param data_object
-        The data object to set to the clipboard. It can be null, in which case the clipboard is 
-        emptied.
+        The data object to set to the clipboard. If it is `std::nullopt`, the clipboard is emptied.
 
     @throw zaf::COMError
         Thrown if fails to set the data object.
@@ -78,7 +78,7 @@ public:
     @details
         This method uses OleSetClipboard() to modify the clipboard.
     */
-    static void SetDataObject(const DataObject& data_object);
+    static void SetDataObject(const std::optional<DataObject>& data_object);
 };
 
 }

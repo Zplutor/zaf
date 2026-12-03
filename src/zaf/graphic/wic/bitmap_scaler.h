@@ -1,6 +1,7 @@
 #pragma once
 
 #include <wincodec.h>
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/wic/bitmap_source.h>
 
@@ -18,10 +19,12 @@ enum class ImageInterpolationMode {
 
 class BitmapScaler : public BitmapSource {
 public:
-    BitmapScaler() = default;
     explicit BitmapScaler(COMPtr<IWICBitmapScaler> ptr) : 
         BitmapSource(ptr), 
-        inner_(std::move(ptr)) { }
+        inner_(std::move(ptr)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     void Initialize(
         const BitmapSource& image_source, 

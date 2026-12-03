@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/d2d/geometry.h>
 #include <zaf/graphic/matrix.h>
 
@@ -12,16 +13,23 @@ namespace zaf::d2d {
  */
 class TransformedGeometry : public Geometry {
 public:
-    TransformedGeometry() = default;
-
     /**
      Construct the instance with specified handle.
 
      See also Geometry::Geometry.
+
+     @pre
+         inner is not null.
+
+     @throw zaf::PreconditionError
+         Thrown if the precondition is violated.
      */
     TransformedGeometry(COMPtr<ID2D1TransformedGeometry> inner) :
         Geometry(inner),
-        inner_(std::move(inner)) { }
+        inner_(std::move(inner)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     /**
      Get the source geometry of this transformed geometry.

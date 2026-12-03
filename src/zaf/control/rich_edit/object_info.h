@@ -2,7 +2,7 @@
 
 #include <Richedit.h>
 #include <richole.h>
-#include <zaf/base/com_object.h>
+#include <zaf/base/windows/com_ptr.h>
 
 namespace zaf::rich_edit {
 

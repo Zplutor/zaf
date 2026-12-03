@@ -1,8 +1,9 @@
 #pragma once
 
 #include <vector>
-#include <zaf/base/com_object.h>
 #include <zaf/base/direct2d.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/base/flags_enum.h>
 #include <zaf/graphic/d2d/arc_segment.h>
@@ -14,7 +15,7 @@ namespace zaf::d2d {
 Describes a geometric path that can contain lines, arcs, cubic Bezier curves, and quadratic Bezier
 curves.
 */
-class GeometrySink : public COMObject<ID2D1GeometrySink> {
+class GeometrySink {
 public:
     /**
      Specifies how the intersecting areas of geometries or figures are combined
@@ -110,15 +111,20 @@ public:
 
 public:
     /**
-    Constructs a null instance.
-    */
-    GeometrySink() noexcept = default;
-
-    /**
     Constructs an instance with the specified corresponding COM pointer.
-    */
-    explicit GeometrySink(COMPtr<ID2D1GeometrySink> inner) noexcept : COMObject(std::move(inner)) {
 
+    @pre
+        inner is not null.
+
+    @throw zaf::PreconditionError
+        Thrown if the precondition is violated.
+    */
+    explicit GeometrySink(COMPtr<ID2D1GeometrySink> inner) : ptr_(std::move(inner)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<ID2D1GeometrySink>& Ptr() const noexcept {
+        return ptr_;
     }
 
     /**
@@ -222,6 +228,9 @@ public:
         HRESULT result = Ptr()->Close();
         ZAF_THROW_IF_COM_ERROR(result);
     }
+
+private:
+    COMPtr<ID2D1GeometrySink> ptr_;
 };
 
 ZAF_ENABLE_FLAGS_ENUM(GeometrySink::SegmentFlag);

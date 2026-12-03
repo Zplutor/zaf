@@ -35,16 +35,16 @@ void GifPlayer::GetImageSize(Size& pixel_size, std::pair<float, float>& resoluti
 }
 
 
-d2d::RenderBitmap GifPlayer::GetRenderBitmap(d2d::Renderer& renderer) {
-    
+std::optional<d2d::RenderBitmap> GifPlayer::GetRenderBitmap(d2d::Renderer& renderer) {
+
     try {
         if (Initialize(renderer)) {
-            return composed_frame_renderer_.GetBitmap();
+            return composed_frame_renderer_->GetBitmap();
         }
-        return {};
+        return std::nullopt;
     }
     catch (const Error&) {
-        return {};
+        return std::nullopt;
     }
 }
 
@@ -153,28 +153,22 @@ void GifPlayer::DisposeCurrentFrame() {
 
 void GifPlayer::ClearBackground() {
 
-    composed_frame_renderer_.BeginDraw();
-    composed_frame_renderer_.PushAxisAlignedClipping(
+    composed_frame_renderer_->BeginDraw();
+    composed_frame_renderer_->PushAxisAlignedClipping(
         current_frame_rect_, 
         d2d::AntialiasMode::PerPrimitive);
-    composed_frame_renderer_.Clear(background_color_);
-    composed_frame_renderer_.PopAxisAlignedClipping();
-    composed_frame_renderer_.EndDraw();
+    composed_frame_renderer_->Clear(background_color_);
+    composed_frame_renderer_->PopAxisAlignedClipping();
+    composed_frame_renderer_->EndDraw();
 }
 
 
 void GifPlayer::OverlayNextFrame() {
 
     auto next_frame = image_decoder_.GetFrame(next_frame_index_);
-    if (!next_frame) {
-        return;
-    }
 
     //Get metadata from frame.
     auto frame_metadata_querier = next_frame.GetMetadataQuerier();
-    if (!frame_metadata_querier) {
-        return;
-    }
 
     GifFrameMetadataQuerier gif_frame_metadata_querier(frame_metadata_querier);
     current_frame_delay_ = gif_frame_metadata_querier.GetDelay();
@@ -192,26 +186,23 @@ void GifPlayer::OverlayNextFrame() {
     current_frame_rect_ = Rect(left, top, width, height);
 
     //Draw the frame into composed frame renderer.
-    composed_frame_renderer_.BeginDraw();
+    composed_frame_renderer_->BeginDraw();
 
     //Clear the background if a new loop is began.
     if (next_frame_index_ == 0) {
-        composed_frame_renderer_.Clear(background_color_);
+        composed_frame_renderer_->Clear(background_color_);
         current_loop_count_++;
     }
     
-    auto bitmap = composed_frame_renderer_.CreateBitmap(next_frame);
-    if (!bitmap) {
+    auto bitmap = composed_frame_renderer_->CreateBitmap(next_frame);
+    composed_frame_renderer_->DrawBitmap(
+        bitmap,
+        current_frame_rect_,
+        1,
+        d2d::InterpolationMode::Linear,
+        std::nullopt);
 
-        composed_frame_renderer_.DrawBitmap(
-            bitmap, 
-            current_frame_rect_,
-            1,
-            d2d::InterpolationMode::Linear, 
-            std::nullopt);
-    }
-
-    composed_frame_renderer_.EndDraw();
+    composed_frame_renderer_->EndDraw();
 
     //Advance to next frame.
     next_frame_index_ = (next_frame_index_ + 1) % frame_count_;
@@ -221,10 +212,7 @@ void GifPlayer::OverlayNextFrame() {
 void GifPlayer::SaveFrame() {
 
     //Get current frame bitmap.
-    auto current_bitmap = composed_frame_renderer_.GetBitmap();
-    if (!current_bitmap) {
-        return;
-    }
+    auto current_bitmap = composed_frame_renderer_->GetBitmap();
 
     //Create the saved frame bitmap if it has not been created.
     if (!saved_frame_bitmap_) {
@@ -237,14 +225,11 @@ void GifPlayer::SaveFrame() {
         bitmap_properties.SetDPIY(dpi.second);
         bitmap_properties.SetPixelProperties(current_bitmap.GetPixelProperties());
 
-        saved_frame_bitmap_ = composed_frame_renderer_.CreateBitmap(size, bitmap_properties);
-        if (!saved_frame_bitmap_) {
-            return;
-        }
+        saved_frame_bitmap_ = composed_frame_renderer_->CreateBitmap(size, bitmap_properties);
     }
 
     //Copy bitmap to saved frame.
-    saved_frame_bitmap_.CopyFromBitmap(current_bitmap);
+    saved_frame_bitmap_->CopyFromBitmap(current_bitmap);
 }
 
 
@@ -254,12 +239,8 @@ void GifPlayer::RestoreFrame() {
         return;
     }
 
-    auto current_bitmap = composed_frame_renderer_.GetBitmap();
-    if (!current_bitmap) {
-        return;
-    }
-
-    current_bitmap.CopyFromBitmap(saved_frame_bitmap_);
+    auto current_bitmap = composed_frame_renderer_->GetBitmap();
+    current_bitmap.CopyFromBitmap(*saved_frame_bitmap_);
 }
 
 
@@ -301,8 +282,8 @@ bool GifPlayer::HasReachedLastLoop() const {
 
 void GifPlayer::Reset() {
 
-    composed_frame_renderer_ = {};
-    saved_frame_bitmap_ = {};
+    composed_frame_renderer_.reset();
+    saved_frame_bitmap_.reset();
 
     if (delay_timer_sub_) {
         delay_timer_sub_->Dispose();

@@ -2,7 +2,8 @@
 
 #include <wincodec.h>
 #include <filesystem>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/wic/bitmap.h>
 #include <zaf/graphic/wic/bitmap_decoder.h>
@@ -57,11 +58,14 @@ public:
 };
 
 
-class ImagingFactory : public COMObject<IWICImagingFactory> {
+class ImagingFactory {
 public:
     static ImagingFactory& Instance();
 
-public:
+    const COMPtr<IWICImagingFactory>& Ptr() const noexcept {
+        return ptr_;
+    }
+
     wic::Stream CreateStream() {
         COMPtr<IWICStream> ptr;
         HRESULT com_error = Ptr()->CreateStream(ptr.Reset());
@@ -132,7 +136,11 @@ public:
 private:
     friend class zaf::Application;
 
-    using COMObject::COMObject;
+    explicit ImagingFactory(COMPtr<IWICImagingFactory> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    COMPtr<IWICImagingFactory> ptr_;
 };
 
 }

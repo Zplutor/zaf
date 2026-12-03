@@ -13,7 +13,6 @@ TEST(PlainMemoryStreamTest, CreateOnConstMemory) {
     const std::byte* content = reinterpret_cast<const std::byte*>("01234");
 
     auto stream = Stream::CreateOnMemory(content, 0);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
@@ -21,7 +20,6 @@ TEST(PlainMemoryStreamTest, CreateOnConstMemory) {
     ASSERT_EQ(stream.UnderlyingBuffer(), content);
 
     stream = Stream::CreateOnMemory(content, 1);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
@@ -38,7 +36,6 @@ TEST(PlainMemoryStreamTest, CreateOnMutableMemory) {
     void* content = string.data();
 
     auto stream = Stream::CreateOnMemory(content, 0);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
@@ -46,7 +43,6 @@ TEST(PlainMemoryStreamTest, CreateOnMutableMemory) {
     ASSERT_EQ(stream.UnderlyingBuffer(), content);
 
     stream = Stream::CreateOnMemory(content, 1);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());

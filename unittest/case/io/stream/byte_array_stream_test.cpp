@@ -7,7 +7,6 @@ using namespace zaf;
 TEST(ByteArrayStreamTest, Create_InitialSize) {
 
     auto stream = Stream::FromMemory(0);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
@@ -15,7 +14,6 @@ TEST(ByteArrayStreamTest, Create_InitialSize) {
     ASSERT_EQ(stream.UnderlyingBuffer(), nullptr);
 
     stream = Stream::FromMemory(1);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
@@ -28,14 +26,12 @@ TEST(ByteArrayStreamTest, Create_CopyMemory) {
     ASSERT_THROW(Stream::FromMemory(nullptr, 1), PreconditionError);
 
     auto stream = Stream::FromMemory("0", 0);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
     ASSERT_EQ(stream.UnderlyingBuffer(), nullptr);
 
     stream = Stream::FromMemory("123", 1);
-    ASSERT_TRUE(stream);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());

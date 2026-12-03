@@ -329,7 +329,7 @@ bool TextBoxKeyboardInputHandler::PerformCopy() {
             return false;
         }
 
-        clipboard::Clipboard::SetDataObject(data_object);
+        clipboard::Clipboard::SetDataObject(*data_object);
         return true;
     }
 

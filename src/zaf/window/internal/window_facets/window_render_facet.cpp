@@ -46,8 +46,8 @@ void WindowRenderFacet::HandleWMPAINT() {
     ValidateRect(handle, nullptr);
 
     auto& renderer = handle_state_data.renderer;
-    renderer.BeginDraw();
-    Canvas canvas(renderer);
+    renderer->BeginDraw();
+    Canvas canvas(*renderer);
     {
         auto layer_guard = canvas.PushRegion(window_.RootControl()->Rect(), dirty_rect);
 
@@ -64,7 +64,7 @@ void WindowRenderFacet::HandleWMPAINT() {
     }
 
     try {
-        renderer.EndDraw();
+        renderer->EndDraw();
     }
     catch (const COMError& error) {
         if (error.code() == COMError::MakeCode(D2DERR_RECREATE_TARGET)) {

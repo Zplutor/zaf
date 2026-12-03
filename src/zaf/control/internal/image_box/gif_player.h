@@ -15,7 +15,7 @@ public:
     GifPlayer(const wic::BitmapDecoder& image_decoder);
 
     void GetImageSize(Size& pixel_size, std::pair<float, float>& resolution) override;
-    d2d::RenderBitmap GetRenderBitmap(d2d::Renderer& renderer) override;
+    std::optional<d2d::RenderBitmap> GetRenderBitmap(d2d::Renderer& renderer) override;
     void Reset() override;
 
 private:
@@ -41,8 +41,8 @@ private:
 
 private:
     wic::BitmapDecoder image_decoder_;
-    
-    d2d::BitmapRenderer composed_frame_renderer_;
+
+    std::optional<d2d::BitmapRenderer> composed_frame_renderer_;
     std::size_t frame_count_;
     Color background_color_;
     std::optional<std::size_t> total_loop_count_;
@@ -52,7 +52,7 @@ private:
     std::uint16_t current_frame_delay_;
     GifDisposal current_frame_disposal_;
     Rect current_frame_rect_;
-    d2d::RenderBitmap saved_frame_bitmap_;
+    std::optional<d2d::RenderBitmap> saved_frame_bitmap_;
     std::size_t current_loop_count_;
 };
 

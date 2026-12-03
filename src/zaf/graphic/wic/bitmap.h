@@ -1,6 +1,8 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/flags_enum.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/graphic/wic/bitmap_source.h>
 
 namespace zaf::wic {
@@ -9,15 +11,24 @@ class Palette;
 
 class Bitmap : public BitmapSource {
 public:
-    class Lock : public COMObject<IWICBitmapLock> {
+    class Lock {
     public:
-        using COMObject::COMObject;
+        explicit Lock(COMPtr<IWICBitmapLock> ptr) : ptr_(std::move(ptr)) {
+            ZAF_EXPECT(ptr_);
+        }
+
+        const COMPtr<IWICBitmapLock>& Ptr() const noexcept {
+            return ptr_;
+        }
 
         Size GetSize() const;
 
         std::uint32_t GetStride() const;
 
         void GetDataPointer(std::uint8_t*& data_pointer, std::size_t& data_size) const;
+
+    private:
+        COMPtr<IWICBitmapLock> ptr_;
     };
 
     enum LockFlag {
@@ -26,8 +37,9 @@ public:
     };
 
 public:
-    Bitmap() = default;
-    explicit Bitmap(COMPtr<IWICBitmap> ptr) : BitmapSource(ptr), inner_(std::move(ptr)) { }
+    explicit Bitmap(COMPtr<IWICBitmap> ptr) : BitmapSource(ptr), inner_(std::move(ptr)) {
+        ZAF_EXPECT(inner_);
+    }
     
     void SetResolution(double x, double y);
 

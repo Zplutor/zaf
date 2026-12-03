@@ -5,8 +5,11 @@
 #include <wincodec.h>
 #include <cstdint>
 #include <functional>
+#include <optional>
+#include <type_traits>
 #include <vector>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/base/windows/com_error.h>
 
 #undef max
@@ -14,9 +17,17 @@
 
 namespace zaf::wic {
 
-class MetadataQueryReader : public COMObject<IWICMetadataQueryReader> {
+class MetadataQueryReader {
 public:
-    using COMObject::COMObject;
+    explicit MetadataQueryReader(COMPtr<IWICMetadataQueryReader> ptr) :
+        ptr_(std::move(ptr)) {
+
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IWICMetadataQueryReader>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     template<typename ValueType>
     ValueType QueryMetadata(const std::wstring& query_expression) const {
@@ -31,14 +42,24 @@ private:
         const std::wstring& query_expression,
         const std::function<HRESULT(const PROPVARIANT&, ValueType&)>& get_value) const {
 
-        ValueType value{ };
-
         PROPVARIANT variant = { 0 };
         HRESULT result = Ptr()->GetMetadataByName(query_expression.c_str(), &variant);
         ZAF_THROW_IF_COM_ERROR(result);
 
-        result = get_value(variant, value);
-        ZAF_THROW_IF_COM_ERROR(result);
+        ValueType value = [&]() -> ValueType {
+            if constexpr (std::is_same_v<ValueType, MetadataQueryReader>) {
+                std::optional<MetadataQueryReader> reader;
+                result = Converter<MetadataQueryReader>::Convert(variant, reader);
+                ZAF_THROW_IF_COM_ERROR(result);
+                return std::move(*reader);
+            }
+            else {
+                ValueType converted{};
+                result = get_value(variant, converted);
+                ZAF_THROW_IF_COM_ERROR(result);
+                return converted;
+            }
+        }();
 
         PropVariantClear(&variant);
         return value;
@@ -168,20 +189,25 @@ private:
 
     template<>
     struct Converter<MetadataQueryReader> {
-        static HRESULT Convert(const PROPVARIANT& variant, MetadataQueryReader& value) {
+        static HRESULT Convert(
+            const PROPVARIANT& variant,
+            std::optional<MetadataQueryReader>& value) {
 
             if (variant.vt != VT_UNKNOWN) {
-                value = MetadataQueryReader{};
                 return DISP_E_TYPEMISMATCH;
             }
 
             COMPtr<IWICMetadataQueryReader> inner;
             HRESULT result = variant.punkVal->QueryInterface(inner.Reset());
-
-            value = MetadataQueryReader{ inner };
+            if (SUCCEEDED(result)) {
+                value = MetadataQueryReader{ std::move(inner) };
+            }
             return result;
         }
     };
+
+private:
+    COMPtr<IWICMetadataQueryReader> ptr_;
 };
 
 }

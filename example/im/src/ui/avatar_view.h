@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <zaf/control/control.h>
 #include <zaf/graphic/wic/bitmap_source.h>
 
@@ -14,5 +15,5 @@ protected:
     void Paint(zaf::Canvas& canvas, const zaf::Rect& dirty_rect) const override;
 
 private:
-    zaf::wic::BitmapSource image_source_;
+    std::optional<zaf::wic::BitmapSource> image_source_;
 };

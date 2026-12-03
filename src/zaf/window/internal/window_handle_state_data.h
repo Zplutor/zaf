@@ -29,7 +29,7 @@ public:
 
     HWND handle{};
 
-    d2d::WindowRenderer renderer;
+    std::optional<d2d::WindowRenderer> renderer;
     bool is_painting{};
 
     bool is_sizing_or_moving{};

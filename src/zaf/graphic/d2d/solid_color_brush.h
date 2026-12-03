@@ -1,5 +1,6 @@
 #pragma once
 
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/color.h>
 #include <zaf/graphic/d2d/brush.h>
 
@@ -12,11 +13,12 @@ namespace zaf::d2d {
  */
 class SolidColorBrush : public Brush {
 public:
-    SolidColorBrush() = default;
-
     explicit SolidColorBrush(COMPtr<ID2D1SolidColorBrush> ptr) : 
         Brush(ptr),
-        ptr_(std::move(ptr)) { }
+        ptr_(std::move(ptr)) {
+
+        ZAF_EXPECT(ptr_);
+    }
 
     /**
      Get color of brush.

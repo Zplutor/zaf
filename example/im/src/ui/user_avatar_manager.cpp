@@ -4,7 +4,7 @@
 #include <zaf/graphic/wic/imaging_factory.h>
 #include "resource.h"
 
-static zaf::wic::BitmapSource CreateUserAvatarImage(Id user_id);
+static std::optional<zaf::wic::BitmapSource> CreateUserAvatarImage(Id user_id);
 static HBITMAP GetUserAvatarData(Id user_id);
 
 UserAvatarManager& UserAvatarManager::GetInstance() {
@@ -13,7 +13,7 @@ UserAvatarManager& UserAvatarManager::GetInstance() {
 }
 
 
-zaf::wic::BitmapSource UserAvatarManager::GetUserAvatarImage(Id user_id) {
+std::optional<zaf::wic::BitmapSource> UserAvatarManager::GetUserAvatarImage(Id user_id) {
 
     auto iterator = user_avatar_images_.find(user_id);
     if (iterator != user_avatar_images_.end()) {
@@ -22,19 +22,19 @@ zaf::wic::BitmapSource UserAvatarManager::GetUserAvatarImage(Id user_id) {
 
     auto image = CreateUserAvatarImage(user_id);
     if (!image) {
-        return zaf::wic::BitmapSource();
+        return std::nullopt;
     }
 
-    user_avatar_images_.insert(std::make_pair(user_id, image));
+    user_avatar_images_.insert(std::make_pair(user_id, *image));
     return image;
 }
 
 
-static zaf::wic::BitmapSource CreateUserAvatarImage(Id user_id) {
+static std::optional<zaf::wic::BitmapSource> CreateUserAvatarImage(Id user_id) {
 
     auto bitmap_handle = GetUserAvatarData(user_id);
     if (bitmap_handle == nullptr) {
-        return zaf::wic::BitmapSource();
+        return std::nullopt;
     }
 
     zaf::wic::BitmapCreateFromHBITMAPOptions options;

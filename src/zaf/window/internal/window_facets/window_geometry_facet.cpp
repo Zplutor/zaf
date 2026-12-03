@@ -560,7 +560,7 @@ void WindowGeometryFacet::HandleWMSIZE(const Message& message) {
 
     auto& state_data = window_.lifecycle_facet_->HandleStateData();
     if (state_data.renderer) {
-        state_data.renderer.Resize(new_size);
+        state_data.renderer->Resize(new_size);
     }
 
     auto& handle_state_data = window_.lifecycle_facet_->HandleStateData();

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <zaf/base/range.h>
 #include <zaf/control/control.h>
 #include <zaf/control/event/text_changed_info.h>
@@ -444,7 +445,7 @@ private:
     bool ignore_tailing_white_spaces_{};
 
     zaf::Rect text_rect_;
-    mutable dwrite::TextLayout text_layout_;
+    mutable std::optional<dwrite::TextLayout> text_layout_;
 };
 
 ZAF_OBJECT_BEGIN(TextualControl);

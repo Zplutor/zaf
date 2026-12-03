@@ -2,15 +2,22 @@
 
 #include <Richedit.h>
 #include <richole.h>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/control/rich_edit/embedded_object.h>
 #include <zaf/control/rich_edit/object_info.h>
 
 namespace zaf::rich_edit {
 
-class OLEInterface : public COMObject<IRichEditOle> {
+class OLEInterface {
 public:
-    using COMObject::COMObject;
+    explicit OLEInterface(COMPtr<IRichEditOle> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IRichEditOle>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
     Gets total count of OLE objects in rich edit.
@@ -61,6 +68,9 @@ public:
         object_index is invalid, or other errors.
     */
     std::shared_ptr<EmbeddedObject> GetEmbeddedObjectAt(std::size_t object_index) const;
+
+private:
+    COMPtr<IRichEditOle> ptr_;
 };
 
 }

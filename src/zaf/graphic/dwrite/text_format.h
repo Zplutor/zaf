@@ -1,7 +1,8 @@
 #pragma once
 
 #include <dwrite.h>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/graphic/dwrite/line_spacing.h>
 #include <zaf/graphic/dwrite/paragraph_alignment.h>
 #include <zaf/graphic/dwrite/text_alignment.h>
@@ -15,11 +16,17 @@ namespace zaf::dwrite {
 
  You should create TextFormat instances via GraphicFactory::CreateTextFormat.
  */
-class TextFormat : public COMObject<IDWriteTextFormat> {
+class TextFormat {
 public:
-    using COMObject::COMObject;
+    explicit TextFormat(COMPtr<IDWriteTextFormat> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
 
     virtual ~TextFormat() = default;
+
+    const COMPtr<IDWriteTextFormat>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     /**
      Get the alignment option of text relative to the layout box's leading and trailing edge.
@@ -68,6 +75,9 @@ public:
 
     LineSpacing GetLineSpacing() const;
     void SetLineSpacing(const LineSpacing& line_spacing);
+
+private:
+    COMPtr<IDWriteTextFormat> ptr_;
 };
 
 }

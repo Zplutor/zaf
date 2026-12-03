@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/d2d/geometry.h>
 #include <zaf/graphic/d2d/geometry_sink.h>
 
@@ -14,16 +15,20 @@ You can create PathGeometry instances via GraphicFactory::CreatePathGeometry().
 class PathGeometry : public Geometry {
 public:
     /**
-    Constructs an invalid instance.
-    */
-    PathGeometry() = default;
-
-    /**
     Constructs an instance with a corresponding COM pointer.
+
+    @pre
+        inner is not null.
+
+    @throw zaf::PreconditionError
+        Thrown if the precondition is violated.
     */
     explicit PathGeometry(COMPtr<ID2D1PathGeometry> inner) : 
         Geometry(inner), 
-        inner_(std::move(inner)) { }
+        inner_(std::move(inner)) {
+
+        ZAF_EXPECT(inner_);
+    }
 
     /**
     Gets the number of figures.

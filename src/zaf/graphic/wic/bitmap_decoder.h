@@ -2,7 +2,8 @@
 
 #include <wincodec.h>
 #include <memory>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 #include <zaf/graphic/wic/container_format.h>
 #include <zaf/graphic/wic/bitmap_decode_frame.h>
 #include <zaf/graphic/wic/metadata_query_reader.h>
@@ -11,9 +12,15 @@ namespace zaf::wic {
 
 class Palette;
 
-class BitmapDecoder : public COMObject<IWICBitmapDecoder> {
+class BitmapDecoder {
 public:
-    using COMObject::COMObject;
+    explicit BitmapDecoder(COMPtr<IWICBitmapDecoder> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IWICBitmapDecoder>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     ContainerFormat GetContainerFormat() const;
 
@@ -24,6 +31,9 @@ public:
     BitmapDecodeFrame GetFrame(std::size_t index) const;
 
     MetadataQueryReader GetMetadataQuerier() const;
+
+private:
+    COMPtr<IWICBitmapDecoder> ptr_;
 };
 
 }

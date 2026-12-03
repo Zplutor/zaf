@@ -50,7 +50,7 @@ public:
         inner_.delimiterCount = static_cast<UINT32>(count);
     }
 
-    const TextInlineObject& Sign() const {
+    const std::optional<TextInlineObject>& Sign() const {
         return sign_;
     }
 
@@ -68,7 +68,7 @@ public:
 
 private:
     DWRITE_TRIMMING inner_{};
-    TextInlineObject sign_;
+    std::optional<TextInlineObject> sign_;
 };
 
 ZAF_OBJECT_BEGIN(TextTrimming);

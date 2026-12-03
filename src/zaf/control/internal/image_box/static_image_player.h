@@ -17,7 +17,7 @@ public:
         resolution = image_->GetResolution();
     }
 
-    d2d::RenderBitmap GetRenderBitmap(d2d::Renderer& renderer) override {
+    std::optional<d2d::RenderBitmap> GetRenderBitmap(d2d::Renderer& renderer) override {
         return image_->CreateRenderBitmap(renderer);
     }
 

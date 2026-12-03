@@ -169,14 +169,7 @@ void ComboBox::Paint(Canvas& canvas, const zaf::Rect& dirty_rect) const {
     Point bottom_point(center_point.x, center_point.y + half_height);
 
     auto path = canvas.CreateSnappedPathGeometry();
-    if (!path) {
-        return;
-    }
-
     auto sink = path.Open();
-    if (!sink) {
-        return;
-    }
 
     sink.BeginFigure(left_point, d2d::GeometrySink::BeginFigureOption::Fill);
     sink.AddLine(right_point);

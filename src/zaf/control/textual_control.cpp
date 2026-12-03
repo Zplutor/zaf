@@ -196,8 +196,8 @@ void TextualControl::UpdateTextRect(const zaf::Rect& text_rect) {
     text_rect_.size.height = (std::max)(text_rect_.size.height, 0.f);
 
     if (text_layout_) {
-        text_layout_.SetMaxWidth(text_rect_.size.width);
-        text_layout_.SetMaxHeight(text_rect_.size.height);
+        text_layout_->SetMaxWidth(text_rect_.size.width);
+        text_layout_->SetMaxHeight(text_rect_.size.height);
     }
 }
 
@@ -409,7 +409,7 @@ void TextualControl::SetTextAlignment(dwrite::TextAlignment alignment) {
     text_alignment_ = alignment;
 
     if (text_layout_) {
-        text_layout_.SetTextAlignment(alignment);
+        text_layout_->SetTextAlignment(alignment);
     }
 
     NeedRepaint();
@@ -425,7 +425,7 @@ void TextualControl::SetParagraphAlignment(dwrite::ParagraphAlignment alignment)
     paragraph_alignment_ = alignment;
 
     if (text_layout_) {
-        text_layout_.SetParagraphAlignment(alignment);
+        text_layout_->SetParagraphAlignment(alignment);
     }
 
     NeedRepaint();
@@ -441,7 +441,7 @@ void TextualControl::SetWordWrapping(dwrite::WordWrapping word_wrapping) {
     word_wrapping_ = word_wrapping;
 
     if (text_layout_) {
-        text_layout_.SetWordWrapping(word_wrapping);
+        text_layout_->SetWordWrapping(word_wrapping);
     }
 
     RaiseContentChangedEvent();
@@ -459,8 +459,8 @@ void TextualControl::SetTextTrimming(const dwrite::TextTrimming& text_trimming) 
 
     if (text_layout_) {
         auto applied_text_trimming = text_trimming;
-        ReviseTextTrimmingSign(applied_text_trimming, text_layout_);
-        text_layout_.SetTextTrimming(applied_text_trimming);
+        ReviseTextTrimmingSign(applied_text_trimming, *text_layout_);
+        text_layout_->SetTextTrimming(applied_text_trimming);
     }
 
     NeedRepaint();
@@ -476,7 +476,7 @@ void TextualControl::SetLineSpacing(const dwrite::LineSpacing& line_spacing) {
     line_spacing_ = line_spacing;
 
     if (text_layout_) {
-        text_layout_.SetLineSpacing(line_spacing);
+        text_layout_->SetLineSpacing(line_spacing);
     }
 
     NeedRepaint();
@@ -528,13 +528,13 @@ void TextualControl::OnTextModelChanged(const internal::TextModelChangedInfo& ev
 
         if (event_info.IsFontChanged()) {
             const auto& font = styled_text.GetFontAtIndex(range_index);
-            SetFontToTextLayout(font, new_range, text_layout_);
+            SetFontToTextLayout(font, new_range, *text_layout_);
         }
 
         if (event_info.IsInlineObjectChanged()) {
             auto object = styled_text.GetInlineObjectAtIndex(range_index);
             if (object) {
-                SetInlineObjectToTextLayout(object, new_range, text_layout_);
+                SetInlineObjectToTextLayout(object, new_range, *text_layout_);
             }
         }
     }
@@ -584,7 +584,7 @@ TextLayout TextualControl::GetTextLayout() const {
         text_layout_ = CreateTextLayout();
     }
 
-    return text_layout_;
+    return *text_layout_;
 }
 
 
@@ -652,7 +652,7 @@ void TextualControl::SetInlineObjectToTextLayout(
 
 
 void TextualControl::ReleaseTextLayout() {
-    text_layout_ = {};
+    text_layout_.reset();
 }
 
 }

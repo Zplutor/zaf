@@ -9,6 +9,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -1590,7 +1591,7 @@ private:
     bool is_updating_style_{};
 
     bool is_cached_painting_enabled_{};
-    d2d::BitmapRenderer cached_renderer_;
+    std::optional<d2d::BitmapRenderer> cached_renderer_;
     zaf::Rect valid_cached_renderer_rect_;
 
     std::shared_ptr<zaf::Layouter> layouter_;

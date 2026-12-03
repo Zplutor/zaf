@@ -17,10 +17,9 @@ TextTrimming TextFormat::GetTextTrimming() const {
 
 void TextFormat::SetTextTrimming(const TextTrimming& trimming) {
 
-    HRESULT hresult = Ptr()->SetTrimming(
-        &trimming.Inner(), 
-        trimming.Sign().Ptr().Inner());
-
+    const auto& sign = trimming.Sign();
+    auto sign_inline_object = sign ? sign->Ptr().Inner() : nullptr;
+    HRESULT hresult = Ptr()->SetTrimming(&trimming.Inner(), sign_inline_object);
     ZAF_THROW_IF_COM_ERROR(hresult);
 }
 

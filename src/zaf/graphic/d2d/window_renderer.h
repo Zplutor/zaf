@@ -6,8 +6,6 @@ namespace zaf::d2d {
 
 class WindowRenderer : public Renderer {
 public:
-    WindowRenderer() = default;
-
     explicit WindowRenderer(COMPtr<ID2D1HwndRenderTarget> ptr);
 
     void Resize(const Size& size);

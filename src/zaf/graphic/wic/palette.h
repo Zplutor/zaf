@@ -3,13 +3,14 @@
 #include <wincodec.h>
 #include <cstddef>
 #include <cstdint>
-#include <zaf/base/com_object.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_ptr.h>
 
 namespace zaf::wic {
 
 class BitmapSource;
 
-class Palette : public COMObject<IWICPalette> {
+class Palette {
 public:
     enum class Type {
         Custom = WICBitmapPaletteTypeCustom,
@@ -29,7 +30,13 @@ public:
     };
 
 public:
-    using COMObject::COMObject;
+    explicit Palette(COMPtr<IWICPalette> ptr) : ptr_(std::move(ptr)) {
+        ZAF_EXPECT(ptr_);
+    }
+
+    const COMPtr<IWICPalette>& Ptr() const noexcept {
+        return ptr_;
+    }
 
     void InitializeFromCustomColors(const std::uint32_t* colors, std::size_t color_count);
 
@@ -53,6 +60,9 @@ public:
     bool IsBlackWhite() const;
 
     bool IsGrayscale() const;
+
+private:
+    COMPtr<IWICPalette> ptr_;
 };
 
 }

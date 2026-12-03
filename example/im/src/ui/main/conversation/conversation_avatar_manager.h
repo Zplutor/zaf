@@ -2,6 +2,7 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <zaf/graphic/wic/bitmap_source.h>
 #include "entity/conversation.h"
 
@@ -11,10 +12,12 @@ public:
     ConversationAvatarManager(const ConversationAvatarManager&) = delete;
     ConversationAvatarManager& operator=(const ConversationAvatarManager&) = delete;
 
-    zaf::wic::BitmapSource GetConversationAvatarImage(const std::shared_ptr<Conversation>& conversation);
+    std::optional<zaf::wic::BitmapSource> GetConversationAvatarImage(
+        const std::shared_ptr<Conversation>& conversation);
 
 private:
-    zaf::wic::BitmapSource GenerateConversationAvatarImage(const std::shared_ptr<Conversation>& conversation);
+    std::optional<zaf::wic::BitmapSource> GenerateConversationAvatarImage(
+        const std::shared_ptr<Conversation>& conversation);
     zaf::wic::BitmapSource CombineMultiUserConversationAvatarImage(const std::vector<Id>& member_ids);
 
 private:

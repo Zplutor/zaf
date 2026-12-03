@@ -29,8 +29,6 @@ bool IsContentNodeType(XMLNodeType node_type) {
 
 XMLReader::XMLReader(Stream stream) {
 
-    ZAF_EXPECT(stream);
-
     inner_ = CreateIXmlReader();
 
     HRESULT hresult = inner_->SetInput(stream.Ptr().Inner());
@@ -39,8 +37,6 @@ XMLReader::XMLReader(Stream stream) {
 
 
 XMLReader::XMLReader(Stream stream, const XMLInputOptions& options) {
-
-    ZAF_EXPECT(stream);
 
     COMPtr<IXmlReaderInput> input;
     HRESULT hresult = CreateXmlReaderInputWithEncodingCodePage(
