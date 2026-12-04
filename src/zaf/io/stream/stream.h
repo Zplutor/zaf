@@ -204,7 +204,7 @@ public:
 
 public:
     /**
-    Constructs the instance with the specified COM pointer.
+    Creates an instance with the specified COM pointer.
 
     @param ptr
         The COM pointer that the instance owns.
@@ -215,8 +215,9 @@ public:
     @throw zaf::PreconditionError
         Thrown if the precondition is violated.
     */
-    explicit Stream(COMPtr<IStream> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Stream FromPtr(COMPtr<IStream> ptr) {
+        ZAF_EXPECT(ptr);
+        return Stream{ std::move(ptr) };
     }
 
     /**
@@ -331,6 +332,9 @@ public:
         Only memory streams support getting the underlying buffer.
     */
     const std::byte* UnderlyingBuffer() const noexcept;
+
+protected:
+    explicit Stream(COMPtr<IStream> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IStream> ptr_;

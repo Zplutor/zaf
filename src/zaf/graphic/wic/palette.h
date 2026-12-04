@@ -30,8 +30,9 @@ public:
     };
 
 public:
-    explicit Palette(COMPtr<IWICPalette> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Palette FromPtr(COMPtr<IWICPalette> ptr) {
+        ZAF_EXPECT(ptr);
+        return Palette{ std::move(ptr) };
     }
 
     const COMPtr<IWICPalette>& Ptr() const noexcept {
@@ -60,6 +61,9 @@ public:
     bool IsBlackWhite() const;
 
     bool IsGrayscale() const;
+
+protected:
+    explicit Palette(COMPtr<IWICPalette> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IWICPalette> ptr_;

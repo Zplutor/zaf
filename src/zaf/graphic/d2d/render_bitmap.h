@@ -13,8 +13,9 @@ class Renderer;
 
 class RenderBitmap {
 public:
-    explicit RenderBitmap(COMPtr<ID2D1Bitmap> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static RenderBitmap FromPtr(COMPtr<ID2D1Bitmap> ptr) {
+        ZAF_EXPECT(ptr);
+        return RenderBitmap{ std::move(ptr) };
     }
 
     const COMPtr<ID2D1Bitmap>& Ptr() const noexcept {
@@ -61,6 +62,9 @@ public:
         const d2d::Renderer& renderer,
         const Rect& renderer_rect,
         const Point& to_position);
+
+protected:
+    explicit RenderBitmap(COMPtr<ID2D1Bitmap> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1Bitmap> ptr_;

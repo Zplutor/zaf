@@ -7,7 +7,7 @@ namespace zaf::dwrite {
 std::wstring TextLayout::GetFontFamilyName(std::size_t position, Range* range) const {
 
     UINT32 family_name_length = 0;
-    HRESULT result = Inner()->GetFontFamilyNameLength(
+    HRESULT result = Ptr()->GetFontFamilyNameLength(
         static_cast<UINT32>(position),
         &family_name_length);
 
@@ -20,7 +20,7 @@ std::wstring TextLayout::GetFontFamilyName(std::size_t position, Range* range) c
     const std::size_t buffer_length = family_name_length + 1;
     auto buffer = std::make_unique<wchar_t[]>(buffer_length);
     DWRITE_TEXT_RANGE text_range = { 0 };
-    result = Inner()->GetFontFamilyName(
+    result = Ptr()->GetFontFamilyName(
         static_cast<UINT32>(position),
         buffer.get(), 
         static_cast<UINT32>(buffer_length),
@@ -40,7 +40,7 @@ float TextLayout::GetFontSize(std::size_t position, Range* range) const {
 
     float font_size = 0;
     DWRITE_TEXT_RANGE text_range = { 0 };
-    HRESULT result = Inner()->GetFontSize(
+    HRESULT result = Ptr()->GetFontSize(
         static_cast<UINT32>(position),
         &font_size, 
         range == nullptr ? nullptr : &text_range);
@@ -59,7 +59,7 @@ FontStyle TextLayout::GetFontStyle(std::size_t position, Range* range) const {
 
     DWRITE_FONT_STYLE font_style = DWRITE_FONT_STYLE_NORMAL;
     DWRITE_TEXT_RANGE text_range = { 0 };
-    HRESULT result = Inner()->GetFontStyle(
+    HRESULT result = Ptr()->GetFontStyle(
         static_cast<UINT32>(position),
         &font_style, 
         range == nullptr ? nullptr : &text_range);
@@ -78,7 +78,7 @@ int TextLayout::GetFontWeight(std::size_t position, Range* range) const {
 
     DWRITE_FONT_WEIGHT font_weight = static_cast<DWRITE_FONT_WEIGHT>(0);
     DWRITE_TEXT_RANGE text_range = { 0 };
-    HRESULT result = Inner()->GetFontWeight(
+    HRESULT result = Ptr()->GetFontWeight(
         static_cast<UINT32>(position),
         &font_weight, 
         range == nullptr ? nullptr : &text_range);
@@ -97,7 +97,7 @@ bool TextLayout::HasUnderline(std::size_t position, Range* range) const {
 
     BOOL has_underline = FALSE;
     DWRITE_TEXT_RANGE text_range = { 0 };
-    HRESULT result = Inner()->GetUnderline(
+    HRESULT result = Ptr()->GetUnderline(
         static_cast<UINT32>(position),
         &has_underline, 
         range == nullptr ? nullptr : &text_range);
@@ -116,7 +116,7 @@ d2d::Brush TextLayout::GetBrush(std::size_t position, Range* range) {
 
     IUnknown* drawing_effect = nullptr;
     DWRITE_TEXT_RANGE text_range = { 0 };
-    HRESULT result = Inner()->GetDrawingEffect(
+    HRESULT result = Ptr()->GetDrawingEffect(
         static_cast<UINT32>(position),
         &drawing_effect, 
         &text_range);
@@ -128,14 +128,14 @@ d2d::Brush TextLayout::GetBrush(std::size_t position, Range* range) {
     drawing_effect->Release();
     ZAF_THROW_IF_COM_ERROR(result);
 
-    return d2d::Brush(brush_inner);
+    return d2d::Brush::FromPtr(std::move(brush_inner));
 }
 
 
 std::vector<LineMetrics> TextLayout::GetLineMetrics() const {
 
     UINT32 line_count{};
-    HRESULT hresult = Inner()->GetLineMetrics(nullptr, 0, &line_count);
+    HRESULT hresult = Ptr()->GetLineMetrics(nullptr, 0, &line_count);
     if (hresult != E_NOT_SUFFICIENT_BUFFER) {
         ZAF_THROW_IF_COM_ERROR(hresult);
     }
@@ -143,7 +143,7 @@ std::vector<LineMetrics> TextLayout::GetLineMetrics() const {
     std::vector<LineMetrics> result;
     result.resize(line_count);
 
-    hresult = Inner()->GetLineMetrics(
+    hresult = Ptr()->GetLineMetrics(
         reinterpret_cast<DWRITE_LINE_METRICS*>(result.data()),
         static_cast<UINT32>(result.size()),
         &line_count);
@@ -158,7 +158,7 @@ std::vector<LineMetrics> TextLayout::GetLineMetrics() const {
 TextMetrics TextLayout::GetMetrics() const {
 
     TextMetrics text_metrics;
-    HRESULT result = Inner()->GetMetrics(&text_metrics.Inner());
+    HRESULT result = Ptr()->GetMetrics(&text_metrics.Inner());
 
     ZAF_THROW_IF_COM_ERROR(result);
 
@@ -169,7 +169,7 @@ TextMetrics TextLayout::GetMetrics() const {
 HitTestIndexMetrics TextLayout::HitTestIndex(std::size_t index, bool is_trailing_hit) const {
 
     HitTestIndexMetrics result;
-    HRESULT hresult = Inner()->HitTestTextPosition(
+    HRESULT hresult = Ptr()->HitTestTextPosition(
         static_cast<UINT32>(index),
         is_trailing_hit,
         &result.Inner().x,
@@ -184,7 +184,7 @@ HitTestIndexMetrics TextLayout::HitTestIndex(std::size_t index, bool is_trailing
 HitTestPointMetrics TextLayout::HitTestPoint(const Point& point) const {
 
     HitTestPointMetrics result;
-    HRESULT hresult = Inner()->HitTestPoint(
+    HRESULT hresult = Ptr()->HitTestPoint(
         point.x,
         point.y,
         &result.Inner().is_trailing_hit,
@@ -199,7 +199,7 @@ HitTestPointMetrics TextLayout::HitTestPoint(const Point& point) const {
 std::vector<HitTestMetrics> TextLayout::HitTestRange(const Range& range) const {
 
     UINT32 metrics_count{};
-    HRESULT hresult = Inner()->HitTestTextRange(
+    HRESULT hresult = Ptr()->HitTestTextRange(
         static_cast<UINT32>(range.index),
         static_cast<UINT32>(range.length),
         0,
@@ -216,7 +216,7 @@ std::vector<HitTestMetrics> TextLayout::HitTestRange(const Range& range) const {
     std::vector<HitTestMetrics> result;
     result.resize(metrics_count);
 
-    hresult = Inner()->HitTestTextRange(
+    hresult = Ptr()->HitTestTextRange(
         static_cast<UINT32>(range.index),
         static_cast<UINT32>(range.length),
         0,
@@ -232,7 +232,7 @@ std::vector<HitTestMetrics> TextLayout::HitTestRange(const Range& range) const {
 
 void TextLayout::SetInlineObject(const TextInlineObject& object, const Range& range) {
 
-    HRESULT hresult = Inner()->SetInlineObject(object.Ptr().Inner(), range.ToDWRITETEXTRANGE());
+    HRESULT hresult = Ptr()->SetInlineObject(object.Ptr().Inner(), range.ToDWRITETEXTRANGE());
     ZAF_THROW_IF_COM_ERROR(hresult);
 }
 

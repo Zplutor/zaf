@@ -8,25 +8,28 @@ namespace zaf::d2d {
 
 class RoundedRectangleGeometry : public Geometry {
 public:
-    RoundedRectangleGeometry(COMPtr<ID2D1RoundedRectangleGeometry> inner) : 
-        Geometry(inner),
-        inner_(std::move(inner)) {
-
-        ZAF_EXPECT(inner_);
+    static RoundedRectangleGeometry FromPtr(COMPtr<ID2D1RoundedRectangleGeometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return RoundedRectangleGeometry{ std::move(ptr) };
     }
 
     RoundedRect GetRoundedRect() const {
         D2D1_ROUNDED_RECT rounded_rect = { 0 };
-        Inner()->GetRoundedRect(&rounded_rect);
+        Ptr()->GetRoundedRect(&rounded_rect);
         return RoundedRect::FromD2D1ROUNDEDRECT(rounded_rect);
     }
 
-    const COMPtr<ID2D1RoundedRectangleGeometry>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<ID2D1RoundedRectangleGeometry>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit RoundedRectangleGeometry(COMPtr<ID2D1RoundedRectangleGeometry> ptr) noexcept :
+        Geometry(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<ID2D1RoundedRectangleGeometry> inner_;
+    COMPtr<ID2D1RoundedRectangleGeometry> ptr_;
 };
 
 }

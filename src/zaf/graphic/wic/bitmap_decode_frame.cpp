@@ -6,10 +6,10 @@ namespace zaf::wic {
 MetadataQueryReader BitmapDecodeFrame::GetMetadataQuerier() const {
 
     COMPtr<IWICMetadataQueryReader> ptr;
-    HRESULT result = Inner()->GetMetadataQueryReader(ptr.Reset());
+    HRESULT result = Ptr()->GetMetadataQueryReader(ptr.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return MetadataQueryReader(ptr);
+    return MetadataQueryReader::FromPtr(std::move(ptr));
 }
 
 }

@@ -62,7 +62,7 @@ d2d::WindowRenderer GraphicFactory::CreateWindowRenderer(HWND window_handle) {
     );
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::WindowRenderer(renderer_inner);
+    return d2d::WindowRenderer::FromPtr(std::move(renderer_inner));
 }
 
 
@@ -72,12 +72,12 @@ d2d::Renderer GraphicFactory::CreateBitmapRenderer(
 
     COMPtr<ID2D1RenderTarget> inner;
     HRESULT com_error = d2d_factory_handle_->CreateWicBitmapRenderTarget(
-        image_source.Inner().Inner(),
+        image_source.Ptr().Inner(),
         properties.Inner(),
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(com_error);
-    return d2d::Renderer(inner);
+    return d2d::Renderer::FromPtr(std::move(inner));
 }
 
 
@@ -89,7 +89,7 @@ d2d::RectangleGeometry GraphicFactory::CreateRectangleGeometry(const Rect& rect)
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::RectangleGeometry(inner);
+    return d2d::RectangleGeometry::FromPtr(std::move(inner));
 }
 
 
@@ -102,7 +102,7 @@ d2d::RoundedRectangleGeometry GraphicFactory::CreateRoundedRectangleGeometry(
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::RoundedRectangleGeometry(inner);
+    return d2d::RoundedRectangleGeometry::FromPtr(std::move(inner));
 }
 
 
@@ -114,7 +114,7 @@ d2d::EllipseGeometry GraphicFactory::CreateEllipseGeometry(const Ellipse& ellips
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::EllipseGeometry{ inner };
+    return d2d::EllipseGeometry::FromPtr(std::move(inner));
 }
 
 
@@ -124,7 +124,7 @@ d2d::PathGeometry GraphicFactory::CreatePathGeometry() {
     HRESULT result = d2d_factory_handle_->CreatePathGeometry(inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::PathGeometry(inner);
+    return d2d::PathGeometry::FromPtr(std::move(inner));
 }
 
 
@@ -139,7 +139,7 @@ d2d::TransformedGeometry GraphicFactory::CreateTransformedGeometry(
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::TransformedGeometry(inner);
+    return d2d::TransformedGeometry::FromPtr(std::move(inner));
 }
 
 
@@ -154,7 +154,7 @@ d2d::StrokeStyle GraphicFactory::CreateStrokeStyle(const d2d::StrokeStylePropert
     );
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return d2d::StrokeStyle(inner);
+    return d2d::StrokeStyle::FromPtr(std::move(inner));
 }
 
 
@@ -173,7 +173,7 @@ TextFormat GraphicFactory::CreateTextFormat(const TextFormatProperties& properti
     );
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return TextFormat(inner);
+    return TextFormat::FromPtr(std::move(inner));
 }
 
 
@@ -193,7 +193,7 @@ TextLayout GraphicFactory::CreateTextLayout(
     );
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return TextLayout(inner);
+    return TextLayout::FromPtr(std::move(inner));
 }
 
 
@@ -203,7 +203,7 @@ FontCollection GraphicFactory::GetSystemFontCollection() {
     HRESULT result = dwrite_factory_handle_->GetSystemFontCollection(inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return FontCollection(inner);
+    return FontCollection::FromPtr(std::move(inner));
 }
 
 
@@ -216,7 +216,7 @@ TextInlineObject GraphicFactory::CreateEllipsisTrimmingSign(
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(hresult);
-    return TextInlineObject(inner);
+    return TextInlineObject::FromPtr(std::move(inner));
 }
 
 }

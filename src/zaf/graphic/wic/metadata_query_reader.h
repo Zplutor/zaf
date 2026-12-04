@@ -19,10 +19,9 @@ namespace zaf::wic {
 
 class MetadataQueryReader {
 public:
-    explicit MetadataQueryReader(COMPtr<IWICMetadataQueryReader> ptr) :
-        ptr_(std::move(ptr)) {
-
-        ZAF_EXPECT(ptr_);
+    static MetadataQueryReader FromPtr(COMPtr<IWICMetadataQueryReader> ptr) {
+        ZAF_EXPECT(ptr);
+        return MetadataQueryReader{ std::move(ptr) };
     }
 
     const COMPtr<IWICMetadataQueryReader>& Ptr() const noexcept {
@@ -200,11 +199,15 @@ private:
             COMPtr<IWICMetadataQueryReader> inner;
             HRESULT result = variant.punkVal->QueryInterface(inner.Reset());
             if (SUCCEEDED(result)) {
-                value = MetadataQueryReader{ std::move(inner) };
+                value = MetadataQueryReader::FromPtr(std::move(inner));
             }
             return result;
         }
     };
+
+protected:
+    explicit MetadataQueryReader(COMPtr<IWICMetadataQueryReader> ptr) noexcept :
+        ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IWICMetadataQueryReader> ptr_;

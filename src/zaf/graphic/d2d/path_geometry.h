@@ -15,19 +15,20 @@ You can create PathGeometry instances via GraphicFactory::CreatePathGeometry().
 class PathGeometry : public Geometry {
 public:
     /**
-    Constructs an instance with a corresponding COM pointer.
+    Creates an instance with the specified COM pointer.
+
+    @param ptr
+        The COM pointer that the instance owns.
 
     @pre
-        inner is not null.
+        ptr is not null.
 
     @throw zaf::PreconditionError
         Thrown if the precondition is violated.
     */
-    explicit PathGeometry(COMPtr<ID2D1PathGeometry> inner) : 
-        Geometry(inner), 
-        inner_(std::move(inner)) {
-
-        ZAF_EXPECT(inner_);
+    static PathGeometry FromPtr(COMPtr<ID2D1PathGeometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return PathGeometry{ std::move(ptr) };
     }
 
     /**
@@ -55,12 +56,17 @@ public:
     */
     GeometrySink Open();
 
-    const COMPtr<ID2D1PathGeometry>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<ID2D1PathGeometry>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit PathGeometry(COMPtr<ID2D1PathGeometry> ptr) noexcept :
+        Geometry(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<ID2D1PathGeometry> inner_;
+    COMPtr<ID2D1PathGeometry> ptr_;
 };
 
 }

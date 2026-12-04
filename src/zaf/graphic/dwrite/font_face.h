@@ -13,8 +13,9 @@ class FontFamily;
 
 class FontFace {
 public:
-    explicit FontFace(COMPtr<IDWriteFont> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static FontFace FromPtr(COMPtr<IDWriteFont> ptr) {
+        ZAF_EXPECT(ptr);
+        return FontFace{ std::move(ptr) };
     }
 
     const COMPtr<IDWriteFont>& Ptr() const noexcept {
@@ -40,6 +41,9 @@ public:
     bool IsSymbolFont() const {
         return Ptr()->IsSymbolFont() != FALSE;
     }
+
+protected:
+    explicit FontFace(COMPtr<IDWriteFont> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteFont> ptr_;

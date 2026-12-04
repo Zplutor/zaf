@@ -111,16 +111,20 @@ public:
 
 public:
     /**
-    Constructs an instance with the specified corresponding COM pointer.
+    Creates an instance with the specified COM pointer.
+
+    @param ptr
+        The COM pointer that the instance owns.
 
     @pre
-        inner is not null.
+        ptr is not null.
 
     @throw zaf::PreconditionError
         Thrown if the precondition is violated.
     */
-    explicit GeometrySink(COMPtr<ID2D1GeometrySink> inner) : ptr_(std::move(inner)) {
-        ZAF_EXPECT(ptr_);
+    static GeometrySink FromPtr(COMPtr<ID2D1GeometrySink> ptr) {
+        ZAF_EXPECT(ptr);
+        return GeometrySink{ std::move(ptr) };
     }
 
     const COMPtr<ID2D1GeometrySink>& Ptr() const noexcept {
@@ -228,6 +232,9 @@ public:
         HRESULT result = Ptr()->Close();
         ZAF_THROW_IF_COM_ERROR(result);
     }
+
+protected:
+    explicit GeometrySink(COMPtr<ID2D1GeometrySink> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1GeometrySink> ptr_;

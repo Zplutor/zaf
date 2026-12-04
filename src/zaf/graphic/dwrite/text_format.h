@@ -18,8 +18,9 @@ namespace zaf::dwrite {
  */
 class TextFormat {
 public:
-    explicit TextFormat(COMPtr<IDWriteTextFormat> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static TextFormat FromPtr(COMPtr<IDWriteTextFormat> ptr) {
+        ZAF_EXPECT(ptr);
+        return TextFormat{ std::move(ptr) };
     }
 
     virtual ~TextFormat() = default;
@@ -75,6 +76,9 @@ public:
 
     LineSpacing GetLineSpacing() const;
     void SetLineSpacing(const LineSpacing& line_spacing);
+
+protected:
+    explicit TextFormat(COMPtr<IDWriteTextFormat> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteTextFormat> ptr_;

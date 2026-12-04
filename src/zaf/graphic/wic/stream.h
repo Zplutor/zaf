@@ -10,8 +10,9 @@ namespace zaf::wic {
 
 class Stream {
 public:
-    explicit Stream(COMPtr<IWICStream> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Stream FromPtr(COMPtr<IWICStream> ptr) {
+        ZAF_EXPECT(ptr);
+        return Stream{ std::move(ptr) };
     }
 
     const COMPtr<IWICStream>& Ptr() const noexcept {
@@ -29,6 +30,9 @@ public:
         HRESULT com_error = Ptr()->InitializeFromIStream(stream.Ptr().Inner());
         ZAF_THROW_IF_COM_ERROR(com_error);
     }
+
+protected:
+    explicit Stream(COMPtr<IWICStream> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IWICStream> ptr_;

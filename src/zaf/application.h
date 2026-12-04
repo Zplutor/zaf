@@ -3,10 +3,12 @@
 #include <Windows.h>
 #include <filesystem>
 #include <memory>
+#include <optional>
 #include <set>
 #include <system_error>
 #include <zaf/application_event_infos.h>
 #include <zaf/config.h>
+#include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/rx/subject/single_subject.h>
 #include <zaf/rx/subject/subject.h>
 #include <zaf/rx/disposable_host.h>
@@ -28,10 +30,6 @@ namespace internal {
 class SystemMessageWindow;
 class WindowLifecycleFacet;
 class WindowVisibilityFacet;
-}
-
-namespace wic {
-class ImagingFactory;
 }
 
 class ApplicationDelegate;
@@ -160,7 +158,7 @@ public:
         return *graphic_factory_;
     }
 
-    wic::ImagingFactory& GetImagingFactory() const {
+    wic::ImagingFactory& GetImagingFactory() {
         return *imaging_factory_;
     }
 
@@ -288,7 +286,7 @@ private:
     std::unique_ptr<rx::internal::RxRuntime> rx_runtime_;
     std::unique_ptr<ResourceFactory> resource_factory_;
     std::unique_ptr<GraphicFactory> graphic_factory_;
-    std::unique_ptr<wic::ImagingFactory> imaging_factory_;
+    std::optional<wic::ImagingFactory> imaging_factory_;
     std::unique_ptr<WindowClassRegistry> window_class_registry_;
     std::unique_ptr<internal::SystemMessageWindow> system_message_window_;
     std::unique_ptr<ScreenManager> screen_manager_;

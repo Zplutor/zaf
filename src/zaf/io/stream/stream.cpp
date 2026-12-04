@@ -12,7 +12,7 @@ namespace zaf {
 namespace {
 
 Stream MakeMemoryStream(std::unique_ptr<MemoryStreamCore> core) {
-    return Stream{ MakeCOMPtr<internal::MemoryStreamImpl>(std::move(core)) };
+    return Stream::FromPtr(MakeCOMPtr<internal::MemoryStreamImpl>(std::move(core)));
 }
 
 }
@@ -59,7 +59,7 @@ Stream Stream::FromFile(const std::filesystem::path& path) {
         inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(hresult);
-    return Stream{ inner };
+    return Stream::FromPtr(std::move(inner));
 }
 
 

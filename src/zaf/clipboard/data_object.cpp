@@ -10,7 +10,7 @@
 namespace zaf::clipboard {
 
 DataObject DataObject::Create() {
-    return DataObject{ MakeCOMPtr<internal::DataObjectImpl>() };
+    return DataObject::FromPtr(MakeCOMPtr<internal::DataObjectImpl>());
 }
 
 
@@ -20,7 +20,7 @@ DataDescriptorEnumerator DataObject::EnumerateDataDescriptors() const {
     HRESULT hresult = Ptr()->EnumFormatEtc(DATADIR_GET, enumerator_inner.Reset());
     ZAF_THROW_IF_COM_ERROR(hresult);
 
-    return DataDescriptorEnumerator{ enumerator_inner };
+    return DataDescriptorEnumerator::FromPtr(std::move(enumerator_inner));
 }
 
 

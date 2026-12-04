@@ -13,8 +13,9 @@ namespace zaf::d2d {
  */
 class Brush {
 public:
-    explicit Brush(COMPtr<ID2D1Brush> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Brush FromPtr(COMPtr<ID2D1Brush> ptr) {
+        ZAF_EXPECT(ptr);
+        return Brush{ std::move(ptr) };
     }
 
     virtual ~Brush() = default;
@@ -36,6 +37,9 @@ public:
     void SetOpacity(float opacity) {
         Ptr()->SetOpacity(opacity);
     }
+
+protected:
+    explicit Brush(COMPtr<ID2D1Brush> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1Brush> ptr_;

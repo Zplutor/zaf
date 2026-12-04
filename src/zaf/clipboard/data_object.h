@@ -27,8 +27,9 @@ public:
     */
     static DataObject Create();
 
-    explicit DataObject(COMPtr<IDataObject> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static DataObject FromPtr(COMPtr<IDataObject> ptr) {
+        ZAF_EXPECT(ptr);
+        return DataObject{ std::move(ptr) };
     }
 
     const COMPtr<IDataObject>& Ptr() const noexcept {
@@ -45,6 +46,9 @@ public:
 
     std::wstring GetText() const;
     void SetText(std::wstring text);
+
+protected:
+    explicit DataObject(COMPtr<IDataObject> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDataObject> ptr_;

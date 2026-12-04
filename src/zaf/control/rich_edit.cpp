@@ -1654,7 +1654,7 @@ rich_edit::OLEInterface RichEdit::GetOLEInterface() const {
         nullptr);
 
     ZAF_THROW_IF_COM_ERROR(hresult);
-    return rich_edit::OLEInterface{ inner };
+    return rich_edit::OLEInterface::FromPtr(std::move(inner));
 }
 
 

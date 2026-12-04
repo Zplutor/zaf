@@ -37,7 +37,7 @@ BitmapDecodeFrame BitmapDecoder::GetFrame(std::size_t index) const {
     HRESULT result = Ptr()->GetFrame(static_cast<UINT>(index), inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return BitmapDecodeFrame(inner);
+    return BitmapDecodeFrame::FromPtr(std::move(inner));
 }
 
 
@@ -47,7 +47,7 @@ MetadataQueryReader BitmapDecoder::GetMetadataQuerier() const {
     HRESULT result = Ptr()->GetMetadataQueryReader(inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return MetadataQueryReader(inner);
+    return MetadataQueryReader::FromPtr(std::move(inner));
 }
 
 }

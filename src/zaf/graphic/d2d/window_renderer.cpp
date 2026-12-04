@@ -3,11 +3,21 @@
 
 namespace zaf::d2d {
 
-WindowRenderer::WindowRenderer(COMPtr<ID2D1HwndRenderTarget> ptr) : 
+WindowRenderer WindowRenderer::FromPtr(COMPtr<ID2D1HwndRenderTarget> ptr) {
+    ZAF_EXPECT(ptr);
+    return WindowRenderer{ std::move(ptr) };
+}
+
+
+WindowRenderer::WindowRenderer(COMPtr<ID2D1HwndRenderTarget> ptr) noexcept : 
     Renderer(ptr), 
     ptr_(std::move(ptr)) {
 
-    ZAF_EXPECT(ptr_);
+}
+
+
+const COMPtr<ID2D1HwndRenderTarget>& WindowRenderer::Ptr() const noexcept {
+    return ptr_;
 }
 
 

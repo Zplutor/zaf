@@ -10,7 +10,7 @@ FontFamily FontCollection::GetFontFamily(std::size_t index) const {
     HRESULT result = Ptr()->GetFontFamily(static_cast<UINT32>(index), font_family_inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return FontFamily(font_family_inner);
+    return FontFamily::FromPtr(std::move(font_family_inner));
 }
 
 

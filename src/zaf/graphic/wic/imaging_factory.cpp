@@ -22,7 +22,7 @@ BitmapDecoder ImagingFactory::CreateDecoderFromFile(
         ptr.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return BitmapDecoder{ ptr };
+    return BitmapDecoder::FromPtr(std::move(ptr));
 }
 
 
@@ -38,7 +38,7 @@ BitmapDecoder ImagingFactory::CreateDecoderFromStream(
         ptr.Reset());
 
     ZAF_THROW_IF_COM_ERROR(com_error);
-    return BitmapDecoder{ ptr };
+    return BitmapDecoder::FromPtr(std::move(ptr));
 }
 
 
@@ -53,7 +53,7 @@ Bitmap ImagingFactory::CreateBitmap(const Size& size, const BitmapCreateOptions&
         ptr.Reset());
 
     ZAF_THROW_IF_COM_ERROR(com_error);
-    return Bitmap{ ptr };
+    return Bitmap::FromPtr(std::move(ptr));
 }
 
 }

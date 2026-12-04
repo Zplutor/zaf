@@ -14,21 +14,20 @@ namespace zaf::d2d {
 class TransformedGeometry : public Geometry {
 public:
     /**
-     Construct the instance with specified handle.
+    Creates an instance with the specified COM pointer.
 
-     See also Geometry::Geometry.
+    @param ptr
+        The COM pointer that the instance owns.
 
-     @pre
-         inner is not null.
+    @pre
+        ptr is not null.
 
-     @throw zaf::PreconditionError
-         Thrown if the precondition is violated.
-     */
-    TransformedGeometry(COMPtr<ID2D1TransformedGeometry> inner) :
-        Geometry(inner),
-        inner_(std::move(inner)) {
-
-        ZAF_EXPECT(inner_);
+    @throw zaf::PreconditionError
+        Thrown if the precondition is violated.
+    */
+    static TransformedGeometry FromPtr(COMPtr<ID2D1TransformedGeometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return TransformedGeometry{ std::move(ptr) };
     }
 
     /**
@@ -36,8 +35,8 @@ public:
      */
     std::shared_ptr<Geometry> GetSourceGeometry() const {
         COMPtr<ID2D1Geometry> inner;
-        Inner()->GetSourceGeometry(inner.Reset());
-        return std::make_shared<Geometry>(inner);
+        Ptr()->GetSourceGeometry(inner.Reset());
+        return std::make_shared<Geometry>(Geometry::FromPtr(std::move(inner)));
     }
 
     /**
@@ -45,16 +44,21 @@ public:
      */
     TransformMatrix GetTransformMatrix() const {
         D2D1::Matrix3x2F matrix;
-        Inner()->GetTransform(&matrix);
+        Ptr()->GetTransform(&matrix);
         return TransformMatrix::FromD2D1MATRIX3X2F(matrix);
     }
 
-    const COMPtr<ID2D1TransformedGeometry>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<ID2D1TransformedGeometry>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit TransformedGeometry(COMPtr<ID2D1TransformedGeometry> ptr) noexcept :
+        Geometry(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<ID2D1TransformedGeometry> inner_;
+    COMPtr<ID2D1TransformedGeometry> ptr_;
 };
 
 }

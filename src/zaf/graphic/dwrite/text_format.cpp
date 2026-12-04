@@ -10,7 +10,7 @@ TextTrimming TextFormat::GetTextTrimming() const {
     HRESULT hresult = Ptr()->GetTrimming(&result.Inner(), trimming_sign.Reset());
     ZAF_THROW_IF_COM_ERROR(hresult);
 
-    result.SetSign(TextInlineObject{ trimming_sign });
+    result.SetSign(TextInlineObject::FromPtr(std::move(trimming_sign)));
     return result;
 }
 

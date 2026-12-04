@@ -6,13 +6,15 @@ namespace zaf::d2d {
 
 class BitmapRenderer : public Renderer {
 public:
-    explicit BitmapRenderer(COMPtr<ID2D1BitmapRenderTarget> ptr);
+    static BitmapRenderer FromPtr(COMPtr<ID2D1BitmapRenderTarget> ptr);
 
+public:
     RenderBitmap GetBitmap() const;
 
-    const COMPtr<ID2D1BitmapRenderTarget>& Ptr() const noexcept {
-        return ptr_;
-    }
+    const COMPtr<ID2D1BitmapRenderTarget>& Ptr() const noexcept;
+
+protected:
+    explicit BitmapRenderer(COMPtr<ID2D1BitmapRenderTarget> ptr) noexcept;
 
 private:
     COMPtr<ID2D1BitmapRenderTarget> ptr_;

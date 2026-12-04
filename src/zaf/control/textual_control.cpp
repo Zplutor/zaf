@@ -647,7 +647,7 @@ void TextualControl::SetInlineObjectToTextLayout(
         std::move(object),
         std::move(inline_object_painter_));
 
-    text_layout.SetInlineObject(TextInlineObject{ bridge }, range);
+    text_layout.SetInlineObject(TextInlineObject::FromPtr(std::move(bridge)), range);
 }
 
 

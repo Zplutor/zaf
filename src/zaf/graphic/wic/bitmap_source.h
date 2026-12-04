@@ -12,8 +12,9 @@ class Palette;
 
 class BitmapSource {
 public:
-    explicit BitmapSource(COMPtr<IWICBitmapSource> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static BitmapSource FromPtr(COMPtr<IWICBitmapSource> ptr) {
+        ZAF_EXPECT(ptr);
+        return BitmapSource{ std::move(ptr) };
     }
 
     virtual ~BitmapSource() = default;
@@ -33,6 +34,9 @@ public:
         std::uint8_t* buffer) const;
 
     void CopyPalette(Palette& palette) const;
+
+protected:
+    explicit BitmapSource(COMPtr<IWICBitmapSource> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IWICBitmapSource> ptr_;

@@ -13,11 +13,9 @@ namespace zaf::d2d {
  */
 class RectangleGeometry : public Geometry {
 public:
-    explicit RectangleGeometry(COMPtr<ID2D1RectangleGeometry> inner) :
-        Geometry(inner),
-        inner_(std::move(inner)) {
-
-        ZAF_EXPECT(inner_);
+    static RectangleGeometry FromPtr(COMPtr<ID2D1RectangleGeometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return RectangleGeometry{ std::move(ptr) };
     }
 
     /**
@@ -26,16 +24,21 @@ public:
     Rect GetRect() const {
 
         D2D1_RECT_F rect = { 0 };
-        Inner()->GetRect(&rect);
+        Ptr()->GetRect(&rect);
         return Rect::FromD2D1RECTF(rect);
     }
 
-    const COMPtr<ID2D1RectangleGeometry>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<ID2D1RectangleGeometry>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit RectangleGeometry(COMPtr<ID2D1RectangleGeometry> ptr) noexcept :
+        Geometry(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<ID2D1RectangleGeometry> inner_;
+    COMPtr<ID2D1RectangleGeometry> ptr_;
 };
 
 }

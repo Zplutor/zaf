@@ -23,8 +23,9 @@ public:
     typedef internal::ComContainerEnumerator<FontCollection, FontFamily> Enumerator;
 
 public:
-    explicit FontCollection(COMPtr<IDWriteFontCollection> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static FontCollection FromPtr(COMPtr<IDWriteFontCollection> ptr) {
+        ZAF_EXPECT(ptr);
+        return FontCollection{ std::move(ptr) };
     }
 
     const COMPtr<IDWriteFontCollection>& Ptr() const noexcept {
@@ -70,6 +71,9 @@ public:
      Get an enumerator for font families.
      */
     Enumerator GetEnumerator() const;
+
+protected:
+    explicit FontCollection(COMPtr<IDWriteFontCollection> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteFontCollection> ptr_;

@@ -11,8 +11,9 @@ namespace zaf::rich_edit {
 
 class OLEInterface {
 public:
-    explicit OLEInterface(COMPtr<IRichEditOle> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static OLEInterface FromPtr(COMPtr<IRichEditOle> ptr) {
+        ZAF_EXPECT(ptr);
+        return OLEInterface{ std::move(ptr) };
     }
 
     const COMPtr<IRichEditOle>& Ptr() const noexcept {
@@ -68,6 +69,9 @@ public:
         object_index is invalid, or other errors.
     */
     std::shared_ptr<EmbeddedObject> GetEmbeddedObjectAt(std::size_t object_index) const;
+
+protected:
+    explicit OLEInterface(COMPtr<IRichEditOle> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IRichEditOle> ptr_;

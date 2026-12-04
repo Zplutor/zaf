@@ -83,7 +83,7 @@ HRESULT OLECallbackImpl::QueryAcceptData(
         return E_NOTIMPL;
     }
 
-    clipboard::DataObject data_object{ RetainCOMPtr(lpdataobj) };
+    auto data_object = clipboard::DataObject::FromPtr(RetainCOMPtr(lpdataobj));
 
     auto expected_format_type = static_cast<clipboard::FormatType>(*lpcfFormat);
 

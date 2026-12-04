@@ -11,8 +11,9 @@ namespace zaf::d2d {
 
 class StrokeStyle {
 public:
-    explicit StrokeStyle(COMPtr<ID2D1StrokeStyle> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static StrokeStyle FromPtr(COMPtr<ID2D1StrokeStyle> ptr) {
+        ZAF_EXPECT(ptr);
+        return StrokeStyle{ std::move(ptr) };
     }
 
     const COMPtr<ID2D1StrokeStyle>& Ptr() const noexcept {
@@ -55,6 +56,9 @@ public:
         Ptr()->GetDashes(dash_pattern.data(), count);
         return dash_pattern;
     }
+
+protected:
+    explicit StrokeStyle(COMPtr<ID2D1StrokeStyle> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1StrokeStyle> ptr_;

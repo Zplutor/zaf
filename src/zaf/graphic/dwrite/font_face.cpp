@@ -8,7 +8,7 @@ const FontFamily FontFace::GetFontFamily() const {
     COMPtr<IDWriteFontFamily> family_inner;
     HRESULT result = Ptr()->GetFontFamily(family_inner.Reset());
     
-    return FontFamily(family_inner);
+    return FontFamily::FromPtr(std::move(family_inner));
 }
 
 }

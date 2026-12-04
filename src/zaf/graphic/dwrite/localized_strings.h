@@ -19,8 +19,9 @@ public:
     typedef internal::ComContainerEnumerator<LocalizedStrings, std::wstring> StringEnumerator;
 
 public:
-    explicit LocalizedStrings(COMPtr<IDWriteLocalizedStrings> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static LocalizedStrings FromPtr(COMPtr<IDWriteLocalizedStrings> ptr) {
+        ZAF_EXPECT(ptr);
+        return LocalizedStrings{ std::move(ptr) };
     }
 
     const COMPtr<IDWriteLocalizedStrings>& Ptr() const noexcept {
@@ -76,6 +77,9 @@ public:
      Get an enumerator for strings.
      */
     StringEnumerator GetStringEnumerator() const;
+
+protected:
+    explicit LocalizedStrings(COMPtr<IDWriteLocalizedStrings> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteLocalizedStrings> ptr_;

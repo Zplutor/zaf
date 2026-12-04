@@ -74,7 +74,7 @@ DataObject Clipboard::GetDataObject() {
     HRESULT hresult = OleGetClipboard(ptr.Reset());
     ZAF_THROW_IF_COM_ERROR(hresult);
 
-    return DataObject{ ptr };
+    return DataObject::FromPtr(std::move(ptr));
 }
 
 

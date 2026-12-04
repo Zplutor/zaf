@@ -4,10 +4,9 @@
 
 namespace zaf::clipboard {
 
-DataDescriptorEnumerator::DataDescriptorEnumerator(COMPtr<IEnumFORMATETC> inner) : 
-    ptr_(std::move(inner)) {
+DataDescriptorEnumerator::DataDescriptorEnumerator(COMPtr<IEnumFORMATETC> ptr) noexcept : 
+    ptr_(std::move(ptr)) {
 
-    ZAF_EXPECT(ptr_);
 }
 
 

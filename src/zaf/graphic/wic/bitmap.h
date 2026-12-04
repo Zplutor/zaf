@@ -13,8 +13,9 @@ class Bitmap : public BitmapSource {
 public:
     class Lock {
     public:
-        explicit Lock(COMPtr<IWICBitmapLock> ptr) : ptr_(std::move(ptr)) {
-            ZAF_EXPECT(ptr_);
+        static Lock FromPtr(COMPtr<IWICBitmapLock> ptr) {
+            ZAF_EXPECT(ptr);
+            return Lock{ std::move(ptr) };
         }
 
         const COMPtr<IWICBitmapLock>& Ptr() const noexcept {
@@ -27,6 +28,9 @@ public:
 
         void GetDataPointer(std::uint8_t*& data_pointer, std::size_t& data_size) const;
 
+    protected:
+        explicit Lock(COMPtr<IWICBitmapLock> ptr) noexcept : ptr_(std::move(ptr)) { }
+
     private:
         COMPtr<IWICBitmapLock> ptr_;
     };
@@ -37,8 +41,9 @@ public:
     };
 
 public:
-    explicit Bitmap(COMPtr<IWICBitmap> ptr) : BitmapSource(ptr), inner_(std::move(ptr)) {
-        ZAF_EXPECT(inner_);
+    static Bitmap FromPtr(COMPtr<IWICBitmap> ptr) {
+        ZAF_EXPECT(ptr);
+        return Bitmap{ std::move(ptr) };
     }
     
     void SetResolution(double x, double y);
@@ -47,12 +52,17 @@ public:
 
     Lock GetLock(const Rect& rect, LockFlag flags);
 
-    const COMPtr<IWICBitmap>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<IWICBitmap>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit Bitmap(COMPtr<IWICBitmap> ptr) noexcept :
+        BitmapSource(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<IWICBitmap> inner_;
+    COMPtr<IWICBitmap> ptr_;
 };
 
 

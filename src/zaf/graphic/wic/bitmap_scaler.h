@@ -19,11 +19,9 @@ enum class ImageInterpolationMode {
 
 class BitmapScaler : public BitmapSource {
 public:
-    explicit BitmapScaler(COMPtr<IWICBitmapScaler> ptr) : 
-        BitmapSource(ptr), 
-        inner_(std::move(ptr)) {
-
-        ZAF_EXPECT(inner_);
+    static BitmapScaler FromPtr(COMPtr<IWICBitmapScaler> ptr) {
+        ZAF_EXPECT(ptr);
+        return BitmapScaler{ std::move(ptr) };
     }
 
     void Initialize(
@@ -31,7 +29,7 @@ public:
         const Size& size, 
         ImageInterpolationMode interpolation_mode) {
 
-        HRESULT com_error = Inner()->Initialize(
+        HRESULT com_error = Ptr()->Initialize(
             image_source.Ptr().Inner(),
             static_cast<UINT>(size.width), 
             static_cast<UINT>(size.height),
@@ -40,12 +38,17 @@ public:
         ZAF_THROW_IF_COM_ERROR(com_error);
     }
 
-    const COMPtr<IWICBitmapScaler>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<IWICBitmapScaler>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit BitmapScaler(COMPtr<IWICBitmapScaler> ptr) noexcept :
+        BitmapSource(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<IWICBitmapScaler> inner_;
+    COMPtr<IWICBitmapScaler> ptr_;
 };
 
 }

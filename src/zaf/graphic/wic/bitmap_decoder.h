@@ -14,8 +14,9 @@ class Palette;
 
 class BitmapDecoder {
 public:
-    explicit BitmapDecoder(COMPtr<IWICBitmapDecoder> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static BitmapDecoder FromPtr(COMPtr<IWICBitmapDecoder> ptr) {
+        ZAF_EXPECT(ptr);
+        return BitmapDecoder{ std::move(ptr) };
     }
 
     const COMPtr<IWICBitmapDecoder>& Ptr() const noexcept {
@@ -31,6 +32,9 @@ public:
     BitmapDecodeFrame GetFrame(std::size_t index) const;
 
     MetadataQueryReader GetMetadataQuerier() const;
+
+protected:
+    explicit BitmapDecoder(COMPtr<IWICBitmapDecoder> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IWICBitmapDecoder> ptr_;

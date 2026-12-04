@@ -76,8 +76,9 @@ public:
     }
 
 public:
-    explicit Geometry(COMPtr<ID2D1Geometry> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Geometry FromPtr(COMPtr<ID2D1Geometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return Geometry{ std::move(ptr) };
     }
 
     virtual ~Geometry() = default;
@@ -85,6 +86,9 @@ public:
     const COMPtr<ID2D1Geometry>& Ptr() const noexcept {
         return ptr_;
     }
+
+protected:
+    explicit Geometry(COMPtr<ID2D1Geometry> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1Geometry> ptr_;

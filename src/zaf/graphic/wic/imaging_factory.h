@@ -70,7 +70,7 @@ public:
         COMPtr<IWICStream> ptr;
         HRESULT com_error = Ptr()->CreateStream(ptr.Reset());
         ZAF_THROW_IF_COM_ERROR(com_error);
-        return wic::Stream{ ptr };
+        return wic::Stream::FromPtr(std::move(ptr));
     }
 
 
@@ -111,7 +111,7 @@ public:
             ptr.Reset());
 
         ZAF_THROW_IF_COM_ERROR(com_error);
-        return Bitmap{ ptr };
+        return Bitmap::FromPtr(std::move(ptr));
     }
 
     Bitmap CreateBitmapFromHBITMAP(HBITMAP bitmap) {
@@ -122,7 +122,7 @@ public:
         COMPtr<IWICBitmapScaler> ptr;
         HRESULT com_error = Ptr()->CreateBitmapScaler(ptr.Reset());
         ZAF_THROW_IF_COM_ERROR(com_error);
-        return wic::BitmapScaler{ ptr };
+        return wic::BitmapScaler::FromPtr(std::move(ptr));
     }
 
 
@@ -130,17 +130,22 @@ public:
         COMPtr<IWICPalette> ptr;
         HRESULT com_error = Ptr()->CreatePalette(ptr.Reset());
         ZAF_THROW_IF_COM_ERROR(com_error);
-        return Palette{ ptr };
+        return Palette::FromPtr(std::move(ptr));
+    }
+
+protected:
+    explicit ImagingFactory(COMPtr<IWICImagingFactory> ptr) noexcept : ptr_(std::move(ptr)) { }
+
+private:
+    static ImagingFactory FromPtr(COMPtr<IWICImagingFactory> ptr) {
+        ZAF_EXPECT(ptr);
+        return ImagingFactory{ std::move(ptr) };
     }
 
 private:
-    friend class zaf::Application;
-
-    explicit ImagingFactory(COMPtr<IWICImagingFactory> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
-    }
-
     COMPtr<IWICImagingFactory> ptr_;
+
+    friend class zaf::Application;
 };
 
 }

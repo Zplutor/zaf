@@ -8,13 +8,17 @@ namespace zaf::dwrite {
 
 class TextInlineObject {
 public:
-    explicit TextInlineObject(COMPtr<IDWriteInlineObject> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static TextInlineObject FromPtr(COMPtr<IDWriteInlineObject> ptr) {
+        ZAF_EXPECT(ptr);
+        return TextInlineObject{ std::move(ptr) };
     }
 
     const COMPtr<IDWriteInlineObject>& Ptr() const noexcept {
         return ptr_;
     }
+
+protected:
+    explicit TextInlineObject(COMPtr<IDWriteInlineObject> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteInlineObject> ptr_;

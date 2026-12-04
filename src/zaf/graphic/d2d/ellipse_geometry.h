@@ -7,9 +7,14 @@ namespace zaf::d2d {
 
 class EllipseGeometry : public Geometry {
 public:
-    explicit EllipseGeometry(COMPtr<ID2D1EllipseGeometry> inner) : Geometry(std::move(inner)) {
-        ZAF_EXPECT(Ptr());
+    static EllipseGeometry FromPtr(COMPtr<ID2D1EllipseGeometry> ptr) {
+        ZAF_EXPECT(ptr);
+        return EllipseGeometry{ std::move(ptr) };
     }
+
+protected:
+    explicit EllipseGeometry(COMPtr<ID2D1EllipseGeometry> ptr) noexcept :
+        Geometry(std::move(ptr)) { }
 };
 
 }

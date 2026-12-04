@@ -6,14 +6,14 @@ namespace zaf::wic {
 
 void Bitmap::SetResolution(double x, double y) {
 
-    HRESULT com_error = Inner()->SetResolution(x, y);
+    HRESULT com_error = Ptr()->SetResolution(x, y);
     ZAF_THROW_IF_COM_ERROR(com_error);
 }
 
 
 void Bitmap::SetPalette(const Palette& palette) {
 
-    HRESULT com_error = Inner()->SetPalette(palette.Ptr().Inner());
+    HRESULT com_error = Ptr()->SetPalette(palette.Ptr().Inner());
     ZAF_THROW_IF_COM_ERROR(com_error);
 }
 
@@ -22,10 +22,10 @@ Bitmap::Lock Bitmap::GetLock(const Rect& rect, LockFlag flags) {
 
     auto wic_rect = rect.ToWICRect();
     COMPtr<IWICBitmapLock> inner;
-    HRESULT com_error = Inner()->Lock(&wic_rect, static_cast<DWORD>(flags), inner.Reset());
+    HRESULT com_error = Ptr()->Lock(&wic_rect, static_cast<DWORD>(flags), inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(com_error);
-    return Lock{ inner };
+    return Lock::FromPtr(std::move(inner));
 }
 
 

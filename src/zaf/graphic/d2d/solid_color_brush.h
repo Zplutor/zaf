@@ -13,11 +13,9 @@ namespace zaf::d2d {
  */
 class SolidColorBrush : public Brush {
 public:
-    explicit SolidColorBrush(COMPtr<ID2D1SolidColorBrush> ptr) : 
-        Brush(ptr),
-        ptr_(std::move(ptr)) {
-
-        ZAF_EXPECT(ptr_);
+    static SolidColorBrush FromPtr(COMPtr<ID2D1SolidColorBrush> ptr) {
+        ZAF_EXPECT(ptr);
+        return SolidColorBrush{ std::move(ptr) };
     }
 
     /**
@@ -37,6 +35,11 @@ public:
     const COMPtr<ID2D1SolidColorBrush>& Ptr() const noexcept {
         return ptr_;
     }
+
+protected:
+    explicit SolidColorBrush(COMPtr<ID2D1SolidColorBrush> ptr) noexcept :
+        Brush(ptr),
+        ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1SolidColorBrush> ptr_;

@@ -24,25 +24,23 @@ namespace zaf::dwrite {
  */
 class TextLayout : public TextFormat {
 public:
-    explicit TextLayout(COMPtr<IDWriteTextLayout> inner) : 
-        TextFormat(inner),
-        inner_(std::move(inner)) {
-
-        ZAF_EXPECT(inner_);
+    static TextLayout FromPtr(COMPtr<IDWriteTextLayout> ptr) {
+        ZAF_EXPECT(ptr);
+        return TextLayout{ std::move(ptr) };
     }
 
     /**
      Get the layout maximum width.
      */
     float GetMaxWidth() const {
-        return Inner()->GetMaxWidth();
+        return Ptr()->GetMaxWidth();
     }
 
     /**
      Set the layout maximum width.
      */
     void SetMaxWidth(float max_width) {
-        HRESULT result = Inner()->SetMaxWidth(max_width);
+        HRESULT result = Ptr()->SetMaxWidth(max_width);
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -50,14 +48,14 @@ public:
      Get the layout maximum height.
      */
     float GetMaxHeight() const {
-        return Inner()->GetMaxHeight();
+        return Ptr()->GetMaxHeight();
     }
 
     /**
      Set the layout maximum height.
      */
     void SetMaxHeight(float max_height) {
-        HRESULT result = Inner()->SetMaxHeight(max_height);
+        HRESULT result = Ptr()->SetMaxHeight(max_height);
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -84,7 +82,7 @@ public:
          Text range to which this change applies.
      */
     void SetFontFamilyName(const std::wstring& font_family_name, const Range& range) {
-        HRESULT result = Inner()->SetFontFamilyName(font_family_name.c_str(), range.ToDWRITETEXTRANGE());
+        HRESULT result = Ptr()->SetFontFamilyName(font_family_name.c_str(), range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -111,7 +109,7 @@ public:
          Text range to which this change applies.
      */
     void SetFontSize(float size, const Range& range) {
-        HRESULT result = Inner()->SetFontSize(size, range.ToDWRITETEXTRANGE());
+        HRESULT result = Ptr()->SetFontSize(size, range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -138,7 +136,7 @@ public:
          The text range to which this change applies.
      */
     void SetFontStyle(FontStyle font_style, const Range& range) {
-        HRESULT result = Inner()->SetFontStyle(static_cast<DWRITE_FONT_STYLE>(font_style), range.ToDWRITETEXTRANGE());
+        HRESULT result = Ptr()->SetFontStyle(static_cast<DWRITE_FONT_STYLE>(font_style), range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -165,7 +163,7 @@ public:
          Text range to which this change applies.
      */
     void SetFontWeight(int weight, const Range& range) {
-        HRESULT result = Inner()->SetFontWeight(static_cast<DWRITE_FONT_WEIGHT>(weight), range.ToDWRITETEXTRANGE());
+        HRESULT result = Ptr()->SetFontWeight(static_cast<DWRITE_FONT_WEIGHT>(weight), range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -192,7 +190,7 @@ public:
          Text range to which this change applies.
      */
     void SetHasUnderline(bool has_underline, const Range& range) {
-        HRESULT result = Inner()->SetUnderline(has_underline ? TRUE : FALSE, range.ToDWRITETEXTRANGE());
+        HRESULT result = Ptr()->SetUnderline(has_underline ? TRUE : FALSE, range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
     }
 
@@ -219,7 +217,7 @@ public:
          Text range to which this change applies.
      */
     void SetBrush(const d2d::Brush& brush, const Range& range) {
-        HRESULT result = Inner()->SetDrawingEffect(
+        HRESULT result = Ptr()->SetDrawingEffect(
             brush.Ptr().Inner(),
             range.ToDWRITETEXTRANGE());
         ZAF_THROW_IF_COM_ERROR(result);
@@ -241,12 +239,17 @@ public:
 
     void SetInlineObject(const TextInlineObject& object, const Range& range);
 
-    const COMPtr<IDWriteTextLayout>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<IDWriteTextLayout>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit TextLayout(COMPtr<IDWriteTextLayout> ptr) noexcept :
+        TextFormat(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<IDWriteTextLayout> inner_;
+    COMPtr<IDWriteTextLayout> ptr_;
 };
 
 }

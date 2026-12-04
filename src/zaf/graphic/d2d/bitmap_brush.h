@@ -9,17 +9,15 @@ namespace zaf::d2d {
 
 class BitmapBrush : public Brush {
 public:
-    explicit BitmapBrush(COMPtr<ID2D1BitmapBrush> ptr) : 
-        Brush(ptr),
-        ptr_(std::move(ptr)) {
-
-        ZAF_EXPECT(ptr_);
+    static BitmapBrush FromPtr(COMPtr<ID2D1BitmapBrush> ptr) {
+        ZAF_EXPECT(ptr);
+        return BitmapBrush{ std::move(ptr) };
     }
 
     const RenderBitmap GetBitmap() const {
         COMPtr<ID2D1Bitmap> inner;
         Ptr()->GetBitmap(inner.Reset());
-        return RenderBitmap(inner);
+        return RenderBitmap::FromPtr(std::move(inner));
     }
 
     void SetBitmap(const RenderBitmap& bitmap) {
@@ -37,6 +35,11 @@ public:
     const COMPtr<ID2D1BitmapBrush>& Ptr() const noexcept {
         return ptr_;
     }
+
+protected:
+    explicit BitmapBrush(COMPtr<ID2D1BitmapBrush> ptr) noexcept :
+        Brush(ptr),
+        ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1BitmapBrush> ptr_;

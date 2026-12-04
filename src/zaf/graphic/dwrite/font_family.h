@@ -17,8 +17,9 @@ class FontCollection;
  */
 class FontFamily {
 public:
-    explicit FontFamily(COMPtr<IDWriteFontFamily> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static FontFamily FromPtr(COMPtr<IDWriteFontFamily> ptr) {
+        ZAF_EXPECT(ptr);
+        return FontFamily{ std::move(ptr) };
     }
 
     const COMPtr<IDWriteFontFamily>& Ptr() const noexcept {
@@ -49,6 +50,9 @@ public:
      Get a localized strings object that contains the family names for the font family, indexed by locale name.
      */
     LocalizedStrings GetFamilyNames() const;
+
+protected:
+    explicit FontFamily(COMPtr<IDWriteFontFamily> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<IDWriteFontFamily> ptr_;

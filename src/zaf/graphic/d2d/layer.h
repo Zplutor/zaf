@@ -9,8 +9,9 @@ namespace zaf::d2d {
 
 class Layer {
 public:
-    explicit Layer(COMPtr<ID2D1Layer> ptr) : ptr_(std::move(ptr)) {
-        ZAF_EXPECT(ptr_);
+    static Layer FromPtr(COMPtr<ID2D1Layer> ptr) {
+        ZAF_EXPECT(ptr);
+        return Layer{ std::move(ptr) };
     }
 
     const COMPtr<ID2D1Layer>& Ptr() const noexcept {
@@ -20,6 +21,9 @@ public:
     const Size GetSize() const {
         return Size::FromD2D1SIZEF(Ptr()->GetSize());
     }
+
+protected:
+    explicit Layer(COMPtr<ID2D1Layer> ptr) noexcept : ptr_(std::move(ptr)) { }
 
 private:
     COMPtr<ID2D1Layer> ptr_;

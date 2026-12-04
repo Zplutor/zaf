@@ -10,7 +10,7 @@ FontCollection FontFamily::GetFontCollection() const {
     HRESULT result = Ptr()->GetFontCollection(inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return FontCollection(inner);
+    return FontCollection::FromPtr(std::move(inner));
 }
 
 
@@ -20,7 +20,7 @@ FontFace FontFamily::GetFont(std::size_t index) const {
     HRESULT result = Ptr()->GetFont(static_cast<UINT32>(index), inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return FontFace(inner);
+    return FontFace::FromPtr(std::move(inner));
 }
 
 
@@ -30,7 +30,7 @@ LocalizedStrings FontFamily::GetFamilyNames() const {
     HRESULT result = Ptr()->GetFamilyNames(inner.Reset());
 
     ZAF_THROW_IF_COM_ERROR(result);
-    return LocalizedStrings(inner);
+    return LocalizedStrings::FromPtr(std::move(inner));
 }
 
 }

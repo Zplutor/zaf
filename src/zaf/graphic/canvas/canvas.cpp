@@ -473,7 +473,7 @@ d2d::Geometry Canvas::ExtractSnappedGeometry(const d2d::Geometry& geometry) cons
         geometry.Ptr().TryQuery<internal::SnappedPathGeometry>(internal::IID_SnappedPathGeometry);
 
     if (snapped_path_geometry) {
-        return d2d::Geometry{ snapped_path_geometry->Inner() };
+        return d2d::Geometry::FromPtr(snapped_path_geometry->Inner());
     }
 
     return geometry;
@@ -608,7 +608,7 @@ EllipseGeometry Canvas::CreateSnappedEllipseGeometry(
 d2d::PathGeometry Canvas::CreateSnappedPathGeometry(float stroke_width) const {
 
     auto path_geometry = GraphicFactory::Instance().CreatePathGeometry();
-    auto inner = path_geometry.Inner();
+    auto inner = path_geometry.Ptr();
 
     internal::GeometrySnapData snap_data;
     snap_data.stroke_width = stroke_width;
@@ -622,7 +622,7 @@ d2d::PathGeometry Canvas::CreateSnappedPathGeometry(float stroke_width) const {
     COMPtr<ID2D1PathGeometry> snapped_geometry{ 
         new internal::SnappedPathGeometry(std::move(inner), snap_data)
     };
-    return PathGeometry{ snapped_geometry };
+    return PathGeometry::FromPtr(std::move(snapped_geometry));
 }
 
 }

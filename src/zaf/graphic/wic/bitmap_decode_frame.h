@@ -9,21 +9,24 @@ namespace zaf::wic {
 
 class BitmapDecodeFrame : public BitmapSource {
 public:
-    explicit BitmapDecodeFrame(COMPtr<IWICBitmapFrameDecode> ptr) :
-        BitmapSource(ptr), 
-        inner_(std::move(ptr)) {
-
-        ZAF_EXPECT(inner_);
+    static BitmapDecodeFrame FromPtr(COMPtr<IWICBitmapFrameDecode> ptr) {
+        ZAF_EXPECT(ptr);
+        return BitmapDecodeFrame{ std::move(ptr) };
     }
 
     MetadataQueryReader GetMetadataQuerier() const;
 
-    const COMPtr<IWICBitmapFrameDecode>& Inner() const noexcept {
-        return inner_;
+    const COMPtr<IWICBitmapFrameDecode>& Ptr() const noexcept {
+        return ptr_;
     }
 
+protected:
+    explicit BitmapDecodeFrame(COMPtr<IWICBitmapFrameDecode> ptr) noexcept :
+        BitmapSource(ptr),
+        ptr_(std::move(ptr)) { }
+
 private:
-    COMPtr<IWICBitmapFrameDecode> inner_;
+    COMPtr<IWICBitmapFrameDecode> ptr_;
 };
 
 }
