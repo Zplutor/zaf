@@ -1,4 +1,5 @@
 #include <zaf/control/internal/image_box/image_player_factory.h>
+#include <zaf/application.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/control/internal/image_box/gif_player.h>
 #include <zaf/control/internal/image_box/static_image_player.h>
@@ -30,7 +31,7 @@ std::unique_ptr<ImagePlayer> ImagePlayerFactory::CreateWithDecoder(
 std::unique_ptr<ImagePlayer> ImagePlayerFactory::CreateWithFilePath(
     const std::filesystem::path& path) {
 
-    auto decoder = wic::ImagingFactory::Instance().CreateDecoderFromFile(path);
+    auto decoder = zaf::App().ImagingFactory().CreateDecoderFromFile(path);
     return CreateWithDecoder(decoder);
 }
 

@@ -1,5 +1,6 @@
 #include <zaf/graphic/d2d/renderer.h>
 #include <atlbase.h>
+#include <zaf/application.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/graphic/d2d/bitmap_renderer.h>
@@ -114,7 +115,7 @@ RenderBitmap Renderer::CreateBitmap(const Size& size, const BitmapProperties& pr
 
 RenderBitmap Renderer::CreateBitmap(const wic::BitmapSource& image_source) {
 
-    auto wic_image_factory_handle = wic::ImagingFactory::Instance().Ptr();
+    auto wic_image_factory_handle = zaf::App().ImagingFactory().Ptr();
 
     COMPtr<IWICFormatConverter> format_converter;
     HRESULT result = wic_image_factory_handle->CreateFormatConverter(format_converter.Reset());

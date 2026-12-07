@@ -1,4 +1,5 @@
 #include <zaf/control/internal/image_box/gif_player.h>
+#include <zaf/application.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/rx/scheduler/main_thread_scheduler.h>
 #include <zaf/rx/timer.h>
@@ -100,7 +101,7 @@ void GifPlayer::InitializeBackgroundColor(const GifGlobalMetadataQuerier& metada
     auto background_color_index = metadata_querier.GetBackgroundColorIndex();
 
     //Get palette from image decoder.
-    auto palette = wic::ImagingFactory::Instance().CreatePalette();
+    auto palette = zaf::App().ImagingFactory().CreatePalette();
 
     image_decoder_.CopyPalette(palette);
 

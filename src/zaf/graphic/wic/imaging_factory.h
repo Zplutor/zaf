@@ -10,10 +10,6 @@
 #include <zaf/graphic/wic/pixel_format.h>
 #include <zaf/graphic/wic/stream.h>
 
-namespace zaf {
-class Application;
-}
-
 namespace zaf::wic {
 
 enum class DecodeOptions {
@@ -56,8 +52,6 @@ public:
 
 class ImagingFactory {
 public:
-    static ImagingFactory& Instance();
-
     static ImagingFactory FromPtr(COMPtr<IWICImagingFactory> ptr);
 
 public:
@@ -88,8 +82,6 @@ protected:
 
 private:
     COMPtr<IWICImagingFactory> ptr_;
-
-    friend class zaf::Application;
 };
 
 }

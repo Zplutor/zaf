@@ -1,15 +1,9 @@
 #include <zaf/graphic/wic/imaging_factory.h>
-#include <zaf/application.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/wic/stream.h>
 
 namespace zaf::wic {
-
-ImagingFactory& ImagingFactory::Instance() {
-    return Application::Instance().ImagingFactory();
-}
-
 
 ImagingFactory ImagingFactory::FromPtr(COMPtr<IWICImagingFactory> ptr) {
     ZAF_EXPECT(ptr);

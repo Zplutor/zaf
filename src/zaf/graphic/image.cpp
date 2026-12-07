@@ -9,7 +9,7 @@ namespace zaf {
 
 std::shared_ptr<Image> Image::FromFile(const std::filesystem::path& file_path) {
 
-    auto bitmap_decoder = wic::ImagingFactory::Instance().CreateDecoderFromFile(file_path);
+    auto bitmap_decoder = zaf::App().ImagingFactory().CreateDecoderFromFile(file_path);
     return FromBitmapDecoder(bitmap_decoder);
 }
 

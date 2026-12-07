@@ -39,7 +39,7 @@ static std::optional<zaf::wic::BitmapSource> CreateUserAvatarImage(Id user_id) {
 
     zaf::wic::BitmapCreateFromHBITMAPOptions options;
     options.alpha_channel_option = zaf::wic::BitmapAlphaChannelOption::IgnoreAlpha;
-    auto image = zaf::wic::ImagingFactory::Instance().CreateBitmapFromHBITMAP(
+    auto image = zaf::App().ImagingFactory().CreateBitmapFromHBITMAP(
         bitmap_handle,
         options);
 
