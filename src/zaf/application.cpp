@@ -1,21 +1,222 @@
 #include <zaf/application.h>
+#include <mutex>
 #include <atlbase.h>
 #include <dwrite.h>
+#include <set>
 #include <zaf/application_delegate.h>
 #include <zaf/base/windows/com_error.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/core/object/creation.h>
+#include <zaf/config.h>
 #include <zaf/crypto/internal/crypto_manager.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/graphic/graphic_factory.h>
+#include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/internal/message_loop.h>
 #include <zaf/internal/system_message_window.h>
 #include <zaf/resource/resource_factory.h>
 #include <zaf/rx/internal/rx_runtime.h>
+#include <zaf/rx/subject/single_subject.h>
+#include <zaf/rx/subject/subject.h>
 #include <zaf/window/screen_manager.h>
 #include <zaf/window/window.h>
 #include <zaf/window/window_class_registry.h>
 #include <zaf/window/window_holder.h>
+
+namespace zaf::internal {
+
+/**
+Essential components that need to be initialized in Application::Initialize().
+
+When to use std::optional:
+- The constructor is public so that std::optional::emplace() is available.
+- The object is movable, so that essentials can be reset when exception is thrown during 
+  initialization.
+*/
+class ApplicationEssentials : NonCopyable {
+public:
+    ApplicationEssentials() noexcept = default;
+    ~ApplicationEssentials() = default;
+
+    ApplicationEssentials(ApplicationEssentials&&) noexcept = default;
+    ApplicationEssentials& operator=(ApplicationEssentials&&) noexcept = default;
+
+public:
+    std::unique_ptr<rx::internal::RxRuntime> rx_runtime;
+    std::unique_ptr<ResourceFactory> resource_factory;
+    std::unique_ptr<GraphicFactory> graphic_factory;
+    std::optional<wic::ImagingFactory> imaging_factory;
+    std::unique_ptr<WindowClassRegistry> window_class_registry;
+    std::unique_ptr<internal::SystemMessageWindow> system_message_window;
+    std::unique_ptr<ScreenManager> screen_manager;
+};
+
+
+class ApplicationPrivate : NonCopyableNonMovable {
+public:
+    ApplicationPrivate() noexcept = default;
+    ~ApplicationPrivate() = default;
+
+    void Initialize(const InitializationOptions& parameters, rx::DisposeBag& dispose_bag) {
+
+        ZAF_EXPECT(!this->is_initialized);
+
+        try {
+            InitializeEssentials(parameters, dispose_bag);
+            this->delegate = parameters.delegate;
+            this->is_initialized = true;
+        }
+        catch (...) {
+            // Reset essentials to release all resources that have been initialized.
+            this->essentials = ApplicationEssentials{};
+            throw;
+        }
+    }
+
+    void RaiseStartedEvent() {
+
+        ApplicationStartedInfo event_info;
+        auto event_observer = this->started_event.AsObserver();
+        event_observer.OnSuccess(event_info);
+
+        if (this->delegate) {
+            this->delegate->OnApplicationStarted(event_info);
+        }
+    }
+
+    void RaiseExitingEvent() {
+
+        ApplicationExitingInfo event_info;
+        auto event_observer = this->exiting_event.AsObserver();
+        event_observer.OnSuccess(event_info);
+
+        if (this->delegate) {
+            this->delegate->OnApplicationExiting(event_info);
+        }
+    }
+
+    void DestroyAllWindows() {
+
+        //Copy is needed because windows_ will be modified during closing windows.
+        auto all_holders = this->window_holders;
+        for (const auto& each_holder : all_holders) {
+
+            const auto& window = each_holder->Window();
+            if (window) {
+                window->Destroy();
+            }
+        }
+    }
+
+public:
+    bool is_initialized{};
+
+    ApplicationEssentials essentials;
+
+    std::weak_ptr<Window> main_window;
+    std::set<std::shared_ptr<WindowHolder>> window_holders;
+
+    std::unique_ptr<crypto::internal::CryptoManager> crypto_manager;
+    std::once_flag crypto_manager_once_flag;
+
+    std::shared_ptr<ApplicationDelegate> delegate;
+
+    rx::SingleSubject<ApplicationStartedInfo> started_event;
+    rx::SingleSubject<ApplicationExitingInfo> exiting_event;
+    rx::Subject<SystemTaskbarCreatedInfo> system_taskbar_created_event;
+    rx::Subject<SystemTimeChangedInfo> system_time_changed_event;
+    rx::SingleSubject<SystemSessionEndingInfo> system_session_ending_event;
+
+private:
+    void InitializeEssentials(
+        const InitializationOptions& parameters, 
+        rx::DisposeBag& dispose_bag) {
+
+        essentials.rx_runtime.reset(new rx::internal::RxRuntime{});
+
+        essentials.resource_factory.reset(new ResourceFactory{ parameters.custom_uri_loader });
+
+        HRESULT result = OleInitialize(nullptr);
+        ZAF_THROW_IF_COM_ERROR(result);
+
+        //Create Direct2D factory.
+        COMPtr<ID2D1Factory> d2d_factory_handle;
+        result = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d_factory_handle.Reset());
+        ZAF_THROW_IF_COM_ERROR(result);
+
+        //Create DWrite factory.
+        COMPtr<IDWriteFactory> dwrite_factory_handle;
+        result = DWriteCreateFactory(
+            DWRITE_FACTORY_TYPE_SHARED,
+            __uuidof(IDWriteFactory),
+            reinterpret_cast<IUnknown**>(dwrite_factory_handle.Reset()));
+
+        ZAF_THROW_IF_COM_ERROR(result);
+
+        //Create WIC imaging factory
+        COMPtr<IWICImagingFactory> imaging_factory_handle;
+        result = CoCreateInstance(
+            CLSID_WICImagingFactory,
+            nullptr,
+            CLSCTX_INPROC_SERVER,
+            __uuidof(IWICImagingFactory),
+            imaging_factory_handle.ResetAsVoid());
+
+        ZAF_THROW_IF_COM_ERROR(result);
+
+        essentials.graphic_factory.reset(new GraphicFactory{
+            d2d_factory_handle.Detach(),
+            dwrite_factory_handle.Detach() 
+        });
+
+        essentials.imaging_factory = 
+            wic::ImagingFactory::FromPtr(std::move(imaging_factory_handle));
+
+        essentials.window_class_registry.reset(new WindowClassRegistry{
+            parameters.window_icon,
+            parameters.window_small_icon 
+        });
+
+        essentials.screen_manager.reset(new ScreenManager{});
+
+        InitializeSystemMessageWindow(dispose_bag);
+    }
+
+
+    void InitializeSystemMessageWindow(rx::DisposeBag& dispose_bag) {
+
+        essentials.system_message_window.reset(new internal::SystemMessageWindow{});
+
+        auto task_bar_created_message_id = RegisterWindowMessage(L"TaskbarCreated");
+
+        dispose_bag += essentials.system_message_window->MessageReceivedEvent().Subscribe(
+            [this, task_bar_created_message_id](const Message& message) {
+
+                if (message.ID() == task_bar_created_message_id) {
+                    auto event_observer = this->system_taskbar_created_event.AsObserver();
+                    event_observer.OnNext(SystemTaskbarCreatedInfo{});
+                    if (this->delegate) {
+                        this->delegate->OnSystemTaskbarCreated(SystemTaskbarCreatedInfo{});
+                    }
+                }
+                else if (message.ID() == WM_TIMECHANGE) {
+                    auto event_observer = this->system_time_changed_event.AsObserver();
+                    event_observer.OnNext(SystemTimeChangedInfo{});
+                    if (this->delegate) {
+                        this->delegate->OnSystemTimeChanged(SystemTimeChangedInfo{});
+                    }
+                }
+                else if (message.ID() == WM_ENDSESSION) {
+                    auto event_observer = this->system_session_ending_event.AsObserver();
+                    event_observer.OnSuccess(SystemSessionEndingInfo{});
+                    if (this->delegate) {
+                        this->delegate->OnSystemSessionEnding(SystemSessionEndingInfo{});
+                    }
+                }
+            });
+    }
+};
+
+} // zaf::internal
 
 namespace zaf {
 
@@ -25,7 +226,7 @@ Application& Application::Instance() {
 }
 
 
-Application::Application() : is_initialized_(false) {
+Application::Application() : private_(std::make_unique<internal::ApplicationPrivate>()) {
 
 }
 
@@ -33,156 +234,34 @@ Application::Application() : is_initialized_(false) {
 Application::~Application() {
 
     //Make sure that all windows are destroyed before exiting application.
-    assert(window_holders_.empty());
+    assert(private_->window_holders.empty());
 }
 
 
 void Application::Initialize(const InitializationOptions& parameters) {
-
-    ZAF_EXPECT(!is_initialized_);
-
-    rx_runtime_ = std::make_unique<rx::internal::RxRuntime>();
-
-    resource_factory_.reset(new ResourceFactory(parameters.custom_uri_loader));
-
-    HRESULT result = OleInitialize(nullptr);
-    ZAF_THROW_IF_COM_ERROR(result);
-
-    //Create Direct2D factory.
-    COMPtr<ID2D1Factory> d2d_factory_handle;
-    result = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d_factory_handle.Reset());
-    ZAF_THROW_IF_COM_ERROR(result);
-
-    //Create DWrite factory.
-    COMPtr<IDWriteFactory> dwrite_factory_handle;
-    result = DWriteCreateFactory(
-        DWRITE_FACTORY_TYPE_SHARED,
-        __uuidof(IDWriteFactory),
-        reinterpret_cast<IUnknown**>(dwrite_factory_handle.Reset()));
-
-    ZAF_THROW_IF_COM_ERROR(result);
-
-    //Create WIC imaging factory
-    COMPtr<IWICImagingFactory> imaging_factory_handle;
-    result = CoCreateInstance(
-        CLSID_WICImagingFactory,
-        nullptr,
-        CLSCTX_INPROC_SERVER,
-        __uuidof(IWICImagingFactory),
-        imaging_factory_handle.ResetAsVoid());
-
-    ZAF_THROW_IF_COM_ERROR(result);
-
-    graphic_factory_.reset(new GraphicFactory(
-        d2d_factory_handle.Detach(),
-        dwrite_factory_handle.Detach()));
-
-    imaging_factory_ = wic::ImagingFactory::FromPtr(std::move(imaging_factory_handle));
-
-    window_class_registry_.reset(new WindowClassRegistry(
-        parameters.window_icon, 
-        parameters.window_small_icon));
-
-    screen_manager_.reset(new ScreenManager());
-
-    InitializeSystemMessageWindow();
-    delegate_ = parameters.delegate;
-
-    is_initialized_ = true;
-}
-
-
-void Application::InitializeSystemMessageWindow() {
-
-    system_message_window_ = std::make_unique<internal::SystemMessageWindow>();
-
-    auto task_bar_created_message_id = RegisterWindowMessage(L"TaskbarCreated");
-
-    Disposables() += system_message_window_->MessageReceivedEvent().Subscribe(
-        [this, task_bar_created_message_id](const Message& message) {
-    
-            if (message.ID() == task_bar_created_message_id) {
-                auto event_observer = system_taskbar_created_event_.AsObserver();
-                event_observer.OnNext(SystemTaskbarCreatedInfo{});
-                if (delegate_) {
-                    delegate_->OnSystemTaskbarCreated(SystemTaskbarCreatedInfo{});
-                }
-            }
-            else if (message.ID() == WM_TIMECHANGE) {
-                auto event_observer = system_time_changed_event_.AsObserver();
-                event_observer.OnNext(SystemTimeChangedInfo{});
-                if (delegate_) {
-                    delegate_->OnSystemTimeChanged(SystemTimeChangedInfo{});
-                }
-            }
-            else if (message.ID() == WM_ENDSESSION) {
-                auto event_observer = system_session_ending_event_.AsObserver();
-                event_observer.OnSuccess(SystemSessionEndingInfo{});
-                if (delegate_) {
-                    delegate_->OnSystemSessionEnding(SystemSessionEndingInfo{});
-                }
-            }
-        });
+    private_->Initialize(parameters, Disposables());
 }
 
 
 void Application::Run() {
 
-    ZAF_EXPECT(is_initialized_);
+    ZAF_EXPECT(private_->is_initialized);
 
-    RaiseStartedEvent();
+    private_->RaiseStartedEvent();
 
     internal::MessageLoop message_loop;
     message_loop.Run();
 
-    window_holders_.clear();
+    private_->window_holders.clear();
 
-    RaiseExitingEvent();
-}
-
-
-void Application::RaiseStartedEvent() {
-
-    ApplicationStartedInfo event_info;
-    auto event_observer = started_event_.AsObserver();
-    event_observer.OnSuccess(event_info);
-    
-    if (delegate_) {
-        delegate_->OnApplicationStarted(event_info);
-    }
-}
-
-
-void Application::RaiseExitingEvent() {
-
-    ApplicationExitingInfo event_info;
-    auto event_observer = exiting_event_.AsObserver();
-    event_observer.OnSuccess(event_info);
-
-    if (delegate_) {
-        delegate_->OnApplicationExiting(event_info);
-    }
+    private_->RaiseExitingEvent();
 }
 
 
 void Application::Exit() {
 
-    DestroyAllWindows();
+    private_->DestroyAllWindows();
     PostQuitMessage(0);
-}
-
-
-void Application::DestroyAllWindows() {
-
-    //Copy is needed because windows_ will be modified during closing windows.
-    auto all_holders = window_holders_;
-    for (const auto& each_holder : all_holders) {
-
-        const auto& window = each_holder->Window();
-        if (window) {
-            window->Destroy();
-        }
-    }
 }
 
 
@@ -213,28 +292,68 @@ float Application::GetSystemDPI() const {
 }
 
 
+const std::shared_ptr<ApplicationDelegate>& Application::Delegate() const noexcept {
+    return private_->delegate;
+}
+
+
+ResourceFactory& Application::GetResourceFactory() const {
+    return *private_->essentials.resource_factory;
+}
+
+
+GraphicFactory& Application::GetGraphicFactory() const {
+    return *private_->essentials.graphic_factory;
+}
+
+
+wic::ImagingFactory& Application::ImagingFactory() const noexcept {
+    return *private_->essentials.imaging_factory;
+}
+
+
+WindowClassRegistry& Application::GetWindowClassRegistry() const {
+    return *private_->essentials.window_class_registry;
+}
+
+
+ScreenManager& Application::GetScreenManager() const noexcept {
+    return *private_->essentials.screen_manager;
+}
+
+
+std::shared_ptr<Window> Application::MainWindow() const noexcept {
+    return private_->main_window.lock();
+}
+
+
+rx::internal::RxRuntime& Application::GetRxRuntime() const {
+    return *private_->essentials.rx_runtime;
+}
+
+
 rx::Single<ApplicationStartedInfo> Application::StartedEvent() const noexcept {
-    return started_event_.AsSingle();
+    return private_->started_event.AsSingle();
 }
 
 
 rx::Single<ApplicationExitingInfo> Application::ExitingEvent() const noexcept {
-    return exiting_event_.AsSingle();
+    return private_->exiting_event.AsSingle();
 }
 
 
 rx::Observable<SystemTaskbarCreatedInfo> Application::SystemTaskbarCreatedEvent() const noexcept {
-    return system_taskbar_created_event_.AsObservable();
+    return private_->system_taskbar_created_event.AsObservable();
 }
 
 
 rx::Observable<SystemTimeChangedInfo> Application::SystemTimeChangedEvent() const noexcept {
-    return system_time_changed_event_.AsObservable();
+    return private_->system_time_changed_event.AsObservable();
 }
 
 
 rx::Single<SystemSessionEndingInfo> Application::SystemSessionEndingEvent() const noexcept {
-    return system_session_ending_event_.AsSingle();
+    return private_->system_session_ending_event.AsSingle();
 }
 
 
@@ -242,15 +361,15 @@ void Application::RegisterShownWindow(const std::shared_ptr<WindowHolder>& windo
 
     ZAF_EXPECT(window_holder->Window());
 
-    window_holders_.insert(window_holder);
+    private_->window_holders.insert(window_holder);
 }
 
 
 void Application::UnregisterShownWindow(const std::shared_ptr<WindowHolder>& window_holder) {
 
-    window_holders_.erase(window_holder);
+    private_->window_holders.erase(window_holder);
 
-    auto main_window = main_window_.lock();
+    auto main_window = private_->main_window.lock();
     if (main_window == window_holder->Window()) {
         Exit();
     }
@@ -259,7 +378,7 @@ void Application::UnregisterShownWindow(const std::shared_ptr<WindowHolder>& win
 
 bool Application::IsWindowRegistered(const std::shared_ptr<Window>& window) const noexcept {
 
-    for (const auto& each_holder : window_holders_) {
+    for (const auto& each_holder : private_->window_holders) {
         if (each_holder->Window() == window) {
             return true;
         }
@@ -269,16 +388,16 @@ bool Application::IsWindowRegistered(const std::shared_ptr<Window>& window) cons
 
 
 void Application::SetMainWindow(std::shared_ptr<Window> window) noexcept {
-    main_window_ = std::move(window);
+    private_->main_window = std::move(window);
 }
 
 
 crypto::internal::CryptoManager& Application::CryptoManager() {
 
-    std::call_once(crypto_manager_once_flag_, [this]() {
-        crypto_manager_ = std::make_unique<crypto::internal::CryptoManager>();
+    std::call_once(private_->crypto_manager_once_flag, [this]() {
+        private_->crypto_manager = std::make_unique<crypto::internal::CryptoManager>();
     });
-    return *crypto_manager_;
+    return *private_->crypto_manager;
 }
 
 }

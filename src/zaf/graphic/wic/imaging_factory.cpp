@@ -1,11 +1,38 @@
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/application.h>
+#include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com_error.h>
 #include <zaf/graphic/wic/stream.h>
 
 namespace zaf::wic {
 
 ImagingFactory& ImagingFactory::Instance() {
-    return Application::Instance().GetImagingFactory();
+    return Application::Instance().ImagingFactory();
+}
+
+
+ImagingFactory ImagingFactory::FromPtr(COMPtr<IWICImagingFactory> ptr) {
+    ZAF_EXPECT(ptr);
+    return ImagingFactory{ std::move(ptr) };
+}
+
+
+ImagingFactory::ImagingFactory(COMPtr<IWICImagingFactory> ptr) noexcept : ptr_(std::move(ptr)) {
+
+}
+
+
+const COMPtr<IWICImagingFactory>& ImagingFactory::Ptr() const noexcept {
+    return ptr_;
+}
+
+
+wic::Stream ImagingFactory::CreateStream() {
+
+    COMPtr<IWICStream> ptr;
+    HRESULT com_error = Ptr()->CreateStream(ptr.Reset());
+    ZAF_THROW_IF_COM_ERROR(com_error);
+    return wic::Stream::FromPtr(std::move(ptr));
 }
 
 
@@ -54,6 +81,40 @@ Bitmap ImagingFactory::CreateBitmap(const Size& size, const BitmapCreateOptions&
 
     ZAF_THROW_IF_COM_ERROR(com_error);
     return Bitmap::FromPtr(std::move(ptr));
+}
+
+
+Bitmap ImagingFactory::CreateBitmapFromHBITMAP(
+    HBITMAP bitmap,
+    const BitmapCreateFromHBITMAPOptions& options) {
+
+    COMPtr<IWICBitmap> ptr;
+    HRESULT com_error = Ptr()->CreateBitmapFromHBITMAP(
+        bitmap,
+        options.palette,
+        static_cast<WICBitmapAlphaChannelOption>(options.alpha_channel_option),
+        ptr.Reset());
+
+    ZAF_THROW_IF_COM_ERROR(com_error);
+    return Bitmap::FromPtr(std::move(ptr));
+}
+
+
+BitmapScaler ImagingFactory::CreateBitmapScaler() {
+
+    COMPtr<IWICBitmapScaler> ptr;
+    HRESULT com_error = Ptr()->CreateBitmapScaler(ptr.Reset());
+    ZAF_THROW_IF_COM_ERROR(com_error);
+    return wic::BitmapScaler::FromPtr(std::move(ptr));
+}
+
+
+Palette ImagingFactory::CreatePalette() {
+
+    COMPtr<IWICPalette> ptr;
+    HRESULT com_error = Ptr()->CreatePalette(ptr.Reset());
+    ZAF_THROW_IF_COM_ERROR(com_error);
+    return Palette::FromPtr(std::move(ptr));
 }
 
 }

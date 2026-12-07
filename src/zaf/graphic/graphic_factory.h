@@ -17,6 +17,10 @@
 #include <zaf/graphic/dwrite/text_inline_object.h>
 #include <zaf/graphic/dwrite/text_layout.h>
 
+namespace zaf::internal {
+class ApplicationPrivate;
+}
+
 namespace zaf {
 namespace d2d {
 class StrokeStyleProperties;
@@ -26,7 +30,6 @@ namespace dwrite {
 class TextFormatProperties;
 }
 
-class Application;
 class Rect;
 class TransformMatrix;
 
@@ -131,7 +134,7 @@ public:
     GraphicFactory& operator=(const GraphicFactory&) = delete;
 
 private:
-    friend class zaf::Application;
+    friend class internal::ApplicationPrivate;
 
     GraphicFactory(ID2D1Factory* d2d_factory_handle, IDWriteFactory* dwrite_factory_handle);
 

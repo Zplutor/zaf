@@ -4,9 +4,11 @@
 #include <zaf/window/find_screen_option.h>
 #include <zaf/window/screen.h>
 
-namespace zaf {
+namespace zaf::internal {
+class ApplicationPrivate;
+}
 
-class Application;
+namespace zaf {
 
 class ScreenManager : NonCopyableNonMovable {
 public:
@@ -28,7 +30,7 @@ public:
         FindScreenOption option = FindScreenOption::DefaultToNull) const noexcept;
 
 private:
-    friend class Application;
+    friend class internal::ApplicationPrivate;
 
 private:
     ScreenManager();

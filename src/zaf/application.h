@@ -3,33 +3,32 @@
 #include <Windows.h>
 #include <filesystem>
 #include <memory>
-#include <optional>
-#include <set>
-#include <system_error>
 #include <zaf/application_event_infos.h>
-#include <zaf/config.h>
-#include <zaf/graphic/wic/imaging_factory.h>
-#include <zaf/rx/subject/single_subject.h>
-#include <zaf/rx/subject/subject.h>
 #include <zaf/rx/disposable_host.h>
+#include <zaf/rx/observable.h>
+#include <zaf/rx/single.h>
 
 namespace zaf::rx::internal {
 class RxRuntime;
+}
+
+namespace zaf::internal {
+class ApplicationPrivate;
+class WindowLifecycleFacet;
+class WindowVisibilityFacet;
 }
 
 namespace zaf::testing {
 class WindowTest;
 }
 
+namespace zaf::wic {
+class ImagingFactory;
+}
+
 namespace zaf {
 namespace crypto::internal {
 class CryptoManager;
-}
-
-namespace internal {
-class SystemMessageWindow;
-class WindowLifecycleFacet;
-class WindowVisibilityFacet;
 }
 
 class ApplicationDelegate;
@@ -142,33 +141,17 @@ public:
         The ApplicationDelegate object. It might be nullptr if no such object is set when calling 
         Initialize().
     */
-    const std::shared_ptr<ApplicationDelegate>& Delegate() const noexcept {
-        return delegate_;
-    }
+    const std::shared_ptr<ApplicationDelegate>& Delegate() const noexcept;
 
     std::filesystem::path GetWorkingDirectoryPath() const;
     std::filesystem::path GetExeFilePath() const;
     std::filesystem::path GetExeDirectoryPath() const;
 
-    ResourceFactory& GetResourceFactory() const {
-        return *resource_factory_;
-    }
-
-    GraphicFactory& GetGraphicFactory() const {
-        return *graphic_factory_;
-    }
-
-    wic::ImagingFactory& GetImagingFactory() {
-        return *imaging_factory_;
-    }
-
-    WindowClassRegistry& GetWindowClassRegistry() const {
-        return *window_class_registry_;
-    }
-
-    ScreenManager& GetScreenManager() const noexcept {
-        return *screen_manager_;
-    }
+    ResourceFactory& GetResourceFactory() const;
+    GraphicFactory& GetGraphicFactory() const;
+    wic::ImagingFactory& ImagingFactory() const noexcept;
+    WindowClassRegistry& GetWindowClassRegistry() const;
+    ScreenManager& GetScreenManager() const noexcept;
 
     /**
      Get the system DPI.
@@ -233,9 +216,7 @@ public:
     @return
         The main window of the application. It might be nullptr if no main window is set.
     */
-    std::shared_ptr<Window> MainWindow() const noexcept {
-        return main_window_.lock();
-    }
+    std::shared_ptr<Window> MainWindow() const noexcept;
 
     /**
     Sets the main window for the application.
@@ -262,9 +243,7 @@ private:
 
 private:
     friend class rx::internal::RxRuntime;
-    rx::internal::RxRuntime& GetRxRuntime() const {
-        return *rx_runtime_;
-    }
+    rx::internal::RxRuntime& GetRxRuntime() const;
 
     friend class crypto::internal::CryptoManager;
     crypto::internal::CryptoManager& CryptoManager();
@@ -273,36 +252,26 @@ private:
     Application();
     ~Application();
 
-    void InitializeSystemMessageWindow();
-
-    void RaiseStartedEvent();
-    void RaiseExitingEvent();
-
-    void DestroyAllWindows();
-
 private:
-    bool is_initialized_;
-
-    std::unique_ptr<rx::internal::RxRuntime> rx_runtime_;
-    std::unique_ptr<ResourceFactory> resource_factory_;
-    std::unique_ptr<GraphicFactory> graphic_factory_;
-    std::optional<wic::ImagingFactory> imaging_factory_;
-    std::unique_ptr<WindowClassRegistry> window_class_registry_;
-    std::unique_ptr<internal::SystemMessageWindow> system_message_window_;
-    std::unique_ptr<ScreenManager> screen_manager_;
-    std::weak_ptr<Window> main_window_;
-    std::set<std::shared_ptr<WindowHolder>> window_holders_;
-
-    std::unique_ptr<crypto::internal::CryptoManager> crypto_manager_;
-    std::once_flag crypto_manager_once_flag_;
-
-    std::shared_ptr<ApplicationDelegate> delegate_;
-
-    rx::SingleSubject<ApplicationStartedInfo> started_event_;
-    rx::SingleSubject<ApplicationExitingInfo> exiting_event_;
-    rx::Subject<SystemTaskbarCreatedInfo> system_taskbar_created_event_;
-    rx::Subject<SystemTimeChangedInfo> system_time_changed_event_;
-    rx::SingleSubject<SystemSessionEndingInfo> system_session_ending_event_;
+    std::unique_ptr<internal::ApplicationPrivate> private_;
 };
+
+
+/**
+Gets the singleton instance of the application.
+
+@return
+    The singleton instance of the application.
+
+@throw std::bad_alloc
+    Thrown if failed to allocate memory for the singleton instance.
+
+@details
+    This function is a convenient way to get the singleton instance of the application, which is 
+    equivalent to calling `zaf::Application::Instance()`.
+*/
+inline Application& App() {
+    return Application::Instance();
+}
 
 }

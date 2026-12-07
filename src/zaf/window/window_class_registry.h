@@ -4,9 +4,11 @@
 #include <zaf/rx/disposable_host.h>
 #include <zaf/window/window_class.h>
 
-namespace zaf {
+namespace zaf::internal {
+class ApplicationPrivate;
+}
 
-class Application;
+namespace zaf {
 
 class WindowClassRegistry : rx::DisposableHost, NonCopyableNonMovable {
 public:
@@ -26,7 +28,7 @@ public:
         std::function<void(WindowClassProperties&)> class_properties_getter);
 
 private:
-    friend class Application;
+    friend class internal::ApplicationPrivate;
     friend class WindowClass;
 
     WindowClassRegistry(HICON default_icon, HICON default_small_icon);

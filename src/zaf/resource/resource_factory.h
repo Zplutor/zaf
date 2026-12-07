@@ -2,9 +2,12 @@
 
 #include <zaf/io/stream/stream.h>
 
+namespace zaf::internal {
+class ApplicationPrivate;
+}
+
 namespace zaf {
 
-class Application;
 class URILoader;
 
 class ResourceFactory {
@@ -21,7 +24,7 @@ public:
     Stream LoadURI(std::wstring_view, float dpi);
 
 private:
-    friend class zaf::Application;
+    friend class internal::ApplicationPrivate;
 
     explicit ResourceFactory(const std::shared_ptr<URILoader>& custom_uri_loader);
 
