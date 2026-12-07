@@ -5,7 +5,8 @@
 #include <zaf/graphic/d2d/path_geometry.h>
 #include <zaf/graphic/d2d/rectangle_geometry.h>
 #include <zaf/graphic/d2d/rounded_rectangle_geometry.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 #include <zaf/graphic/dwrite/text_format.h>
 #include <zaf/graphic/internal/snapped_path_geometry.h>
 #include <zaf/graphic/internal/snapping_helper.h>
@@ -583,7 +584,7 @@ d2d::RectangleGeometry Canvas::CreateSnappedRectangleGeometry(
     float stroke_width) const {
 
     auto snapped_rect = SnapToPixelsInCurrentRegion(rect, stroke_width);
-    return GraphicFactory::Instance().CreateRectangleGeometry(snapped_rect);
+    return zaf::App().Direct2DFactory().CreateRectangleGeometry(snapped_rect);
 }
 
 
@@ -592,7 +593,7 @@ RoundedRectangleGeometry Canvas::CreateSnappedRoundedRectangleGeometry(
     float stroke_width) const {
 
     auto snapped_rounded_rect = SnapToPixelsInCurrentRegion(rounded_rect, stroke_width);
-    return GraphicFactory::Instance().CreateRoundedRectangleGeometry(snapped_rounded_rect);
+    return zaf::App().Direct2DFactory().CreateRoundedRectangleGeometry(snapped_rounded_rect);
 }
 
 
@@ -601,13 +602,13 @@ EllipseGeometry Canvas::CreateSnappedEllipseGeometry(
     float stroke_width) const {
 
     Ellipse snapped_ellipse = SnapToPixelsInCurrentRegion(ellipse, stroke_width);
-    return GraphicFactory::Instance().CreateEllipseGeometry(snapped_ellipse);
+    return zaf::App().Direct2DFactory().CreateEllipseGeometry(snapped_ellipse);
 }
 
 
 d2d::PathGeometry Canvas::CreateSnappedPathGeometry(float stroke_width) const {
 
-    auto path_geometry = GraphicFactory::Instance().CreatePathGeometry();
+    auto path_geometry = zaf::App().Direct2DFactory().CreatePathGeometry();
     auto inner = path_geometry.Ptr();
 
     internal::GeometrySnapData snap_data;

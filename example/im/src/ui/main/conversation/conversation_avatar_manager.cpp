@@ -3,7 +3,7 @@
 #include <zaf/application.h>
 #include <zaf/graphic/pixel_snapping.h>
 #include <zaf/graphic/wic/imaging_factory.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 #include "logic/service.h"
 #include "ui/main/conversation/common_definition.h"
 #include "ui/user_avatar_manager.h"
@@ -67,7 +67,7 @@ zaf::wic::BitmapSource ConversationAvatarManager::CombineMultiUserConversationAv
 
     zaf::d2d::RendererProperties renderer_properties;
     auto renderer =
-        zaf::GraphicFactory::Instance().CreateBitmapRenderer(image_source, renderer_properties);
+        zaf::App().Direct2DFactory().CreateBitmapRenderer(image_source, renderer_properties);
 
     auto member_avatar_images = GetConversationMemberAvatarImages(member_ids);
     auto member_avatar_cell_rects = GetAvatarCellRects(image_size, member_avatar_images.size());

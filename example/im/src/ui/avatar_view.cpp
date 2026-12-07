@@ -1,6 +1,7 @@
 #include "ui/avatar_view.h"
 #include <zaf/graphic/canvas/canvas.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 
 void AvatarView::Paint(zaf::Canvas& canvas, const zaf::Rect& dirty_rect) const {
 
@@ -17,7 +18,7 @@ void AvatarView::Paint(zaf::Canvas& canvas, const zaf::Rect& dirty_rect) const {
     rounded_rect.y_radius = 4;
 
     auto rounded_rect_geometry =
-        zaf::GraphicFactory::Instance().CreateRoundedRectangleGeometry(rounded_rect);
+        zaf::App().Direct2DFactory().CreateRoundedRectangleGeometry(rounded_rect);
 
     auto state_guard = canvas.PushState();
     state_guard.SetBrush(bitmap_brush);

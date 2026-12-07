@@ -243,12 +243,14 @@
     <ClCompile Include="src\zaf\graphic\canvas\canvas_state.cpp" />
     <ClCompile Include="src\zaf\graphic\color_parser.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\bitmap_renderer.cpp" />
+    <ClCompile Include="src\zaf\graphic\d2d\direct2d_factory.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\geometry_sink.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\interpolation_mode.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\path_geometry.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\renderer.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\render_bitmap.cpp" />
     <ClCompile Include="src\zaf\graphic\d2d\window_renderer.cpp" />
+    <ClCompile Include="src\zaf\graphic\dwrite\direct_write_factory.cpp" />
     <ClCompile Include="src\zaf\graphic\dwrite\font_collection.cpp" />
     <ClCompile Include="src\zaf\graphic\dwrite\font_face.cpp" />
     <ClCompile Include="src\zaf\graphic\dwrite\font_family.cpp" />
@@ -275,7 +277,6 @@
     <ClCompile Include="src\zaf\graphic\matrix.cpp" />
     <ClCompile Include="src\zaf\graphic\point.cpp" />
     <ClCompile Include="src\zaf\graphic\rect.cpp" />
-    <ClCompile Include="src\zaf\graphic\graphic_factory.cpp" />
     <ClCompile Include="src\zaf\graphic\rounded_rect.cpp" />
     <ClCompile Include="src\zaf\graphic\size.cpp" />
     <ClCompile Include="src\zaf\graphic\size_parser.cpp" />
@@ -744,6 +745,7 @@
     <ClInclude Include="src\zaf\graphic\d2d\line_cap.h" />
     <ClInclude Include="src\zaf\graphic\d2d\compatible_renderer_properties.h" />
     <ClInclude Include="src\zaf\graphic\d2d\dash_style.h" />
+    <ClInclude Include="src\zaf\graphic\d2d\direct2d_factory.h" />
     <ClInclude Include="src\zaf\graphic\d2d\ellipse_geometry.h" />
     <ClInclude Include="src\zaf\graphic\d2d\geometry.h" />
     <ClInclude Include="src\zaf\graphic\d2d\geometry_sink.h" />
@@ -765,6 +767,7 @@
     <ClInclude Include="src\zaf\graphic\d2d\transformed_geometry.h" />
     <ClInclude Include="src\zaf\graphic\d2d\window_renderer.h" />
     <ClInclude Include="src\zaf\graphic\dpi.h" />
+    <ClInclude Include="src\zaf\graphic\dwrite\direct_write_factory.h" />
     <ClInclude Include="src\zaf\graphic\dwrite\font_collection.h" />
     <ClInclude Include="src\zaf\graphic\dwrite\font_face.h" />
     <ClInclude Include="src\zaf\graphic\dwrite\font_family.h" />
@@ -798,7 +801,6 @@
     <ClInclude Include="src\zaf\graphic\frame.h" />
     <ClInclude Include="src\zaf\graphic\point.h" />
     <ClInclude Include="src\zaf\graphic\rect.h" />
-    <ClInclude Include="src\zaf\graphic\graphic_factory.h" />
     <ClInclude Include="src\zaf\graphic\rounded_rect.h" />
     <ClInclude Include="src\zaf\graphic\size.h" />
     <ClInclude Include="src\zaf\graphic\size_parser.h" />

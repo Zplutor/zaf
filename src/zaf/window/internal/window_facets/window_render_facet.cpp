@@ -5,7 +5,8 @@
 #include <zaf/control/control.h>
 #include <zaf/graphic/canvas/canvas.h>
 #include <zaf/graphic/dpi.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 #include <zaf/graphic/pixel_snapping.h>
 #include <zaf/internal/theme.h>
 #include <zaf/window/window.h>
@@ -20,7 +21,7 @@ WindowRenderFacet::WindowRenderFacet(Window& window) noexcept : window_(window) 
 void WindowRenderFacet::CreateRenderer() {
 
     window_.lifecycle_facet_->HandleStateData().renderer =
-        GraphicFactory::Instance().CreateWindowRenderer(window_.Handle());
+        zaf::App().Direct2DFactory().CreateWindowRenderer(window_.Handle());
 }
 
 

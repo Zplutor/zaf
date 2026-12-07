@@ -9,7 +9,7 @@ namespace zaf::d2d {
 /**
  Represents a geometry that has been transformed.
 
- You can create instances via GraphicFactory::CreateTransformedGeometry.
+ You can create instances via Direct2DFactory::CreateTransformedGeometry.
  */
 class TransformedGeometry : public Geometry {
 public:

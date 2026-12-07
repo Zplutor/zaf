@@ -12,7 +12,6 @@
 #include <zaf/graphic/canvas/canvas.h>
 #include <zaf/graphic/dpi.h>
 #include <zaf/graphic/d2d/path_geometry.h>
-#include <zaf/graphic/graphic_factory.h>
 #include <zaf/internal/theme.h>
 #include <zaf/rx/disposable.h>
 #include <zaf/window/message/keyboard_message.h>

@@ -14,7 +14,6 @@
 #include <zaf/window/popup_menu.h>
 #include <zaf/control/list_box.h>
 #include <zaf/graphic/canvas/canvas.h>
-#include <zaf/graphic/graphic_factory.h>
 #include <zaf/graphic/d2d/stroke_style_properties.h>
 
 void BeginRun(const zaf::ApplicationStartedInfo& event_info);

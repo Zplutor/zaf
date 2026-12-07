@@ -8,8 +8,8 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/config.h>
 #include <zaf/crypto/internal/crypto_manager.h>
-#include <zaf/graphic/wic/imaging_factory.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
+#include <zaf/graphic/dwrite/direct_write_factory.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/internal/message_loop.h>
 #include <zaf/internal/system_message_window.h>
@@ -43,7 +43,8 @@ public:
 public:
     std::unique_ptr<rx::internal::RxRuntime> rx_runtime;
     std::unique_ptr<ResourceFactory> resource_factory;
-    std::unique_ptr<GraphicFactory> graphic_factory;
+    std::optional<d2d::Direct2DFactory> direct2d_factory;
+    std::optional<dwrite::DirectWriteFactory> directwrite_factory;
     std::optional<wic::ImagingFactory> imaging_factory;
     std::unique_ptr<WindowClassRegistry> window_class_registry;
     std::unique_ptr<internal::SystemMessageWindow> system_message_window;
@@ -143,6 +144,8 @@ private:
         result = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d_factory_handle.Reset());
         ZAF_THROW_IF_COM_ERROR(result);
 
+        essentials.direct2d_factory = d2d::Direct2DFactory::FromPtr(std::move(d2d_factory_handle));
+
         //Create DWrite factory.
         COMPtr<IDWriteFactory> dwrite_factory_handle;
         result = DWriteCreateFactory(
@@ -151,6 +154,9 @@ private:
             reinterpret_cast<IUnknown**>(dwrite_factory_handle.Reset()));
 
         ZAF_THROW_IF_COM_ERROR(result);
+
+        essentials.directwrite_factory =
+            dwrite::DirectWriteFactory::FromPtr(std::move(dwrite_factory_handle));
 
         //Create WIC imaging factory
         COMPtr<IWICImagingFactory> imaging_factory_handle;
@@ -162,11 +168,6 @@ private:
             imaging_factory_handle.ResetAsVoid());
 
         ZAF_THROW_IF_COM_ERROR(result);
-
-        essentials.graphic_factory.reset(new GraphicFactory{
-            d2d_factory_handle.Detach(),
-            dwrite_factory_handle.Detach() 
-        });
 
         essentials.imaging_factory = 
             wic::ImagingFactory::FromPtr(std::move(imaging_factory_handle));
@@ -302,8 +303,13 @@ ResourceFactory& Application::GetResourceFactory() const {
 }
 
 
-GraphicFactory& Application::GetGraphicFactory() const {
-    return *private_->essentials.graphic_factory;
+d2d::Direct2DFactory& Application::Direct2DFactory() const noexcept {
+    return *private_->essentials.direct2d_factory;
+}
+
+
+dwrite::DirectWriteFactory& Application::DirectWriteFactory() const noexcept {
+    return *private_->essentials.directwrite_factory;
 }
 
 

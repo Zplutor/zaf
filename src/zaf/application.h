@@ -22,6 +22,14 @@ namespace zaf::testing {
 class WindowTest;
 }
 
+namespace zaf::d2d {
+class Direct2DFactory;
+}
+
+namespace zaf::dwrite {
+class DirectWriteFactory;
+}
+
 namespace zaf::wic {
 class ImagingFactory;
 }
@@ -32,7 +40,6 @@ class CryptoManager;
 }
 
 class ApplicationDelegate;
-class GraphicFactory;
 class ResourceFactory;
 class ScreenManager;
 class URILoader;
@@ -148,7 +155,8 @@ public:
     std::filesystem::path GetExeDirectoryPath() const;
 
     ResourceFactory& GetResourceFactory() const;
-    GraphicFactory& GetGraphicFactory() const;
+    d2d::Direct2DFactory& Direct2DFactory() const noexcept;
+    dwrite::DirectWriteFactory& DirectWriteFactory() const noexcept;
     wic::ImagingFactory& ImagingFactory() const noexcept;
     WindowClassRegistry& GetWindowClassRegistry() const;
     ScreenManager& GetScreenManager() const noexcept;

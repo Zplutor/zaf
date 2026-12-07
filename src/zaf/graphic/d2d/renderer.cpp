@@ -4,7 +4,6 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/graphic/wic/imaging_factory.h>
 #include <zaf/graphic/d2d/bitmap_renderer.h>
-#include <zaf/graphic/graphic_factory.h>
 
 namespace zaf::d2d {
 

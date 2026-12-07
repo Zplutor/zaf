@@ -14,7 +14,7 @@ namespace zaf::dwrite {
 /**
  Describes the font and paragraph properties used to format text.
 
- You should create TextFormat instances via GraphicFactory::CreateTextFormat.
+ You should create TextFormat instances via DirectWriteFactory::CreateTextFormat.
  */
 class TextFormat {
 public:

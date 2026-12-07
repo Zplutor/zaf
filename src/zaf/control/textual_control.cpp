@@ -2,9 +2,10 @@
 #include <zaf/base/as.h>
 #include <zaf/control/control_object.h>
 #include <zaf/control/internal/textual/text_model.h>
+#include <zaf/application.h>
 #include <zaf/graphic/canvas/canvas.h>
+#include <zaf/graphic/dwrite/direct_write_factory.h>
 #include <zaf/graphic/font.h>
-#include <zaf/graphic/graphic_factory.h>
 #include <zaf/internal/graphic/text_inline_object_bridge.h>
 #include <zaf/internal/graphic/text_inline_object_painter.h>
 #include <zaf/graphic/dwrite/text_format_properties.h>
@@ -19,7 +20,7 @@ void ReviseTextTrimmingSign(TextTrimming& text_trimming, const TextFormat& text_
     if (text_trimming.Granularity() != dwrite::TextTrimmingGranularity::None) {
         if (!text_trimming.Sign()) {
             text_trimming.SetSign(
-                GraphicFactory::Instance().CreateEllipsisTrimmingSign(text_format));
+                zaf::App().DirectWriteFactory().CreateEllipsisTrimmingSign(text_format));
         }
     }
 }
@@ -592,7 +593,7 @@ TextLayout TextualControl::CreateTextLayout() const {
 
     const auto& text = text_model_->Text();
 
-    auto text_layout = GraphicFactory::Instance().CreateTextLayout(
+    auto text_layout = zaf::App().DirectWriteFactory().CreateTextLayout(
         text,
         CreateTextFormat(),
         text_rect_.size);
@@ -624,7 +625,7 @@ TextFormat TextualControl::CreateTextFormat() const {
     text_format_properties.font_weight = default_font.weight;
     text_format_properties.font_style = default_font.style;
 
-    auto text_format = GraphicFactory::Instance().CreateTextFormat(text_format_properties);
+    auto text_format = zaf::App().DirectWriteFactory().CreateTextFormat(text_format_properties);
     text_format.SetTextAlignment(text_alignment_);
     text_format.SetParagraphAlignment(paragraph_alignment_);
     text_format.SetWordWrapping(word_wrapping_);

@@ -1,5 +1,6 @@
 #include <zaf/control/internal/triangle_geometry.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 
 namespace zaf::internal {
 
@@ -21,7 +22,7 @@ d2d::Geometry CreateTriangleGeometry(
     Point left_point(center_point.x - height, center_point.y + half_height);
     Point right_point(center_point.x + height, center_point.y + half_height);
 
-    auto triangle_geometry = GraphicFactory::Instance().CreatePathGeometry();
+    auto triangle_geometry = zaf::App().Direct2DFactory().CreatePathGeometry();
     auto triangle_geometry_sink = triangle_geometry.Open();
     triangle_geometry_sink.BeginFigure(top_point, d2d::GeometrySink::BeginFigureOption::Fill);
     triangle_geometry_sink.AddLine(left_point);
@@ -29,7 +30,7 @@ d2d::Geometry CreateTriangleGeometry(
     triangle_geometry_sink.EndFigure(d2d::GeometrySink::EndFigureOption::Close);
     triangle_geometry_sink.Close();
 
-    return GraphicFactory::Instance().CreateTransformedGeometry(
+    return zaf::App().Direct2DFactory().CreateTransformedGeometry(
         triangle_geometry,
         TransformMatrix::Rotation(rotate_angle, center_point));
 }

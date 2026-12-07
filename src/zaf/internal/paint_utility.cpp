@@ -2,7 +2,8 @@
 #include <zaf/control/clickable_control.h>
 #include <zaf/control/textual_control.h>
 #include <zaf/graphic/canvas/canvas.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 #include <zaf/graphic/d2d/stroke_style_properties.h>
 #include <zaf/internal/theme.h>
 
@@ -66,7 +67,7 @@ void DrawFocusRectangleFrame(Canvas& canvas, const Rect& rect) {
     d2d::StrokeStyleProperties stroke_properties;
     stroke_properties.SetDashStyle(d2d::DashStyle::Dot);
     stroke_properties.SetDashCap(d2d::LineCap::Square);
-    auto stroke_style = GraphicFactory::Instance().CreateStrokeStyle(stroke_properties);
+    auto stroke_style = zaf::App().Direct2DFactory().CreateStrokeStyle(stroke_properties);
 
     auto state_guard = canvas.PushState();
     state_guard.SetBrush(Color::Black());

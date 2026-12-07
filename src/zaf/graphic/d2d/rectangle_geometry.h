@@ -9,7 +9,7 @@ namespace zaf::d2d {
 /**
  Represents a rectangle.   
 
- You can create instances via GraphicFactory::CreateRectangleGeometry.
+ You can create instances via Direct2DFactory::CreateRectangleGeometry.
  */
 class RectangleGeometry : public Geometry {
 public:

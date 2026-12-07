@@ -10,7 +10,7 @@ namespace zaf::d2d {
 /**
 Represents a complex shape that may be composed of arcs, curves, and lines.
 
-You can create PathGeometry instances via GraphicFactory::CreatePathGeometry().
+You can create PathGeometry instances via Direct2DFactory::CreatePathGeometry().
 */
 class PathGeometry : public Geometry {
 public:

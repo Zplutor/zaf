@@ -20,7 +20,7 @@ namespace zaf::dwrite {
 /**
  Represents a block of text after it has been fully analyzed and formatted.
 
- You should create TextLayout instances via GraphicFactory::CreateTextLayout.
+ You should create TextLayout instances via DirectWriteFactory::CreateTextLayout.
  */
 class TextLayout : public TextFormat {
 public:

@@ -8,7 +8,6 @@
 #include <zaf/graphic/d2d/geometry_sink.h>
 #include <zaf/graphic/d2d/path_geometry.h>
 #include <zaf/graphic/d2d/transformed_geometry.h>
-#include <zaf/graphic/graphic_factory.h>
 #include <zaf/internal/theme.h>
 #include <zaf/rx/disposable.h>
 #include <zaf/rx/scheduler/main_thread_scheduler.h>

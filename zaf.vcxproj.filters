@@ -282,9 +282,6 @@
     <ClCompile Include="src\zaf\internal\paint_utility.cpp">
       <Filter>zaf\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\graphic\graphic_factory.cpp">
-      <Filter>zaf\graphic</Filter>
-    </ClCompile>
     <ClCompile Include="src\zaf\internal\tab_stop_utility.cpp">
       <Filter>zaf\internal</Filter>
     </ClCompile>
@@ -1051,6 +1048,9 @@
     <ClCompile Include="src\zaf\graphic\d2d\bitmap_renderer.cpp">
       <Filter>zaf\graphic\d2d</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\graphic\d2d\direct2d_factory.cpp">
+      <Filter>zaf\graphic\d2d</Filter>
+    </ClCompile>
     <ClCompile Include="src\zaf\graphic\d2d\window_renderer.cpp">
       <Filter>zaf\graphic\d2d</Filter>
     </ClCompile>
@@ -1065,6 +1065,9 @@
     </ClCompile>
     <ClCompile Include="src\zaf\graphic\d2d\render_bitmap.cpp">
       <Filter>zaf\graphic\d2d</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\graphic\dwrite\direct_write_factory.cpp">
+      <Filter>zaf\graphic\dwrite</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\graphic\dwrite\font_collection.cpp">
       <Filter>zaf\graphic\dwrite</Filter>
@@ -1531,9 +1534,6 @@
       <Filter>zaf\internal</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\matrix.h">
-      <Filter>zaf\graphic</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\graphic\graphic_factory.h">
       <Filter>zaf\graphic</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\internal\tab_stop_utility.h">
@@ -2725,6 +2725,9 @@
     <ClInclude Include="src\zaf\graphic\d2d\dash_style.h">
       <Filter>zaf\graphic\d2d</Filter>
     </ClInclude>
+    <ClInclude Include="src\zaf\graphic\d2d\direct2d_factory.h">
+      <Filter>zaf\graphic\d2d</Filter>
+    </ClInclude>
     <ClInclude Include="src\zaf\graphic\d2d\line_join.h">
       <Filter>zaf\graphic\d2d</Filter>
     </ClInclude>
@@ -2778,6 +2781,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\d2d\render_bitmap.h">
       <Filter>zaf\graphic\d2d</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\graphic\dwrite\direct_write_factory.h">
+      <Filter>zaf\graphic\dwrite</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\dwrite\font_collection.h">
       <Filter>zaf\graphic\dwrite</Filter>

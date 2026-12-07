@@ -5,7 +5,8 @@
 #include <zaf/core/object/creation.h>
 #include <zaf/graphic/canvas/canvas.h>
 #include <zaf/graphic/dpi.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 #include <zaf/internal/theme.h>
 #include <zaf/window/popup_menu.h>
 
@@ -56,7 +57,7 @@ void MenuItem::PaintSubMenuArrow(Canvas& canvas) const {
     Point transform_position = ContentRectInSelf().position;
     transform_position.AddOffset(sub_menu_arrow_rect.position);
 
-    auto transformed_geometry = GraphicFactory::Instance().CreateTransformedGeometry(
+    auto transformed_geometry = zaf::App().Direct2DFactory().CreateTransformedGeometry(
         triangle_geometry,
         TransformMatrix::Translation(transform_position));
 

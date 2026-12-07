@@ -5,7 +5,8 @@
 #include <zaf/base/as.h>
 #include <zaf/graphic/canvas/canvas.h>
 #include <zaf/graphic/font.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/dwrite/direct_write_factory.h>
 #include <zaf/graphic/d2d/stroke_style_properties.h>
 #include <zaf/graphic/dwrite/text_format_properties.h>
 #include "logic/service.h"
@@ -378,7 +379,7 @@ void ConversationItem::UnreadCountBubble::PaintNormalBubble(zaf::Canvas& canvas)
     text_format_properties.font_family_name = L"微软雅黑";
     text_format_properties.font_size = 10;
     text_format_properties.font_weight = zaf::FontWeight::Regular;
-    auto text_format = zaf::GraphicFactory::Instance().CreateTextFormat(text_format_properties);
+    auto text_format = zaf::App().DirectWriteFactory().CreateTextFormat(text_format_properties);
     text_format.SetTextAlignment(zaf::dwrite::TextAlignment::Center);
     text_format.SetParagraphAlignment(zaf::dwrite::ParagraphAlignment::Center);
     text_format.SetWordWrapping(zaf::dwrite::WordWrapping::NoWrap);

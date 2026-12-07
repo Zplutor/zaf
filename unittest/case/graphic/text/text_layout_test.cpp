@@ -1,12 +1,13 @@
 #include <gtest/gtest.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/dwrite/direct_write_factory.h>
 #include <zaf/graphic/dwrite/text_format_properties.h>
 
 TEST(TextLayoutTest, GetLineMetrics) {
 
     auto create_text_layout = [](const std::wstring& text) {
-        auto text_format = zaf::GraphicFactory::Instance().CreateTextFormat({});
-        return zaf::GraphicFactory::Instance().CreateTextLayout(
+        auto text_format = zaf::App().DirectWriteFactory().CreateTextFormat({});
+        return zaf::App().DirectWriteFactory().CreateTextLayout(
             text,
             text_format,
             zaf::Size{ 10000, 10000 });

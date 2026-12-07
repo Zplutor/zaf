@@ -2,7 +2,8 @@
 #include <zaf/control/internal/textual/text_box_editor.h>
 #include <zaf/graphic/canvas/canvas.h>
 #include <zaf/graphic/d2d/stroke_style_properties.h>
-#include <zaf/graphic/graphic_factory.h>
+#include <zaf/application.h>
+#include <zaf/graphic/d2d/direct2d_factory.h>
 
 namespace zaf::internal {
 
@@ -39,7 +40,7 @@ void TextBoxRenderFacet::PaintCompositionUnderline(
     stroke_properties.SetDashCap(d2d::LineCap::Round);
     stroke_properties.SetStartCap(d2d::LineCap::Round);
     stroke_properties.SetEndCap(d2d::LineCap::Round);
-    auto stroke_style = GraphicFactory::Instance().CreateStrokeStyle(stroke_properties);
+    auto stroke_style = zaf::App().Direct2DFactory().CreateStrokeStyle(stroke_properties);
     state_gurad.SetStrokeStyle(stroke_style);
 
     constexpr float LineWidth = 1.0f;
