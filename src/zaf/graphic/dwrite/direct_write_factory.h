@@ -2,7 +2,7 @@
 
 #include <dwrite.h>
 #include <string_view>
-#include <zaf/base/windows/com_ptr.h>
+#include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/graphic/dwrite/font_collection.h>
 #include <zaf/graphic/dwrite/text_format.h>
 #include <zaf/graphic/dwrite/text_format_properties.h>

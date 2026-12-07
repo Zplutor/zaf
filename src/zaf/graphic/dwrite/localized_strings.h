@@ -5,7 +5,7 @@
 #include <optional>
 #include <string>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_ptr.h>
+#include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/internal/enumerator.h>
 
 namespace zaf::dwrite {

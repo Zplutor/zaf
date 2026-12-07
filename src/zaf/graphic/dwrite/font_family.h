@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <memory>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_ptr.h>
+#include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/graphic/dwrite/font_face.h>
 #include <zaf/graphic/dwrite/localized_strings.h>
 

@@ -9,8 +9,8 @@
 #include <type_traits>
 #include <vector>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_ptr.h>
-#include <zaf/base/windows/com_error.h>
+#include <zaf/base/windows/com/com_ptr.h>
+#include <zaf/base/windows/com/com_error.h>
 
 #undef max
 #undef min

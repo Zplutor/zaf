@@ -490,7 +490,7 @@
     <ClInclude Include="src\zaf\base\windows\registry\registry_value_type.h" />
     <ClInclude Include="src\zaf\base\windows\registry\registry_view.h" />
     <ClInclude Include="src\zaf\base\source_location.h" />
-    <ClInclude Include="src\zaf\base\windows\com_ptr.h" />
+    <ClInclude Include="src\zaf\base\windows\com\com_ptr.h" />
     <ClInclude Include="src\zaf\base\container\utility\append.h" />
     <ClInclude Include="src\zaf\base\container\utility\classify.h" />
     <ClInclude Include="src\zaf\base\container\utility\contain.h" />
@@ -504,7 +504,7 @@
     <ClInclude Include="src\zaf\base\container\utility\unique.h" />
     <ClInclude Include="src\zaf\base\container\utility\conversion.h" />
     <ClInclude Include="src\zaf\base\direct2d.h" />
-    <ClInclude Include="src\zaf\base\windows\com_error.h" />
+    <ClInclude Include="src\zaf\base\windows\com\com_error.h" />
     <ClInclude Include="src\zaf\base\error\error.h" />
     <ClInclude Include="src\zaf\base\error\system_error_base.h" />
     <ClInclude Include="src\zaf\base\flags_enum.h" />

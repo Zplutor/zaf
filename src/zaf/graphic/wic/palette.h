@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_ptr.h>
+#include <zaf/base/windows/com/com_ptr.h>
 
 namespace zaf::wic {
 

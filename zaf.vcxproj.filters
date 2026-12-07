@@ -196,6 +196,9 @@
     <Filter Include="zaf\base\windows">
       <UniqueIdentifier>{7c4e1a92-6b38-4d5f-9e21-a8f0c3d74b16}</UniqueIdentifier>
     </Filter>
+    <Filter Include="zaf\base\windows\com">
+      <UniqueIdentifier>{a6c3e8d1-4b27-4f90-9c15-2d8e7a1b6f04}</UniqueIdentifier>
+    </Filter>
     <Filter Include="zaf\rx\thread">
       <UniqueIdentifier>{917a0620-aacd-4d62-8bb9-4bce337ab382}</UniqueIdentifier>
     </Filter>
@@ -1578,8 +1581,8 @@
     <ClInclude Include="src\zaf\control\image_box.h">
       <Filter>zaf\control</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com_ptr.h">
-      <Filter>zaf\base\windows</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\com_ptr.h">
+      <Filter>zaf\base\windows\com</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\rounded_rect.h">
       <Filter>zaf\graphic</Filter>
@@ -1693,8 +1696,8 @@
     <ClInclude Include="src\zaf\resource\internal\uri_parsing.h">
       <Filter>zaf\resource\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com_error.h">
-      <Filter>zaf\base\windows</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\com_error.h">
+      <Filter>zaf\base\windows\com</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\error\error.h">
       <Filter>zaf\base\error</Filter>

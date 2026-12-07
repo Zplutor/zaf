@@ -1,7 +1,7 @@
 #pragma once
 
 #include <d2d1.h>
-#include <zaf/base/windows/com_ptr.h>
+#include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/graphic/d2d/ellipse_geometry.h>
 #include <zaf/graphic/d2d/path_geometry.h>
 #include <zaf/graphic/d2d/rectangle_geometry.h>

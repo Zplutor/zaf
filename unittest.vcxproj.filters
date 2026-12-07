@@ -103,6 +103,9 @@
     <Filter Include="case\base\windows">
       <UniqueIdentifier>{6a8d2f14-c3e7-4b91-9d50-1f7e8a4c2b63}</UniqueIdentifier>
     </Filter>
+    <Filter Include="case\base\windows\com">
+      <UniqueIdentifier>{b4e19c82-7d35-4a16-8f70-3c2d9e6a1b58}</UniqueIdentifier>
+    </Filter>
     <Filter Include="utility">
       <UniqueIdentifier>{e5e6c0de-3185-414a-9872-5aef9fc8fd7b}</UniqueIdentifier>
     </Filter>
@@ -400,8 +403,8 @@
     <ClCompile Include="unittest\case\window\window_holder_test.cpp">
       <Filter>case\window</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\windows\com_ptr_test.cpp">
-      <Filter>case\base\windows</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\com_ptr_test.cpp">
+      <Filter>case\base\windows\com</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\non_copyable_test.cpp">
       <Filter>case\base</Filter>
@@ -544,8 +547,8 @@
     <ClCompile Include="unittest\utility\test_window.cpp">
       <Filter>utility</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\windows\com_error_test.cpp">
-      <Filter>case\base\windows</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\com_error_test.cpp">
+      <Filter>case\base\windows\com</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\windows\win32_error_test.cpp">
       <Filter>case\base\windows</Filter>

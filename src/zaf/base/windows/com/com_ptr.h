@@ -9,7 +9,7 @@
 #include <functional>
 #include <type_traits>
 #include <unknwn.h>
-#include <zaf/base/windows/com_error.h>
+#include <zaf/base/windows/com/com_error.h>
 
 namespace zaf {
 

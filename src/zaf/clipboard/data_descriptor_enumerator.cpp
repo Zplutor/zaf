@@ -1,6 +1,6 @@
 #include <zaf/clipboard/data_descriptor_enumerator.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_error.h>
+#include <zaf/base/windows/com/com_error.h>
 
 namespace zaf::clipboard {
 

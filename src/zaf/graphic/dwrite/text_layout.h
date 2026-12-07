@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com_error.h>
+#include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/range.h>
 #include <zaf/graphic/d2d/brush.h>
 #include <zaf/graphic/dwrite/font_style.h>
