@@ -740,6 +740,9 @@
     <ClCompile Include="unittest\case\base\windows\unique_hicon_test.cpp">
       <Filter>case\base\windows</Filter>
     </ClCompile>
+    <ClCompile Include="unittest\case\base\windows\com\com_library_test.cpp">
+      <Filter>case\base\windows\com</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="unittest\case\base\test_object.h">

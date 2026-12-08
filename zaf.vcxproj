@@ -56,6 +56,7 @@
     <ClCompile Include="src\zaf\application.cpp" />
     <ClCompile Include="src\zaf\base\base64.cpp" />
     <ClCompile Include="src\zaf\base\byte_array.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\com_library.cpp" />
     <ClCompile Include="src\zaf\base\windows\com_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\win32_error.cpp" />
@@ -472,6 +473,7 @@
     <ClInclude Include="src\zaf\base\error\invalid_type_error.h" />
     <ClInclude Include="src\zaf\base\error\not_found_error.h" />
     <ClInclude Include="src\zaf\base\error\invalid_operation_error.h" />
+    <ClInclude Include="src\zaf\base\windows\com\com_library.h" />
     <ClInclude Include="src\zaf\base\windows\nt_error.h" />
     <ClInclude Include="src\zaf\base\error\precondition_error.h" />
     <ClInclude Include="src\zaf\base\error\runtime_error_base.h" />

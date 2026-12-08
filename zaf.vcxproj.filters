@@ -1435,6 +1435,9 @@
     <ClCompile Include="src\zaf\graphic\canvas\canvas_state.cpp">
       <Filter>zaf\graphic\canvas</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\com\com_library.cpp">
+      <Filter>zaf\base\windows\com</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\zaf\application.h">
@@ -3327,6 +3330,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\graphic\canvas\draw_image_options.h">
       <Filter>zaf\graphic\canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\com\com_library.h">
+      <Filter>zaf\base\windows\com</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

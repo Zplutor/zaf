@@ -5,6 +5,7 @@
 #include <set>
 #include <zaf/application_delegate.h>
 #include <zaf/base/windows/com/com_error.h>
+#include <zaf/base/windows/com/com_library.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/config.h>
 #include <zaf/crypto/internal/crypto_manager.h>
@@ -41,11 +42,14 @@ public:
     ApplicationEssentials& operator=(ApplicationEssentials&&) noexcept = default;
 
 public:
-    std::unique_ptr<rx::internal::RxRuntime> rx_runtime;
-    std::unique_ptr<ResourceFactory> resource_factory;
+    // The COM library must be placed at the first position, so that it is destroyed at the last
+    // position.
+    std::optional<COMLibrary> com_library;
     std::optional<d2d::Direct2DFactory> direct2d_factory;
     std::optional<dwrite::DirectWriteFactory> directwrite_factory;
     std::optional<wic::ImagingFactory> imaging_factory;
+    std::unique_ptr<rx::internal::RxRuntime> rx_runtime;
+    std::unique_ptr<ResourceFactory> resource_factory;
     std::unique_ptr<WindowClassRegistry> window_class_registry;
     std::unique_ptr<internal::SystemMessageWindow> system_message_window;
     std::unique_ptr<ScreenManager> screen_manager;
@@ -132,45 +136,14 @@ private:
         const InitializationOptions& parameters, 
         rx::DisposeBag& dispose_bag) {
 
+        essentials.com_library = COMLibrary::InitializeForOLE();
+        InitializeDirect2DFactory();
+        InitializeDirectWriteFactory();
+        InitializeImagingFactory();
+
         essentials.rx_runtime.reset(new rx::internal::RxRuntime{});
 
         essentials.resource_factory.reset(new ResourceFactory{ parameters.custom_uri_loader });
-
-        HRESULT result = OleInitialize(nullptr);
-        ZAF_THROW_IF_COM_ERROR(result);
-
-        //Create Direct2D factory.
-        COMPtr<ID2D1Factory> d2d_factory_handle;
-        result = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d_factory_handle.Reset());
-        ZAF_THROW_IF_COM_ERROR(result);
-
-        essentials.direct2d_factory = d2d::Direct2DFactory::FromPtr(std::move(d2d_factory_handle));
-
-        //Create DWrite factory.
-        COMPtr<IDWriteFactory> dwrite_factory_handle;
-        result = DWriteCreateFactory(
-            DWRITE_FACTORY_TYPE_SHARED,
-            __uuidof(IDWriteFactory),
-            reinterpret_cast<IUnknown**>(dwrite_factory_handle.Reset()));
-
-        ZAF_THROW_IF_COM_ERROR(result);
-
-        essentials.directwrite_factory =
-            dwrite::DirectWriteFactory::FromPtr(std::move(dwrite_factory_handle));
-
-        //Create WIC imaging factory
-        COMPtr<IWICImagingFactory> imaging_factory_handle;
-        result = CoCreateInstance(
-            CLSID_WICImagingFactory,
-            nullptr,
-            CLSCTX_INPROC_SERVER,
-            __uuidof(IWICImagingFactory),
-            imaging_factory_handle.ResetAsVoid());
-
-        ZAF_THROW_IF_COM_ERROR(result);
-
-        essentials.imaging_factory = 
-            wic::ImagingFactory::FromPtr(std::move(imaging_factory_handle));
 
         essentials.window_class_registry.reset(new WindowClassRegistry{
             parameters.window_icon,
@@ -180,6 +153,44 @@ private:
         essentials.screen_manager.reset(new ScreenManager{});
 
         InitializeSystemMessageWindow(dispose_bag);
+    }
+
+
+    void InitializeDirect2DFactory() {
+
+        COMPtr<ID2D1Factory> ptr;
+        HRESULT hresult = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, ptr.Reset());
+
+        ZAF_THROW_IF_COM_ERROR(hresult);
+        essentials.direct2d_factory = d2d::Direct2DFactory::FromPtr(std::move(ptr));
+    }
+
+
+    void InitializeDirectWriteFactory() {
+
+        COMPtr<IDWriteFactory> ptr;
+        HRESULT hresult = DWriteCreateFactory(
+            DWRITE_FACTORY_TYPE_SHARED,
+            __uuidof(IDWriteFactory),
+            reinterpret_cast<IUnknown**>(ptr.Reset()));
+
+        ZAF_THROW_IF_COM_ERROR(hresult);
+        essentials.directwrite_factory = dwrite::DirectWriteFactory::FromPtr(std::move(ptr));
+    }
+
+
+    void InitializeImagingFactory() {
+
+        COMPtr<IWICImagingFactory> ptr;
+        HRESULT hresult = CoCreateInstance(
+            CLSID_WICImagingFactory,
+            nullptr,
+            CLSCTX_INPROC_SERVER,
+            __uuidof(IWICImagingFactory),
+            reinterpret_cast<void**>(ptr.Reset()));
+
+        ZAF_THROW_IF_COM_ERROR(hresult);
+        essentials.imaging_factory = wic::ImagingFactory::FromPtr(std::move(ptr));
     }
 
 
