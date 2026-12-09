@@ -6,48 +6,47 @@ using namespace zaf;
 
 TEST(ByteArrayStreamTest, Create_InitialSize) {
 
-    auto stream = MemoryStream::FromMemory(0);
+    auto stream = MemoryStream::Create(0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
     //The underlying buffer is null if the size is 0.
-    ASSERT_EQ(stream.GetBuffer().data(), nullptr);
+    ASSERT_EQ(stream.GetBuffer(), nullptr);
 
-    stream = MemoryStream::FromMemory(1);
+    stream = MemoryStream::Create(1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
-    ASSERT_NE(stream.GetBuffer().data(), nullptr);
+    ASSERT_NE(stream.GetBuffer(), nullptr);
 }
 
 
 TEST(ByteArrayStreamTest, Create_CopyMemory) {
 
-    ASSERT_THROW(MemoryStream::FromMemory(nullptr, 1), PreconditionError);
+    ASSERT_THROW(MemoryStream::CreateCopy(nullptr, 1), PreconditionError);
 
-    auto stream = MemoryStream::FromMemory("0", 0);
+    auto stream = MemoryStream::CreateCopy("0", 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
-    ASSERT_EQ(stream.GetBuffer().data(), nullptr);
+    ASSERT_EQ(stream.GetBuffer(), nullptr);
 
-    stream = MemoryStream::FromMemory("123", 1);
+    stream = MemoryStream::CreateCopy("123", 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
-    ASSERT_NE(stream.GetBuffer().data(), nullptr);
+    ASSERT_NE(stream.GetBuffer(), nullptr);
 }
 
 
 TEST(ByteArrayStreamTest, Write) {
 
-    auto stream = MemoryStream::FromMemory(0);
+    auto stream = MemoryStream::Create(0);
     ASSERT_EQ(stream.Write("01234", 5), 5);
 
-    auto buffer = stream.GetBuffer();
     std::string_view actual{ 
-        reinterpret_cast<const char*>(buffer.data()), 
-        buffer.size()
+        reinterpret_cast<const char*>(stream.GetBuffer()), 
+        stream.Size()
     };
     ASSERT_EQ(actual, "01234");
 }

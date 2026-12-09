@@ -376,7 +376,7 @@ TEST(StyledTextTest, WriteToXML) {
     text.SetTextColorInRange(Color{ 0, 1, 0, 1 }, Range{ 6, 4 });
     text.SetTextBackColorInRange(Color{ 0.5f, 0.5f, 0.5f, 0.5f }, Range{ 6, 4 });
 
-    auto stream = MemoryStream::FromMemory(0);
+    auto stream = MemoryStream::Create(0);
     XMLWriter writer{ stream };
     text.WriteToXML(writer);
     writer.Flush();
@@ -417,10 +417,9 @@ TEST(StyledTextTest, WriteToXML) {
         R"(</RangedTextStyle>)"
         R"(</StyledText>)";
 
-    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(buffer.data()),
-        buffer.size()
+        reinterpret_cast<const char*>(stream.GetBuffer()),
+        stream.Size()
     };
     ASSERT_EQ(expected, actual);
 }
@@ -429,7 +428,7 @@ TEST(StyledTextTest, WriteToXML) {
 TEST(StyledTextTest, ReadFromXML) {
 
     constexpr auto deserialize = [](std::string_view xml) {
-        XMLReader reader{ Stream::CreateOnMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateOnReadOnlyMemory(xml.data(), xml.size()) };
         StyledText text;
         text.ReadFromXML(reader);
         return text;
@@ -467,7 +466,7 @@ TEST(StyledTextTest, ReadFromXML_Text) {
             </RangedTextStyle>
         </StyledText>)";
 
-        XMLReader reader{ MemoryStream::FromMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateCopy(xml.data(), xml.size()) };
         StyledText text;
         text.ReadFromXML(reader);
         return text;

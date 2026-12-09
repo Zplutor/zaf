@@ -9,7 +9,7 @@ using namespace zaf;
 namespace {
 
 XMLReader CreateReader(std::string_view xml) {
-    auto stream = MemoryStream::FromMemory(xml.data(), xml.size());
+    auto stream = MemoryStream::CreateCopy(xml.data(), xml.size());
     return XMLReader{ stream };
 }
 

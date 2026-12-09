@@ -28,13 +28,10 @@ public:
     @param buffer
         A pointer to a variable that receives the pointer to the constant buffer. Must not be null.
 
-    @param size
-        A pointer to a variable that receives the size of the buffer. Must not be null.
-
     @return
         `S_OK` if the buffer is successfully retrieved; otherwise, a failure code is returned.
     */
-    virtual HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer, SIZE_T* size) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer) = 0;
 };
 
 }

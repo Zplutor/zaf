@@ -8,52 +8,52 @@ using namespace zaf;
 TEST(ExternalMemoryStreamTest, CreateOnConstMemory) {
 
     const void* memory{};
-    ASSERT_THROW(Stream::CreateOnMemory(memory, 1), PreconditionError);
+    ASSERT_THROW(MemoryStream::CreateOnReadOnlyMemory(memory, 1), PreconditionError);
 
     const std::byte* content = reinterpret_cast<const std::byte*>("01234");
 
-    auto stream = MemoryStream::CreateOnMemory(content, 0);
+    auto stream = MemoryStream::CreateOnReadOnlyMemory(content, 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
     //The underlying buffer points to the original content even if the size is zero.
-    ASSERT_EQ(stream.GetBuffer().data(), content);
+    ASSERT_EQ(stream.GetBuffer(), content);
 
-    stream = MemoryStream::CreateOnMemory(content, 1);
+    stream = MemoryStream::CreateOnReadOnlyMemory(content, 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
-    ASSERT_EQ(stream.GetBuffer().data(), content);
+    ASSERT_EQ(stream.GetBuffer(), content);
 }
 
 
 TEST(ExternalMemoryStreamTest, CreateOnMutableMemory) {
 
     void* memory{};
-    ASSERT_THROW(Stream::CreateOnMemory(memory, 1), PreconditionError);
+    ASSERT_THROW(MemoryStream::CreateOnWritableMemory(memory, 1), PreconditionError);
 
     std::string string("01234");
     void* content = string.data();
 
-    auto stream = MemoryStream::CreateOnMemory(content, 0);
+    auto stream = MemoryStream::CreateOnWritableMemory(content, 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
     //The underlying buffer points to the original content even if the size is zero.
-    ASSERT_EQ(stream.GetBuffer().data(), content);
+    ASSERT_EQ(stream.GetBuffer(), content);
 
-    stream = MemoryStream::CreateOnMemory(content, 1);
+    stream = MemoryStream::CreateOnWritableMemory(content, 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
-    ASSERT_EQ(stream.GetBuffer().data(), content);
+    ASSERT_EQ(stream.GetBuffer(), content);
 }
 
 
 TEST(ExternalMemoryStreamTest, GetPosition) {
 
     std::string memory("StreamTest.GetPosition");
-    auto stream = zaf::Stream::CreateOnMemory(memory.data(), memory.size());
+    auto stream = zaf::MemoryStream::CreateOnReadOnlyMemory(memory.data(), memory.size());
     ASSERT_EQ(stream.Position(), 0);
 
     auto buffer = std::make_unique<std::byte[]>(1);
@@ -79,7 +79,7 @@ TEST(ExternalMemoryStreamTest, Read) {
 
     std::string memory{ "FromMemoryNotOwnFunction" };
 
-    auto stream = zaf::Stream::CreateOnMemory(memory.data(), memory.size());
+    auto stream = zaf::MemoryStream::CreateOnReadOnlyMemory(memory.data(), memory.size());
 
     //Test get length
     ASSERT_EQ(stream.Size(), memory.length());
@@ -105,7 +105,7 @@ TEST(ExternalMemoryStreamTest, Read) {
 TEST(ExternalMemoryStreamTest, Seek) {
 
     std::string memory{ "FromMemoryNotOwn_Seek" };
-    auto stream = zaf::Stream::CreateOnMemory(memory.data(), memory.size());
+    auto stream = zaf::MemoryStream::CreateOnReadOnlyMemory(memory.data(), memory.size());
 
     auto new_seek = stream.Seek(zaf::SeekOrigin::Begin, 5);
     ASSERT_EQ(new_seek, 5);
@@ -146,7 +146,7 @@ TEST(ExternalMemoryStreamTest, Seek) {
 TEST(ExternalMemoryStreamTest, WriteToConstMemory) {
 
     std::string memory{ "WriteToConstMemory" };
-    auto stream = zaf::Stream::CreateOnMemory(
+    auto stream = zaf::MemoryStream::CreateOnReadOnlyMemory(
         static_cast<const void*>(memory.data()), 
         memory.size());
 
@@ -158,7 +158,7 @@ TEST(ExternalMemoryStreamTest, WriteToConstMemory) {
 TEST(ExternalMemoryStreamTest, WriteToMutableMemory) {
 
     std::string memory{ "WriteToMutableMemory" };
-    auto stream = Stream::CreateOnMemory(memory.data(), memory.size());
+    auto stream = MemoryStream::CreateOnWritableMemory(memory.data(), memory.size());
 
     ASSERT_EQ(stream.Write("WRITE", 5), 5);
     ASSERT_EQ(stream.Position(), 5);

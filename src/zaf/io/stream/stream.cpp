@@ -7,16 +7,6 @@
 
 namespace zaf {
 
-Stream Stream::CreateOnMemory(const void* data, std::size_t size) {
-    return MemoryStream::CreateOnMemory(data, size);
-}
-
-
-Stream Stream::CreateOnMemory(void* data, std::size_t size) {
-    return MemoryStream::CreateOnMemory(data, size);
-}
-
-
 Stream Stream::CreateOnGlobalMem(const GlobalMem& global_mem) {
     return MemoryStream::CreateOnGlobalMem(global_mem);
 }

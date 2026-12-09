@@ -2,7 +2,7 @@
 
 /**
 @file
-    Defines the class zaf::Stream.
+    Defines the `zaf::Stream` wrapper class.
 */
 
 #include <Objidl.h>
@@ -39,65 +39,10 @@ enum class SeekOrigin {
 
 
 /**
-An encapsulation class for the IStream interface.
+A wrapper class over the `IStream` interface.
 */
 class Stream {
 public:
-    /**
-    Creates a read-only stream on the specified memory.
-
-    @param data
-        The pointer to the memory. The memory won't be copied into the stream, users should ensure 
-        that the memory is valid during the lifecycle of the stream.
-
-    @param size
-        The size of the memory.
-
-    @pre 
-        data is not null.
-
-    @return
-        The stream that reads directly from the specified memory.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
-
-    @throw std::bad_alloc
-        Thrown if fails to create the stream.
-    */
-    static Stream CreateOnMemory(const void* data, std::size_t size);
-
-    /**
-    Creates a read-write stream on the specified memory.
-
-    @param data
-        The pointer to the memory. The memory won't be copied into the stream, users should ensure 
-        that the memory is valid during the lifecycle of the stream.
-
-    @param size
-        The size of the memory.
-
-    @pre
-        data is not null.
-
-    @return
-        The stream that reads from and writes to the specified memory directly. The length of the
-        stream is fixed.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
-
-    @throw std::bad_alloc
-        Thrown if fails to create the stream.
-    */
-    static Stream CreateOnMemory(void* data, std::size_t size);
-
     /**
     Creates a read-only stream on the specified GlobalMem object.
 

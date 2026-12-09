@@ -5,7 +5,6 @@
     Defines the `zaf::MemoryStream` wrapper class.
 */
 
-#include <span>
 #include <zaf/io/stream/i_memory_stream.h>
 #include <zaf/io/stream/stream.h>
 
@@ -23,18 +22,15 @@ public:
         The initial size of the stream.
 
     @return
-        The new memory stream. The content of the stream is zero-initialized.
-
-    @post
-        The returned stream is not null.
+        A new memory stream. The content of the stream is zero-initialized. The size of the stream
+        will auto grow up if needed.
 
     @throw std::bad_alloc
-        Thrown if memory allocation fails.
     */
-    static MemoryStream FromMemory(std::size_t initial_size);
+    static MemoryStream Create(std::size_t initial_size = 0);
 
     /**
-    Creates a memory stream whose data is copied from the specified memory.
+    Creates a memory stream whose data is a copy of the specified memory.
 
     @param data
         The pointer to the memory.
@@ -46,25 +42,19 @@ public:
         data is not null.
 
     @return
-        The new memory stream.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
+        A new memory stream whose data is a copy of the specified memory. The size of the stream
+        will auto grow up if needed.
 
     @throw std::bad_alloc
-        Thrown if memory allocation fails.
+    @throw zaf::PreconditionError
     */
-    static MemoryStream FromMemory(const void* data, std::size_t size);
+    static MemoryStream CreateCopy(const void* data, std::size_t size);
 
     /**
-    Creates a read-only stream on the specified memory.
+    Creates a read-only memory stream on the specified memory without copying it.
 
     @param data
-        The pointer to the memory. The memory won't be copied into the stream, users should ensure
-        that the memory is valid during the lifecycle of the stream.
+        The pointer to the memory. The memory should be valid during the lifecycle of the stream.
 
     @param size
         The size of the memory.
@@ -73,25 +63,18 @@ public:
         data is not null.
 
     @return
-        The stream that reads directly from the specified memory.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
+        A read-only memory stream that reads directly from the specified memory.
 
     @throw std::bad_alloc
-        Thrown if fails to create the stream.
+    @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnMemory(const void* data, std::size_t size);
+    static MemoryStream CreateOnReadOnlyMemory(const void* data, std::size_t size);
 
     /**
-    Creates a read-write stream on the specified memory.
+    Creates a writable memory stream on the specified memory without copying it.
 
     @param data
-        The pointer to the memory. The memory won't be copied into the stream, users should ensure
-        that the memory is valid during the lifecycle of the stream.
+        The pointer to the memory. The memory should be valid during the lifecycle of the stream.
 
     @param size
         The size of the memory.
@@ -100,19 +83,13 @@ public:
         data is not null.
 
     @return
-        The stream that reads from and writes to the specified memory directly. The length of the
-        stream is fixed.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
+        A writable memory stream that reads from and writes to the specified memory directly. The 
+        length of the stream is fixed.
 
     @throw std::bad_alloc
-        Thrown if fails to create the stream.
+    @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnMemory(void* data, std::size_t size);
+    static MemoryStream CreateOnWritableMemory(void* data, std::size_t size);
 
     /**
     Creates a read-only stream on the specified GlobalMem object.
@@ -190,12 +167,12 @@ public:
     Gets the buffer of the memory stream.
 
     @return
-        A span over the buffer. The span is empty if the stream has no buffer.
+        The pointer to the buffer. May be null if the stream has no buffer.
 
     @throw zaf::COMError
         Thrown if the operation fails.
     */
-    std::span<const std::byte> GetBuffer() const;
+    const std::byte* GetBuffer() const;
 
 protected:
     explicit MemoryStream(COMPtr<IMemoryStream> ptr) noexcept;

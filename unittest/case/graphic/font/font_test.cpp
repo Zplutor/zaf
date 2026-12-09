@@ -160,7 +160,7 @@ TEST(FontTest, ToString) {
 
 TEST(FontTest, WriteToXML) {
 
-    auto stream = MemoryStream::FromMemory(0);
+    auto stream = MemoryStream::Create(0);
     XMLWriter writer{ stream };
 
     Font font;
@@ -181,10 +181,9 @@ TEST(FontTest, WriteToXML) {
         "HasUnderline=\"true\" "
         "/>";
 
-    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(buffer.data()),
-        buffer.size()
+        reinterpret_cast<const char*>(stream.GetBuffer()),
+        stream.Size()
     };
     ASSERT_EQ(expected, actual);
 }
@@ -193,7 +192,7 @@ TEST(FontTest, WriteToXML) {
 TEST(FontTest, ReadFromXML) {
 
     constexpr auto deserialize = [](std::string_view xml) {
-        XMLReader reader{ Stream::CreateOnMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateOnReadOnlyMemory(xml.data(), xml.size()) };
         Font font;
         font.ReadFromXML(reader);
         return font;

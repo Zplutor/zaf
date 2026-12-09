@@ -3,6 +3,7 @@
 #include <zaf/base/container/utility/map.h>
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/base/string/case_conversion.h>
+#include <zaf/io/stream/memory_stream.h>
 
 namespace zaf::internal {
 namespace {
@@ -49,7 +50,7 @@ Stream ResourceLoader::Load(const std::wstring& dll, const std::wstring& name, f
         ZAF_THROW_WIN32_ERROR(GetLastError());
     }
 
-    return Stream::CreateOnMemory(resource_data, resource_size);
+    return MemoryStream::CreateOnReadOnlyMemory(resource_data, resource_size);
 }
 
 

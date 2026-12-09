@@ -6,6 +6,26 @@
 
 namespace zaf {
 
+MemoryStream MemoryStream::Create(std::size_t initial_size) {
+    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(initial_size));
+}
+
+
+MemoryStream MemoryStream::CreateCopy(const void* data, std::size_t size) {
+    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size));
+}
+
+
+MemoryStream MemoryStream::CreateOnReadOnlyMemory(const void* data, std::size_t size) {
+    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, false));
+}
+
+
+MemoryStream MemoryStream::CreateOnWritableMemory(void* data, std::size_t size) {
+    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, true));
+}
+
+
 MemoryStream MemoryStream::FromPtr(COMPtr<IMemoryStream> ptr) {
     ZAF_EXPECT(ptr);
     return MemoryStream{ std::move(ptr) };
@@ -24,26 +44,6 @@ const COMPtr<IMemoryStream>& MemoryStream::Ptr() const noexcept {
 }
 
 
-MemoryStream MemoryStream::FromMemory(std::size_t initial_size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(initial_size));
-}
-
-
-MemoryStream MemoryStream::FromMemory(const void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size));
-}
-
-
-MemoryStream MemoryStream::CreateOnMemory(const void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size));
-}
-
-
-MemoryStream MemoryStream::CreateOnMemory(void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size));
-}
-
-
 MemoryStream MemoryStream::CreateOnGlobalMem(const GlobalMem& global_mem) {
     return MemoryStream::FromPtr(MakeCOMPtr<internal::GlobalMemStream>(global_mem));
 }
@@ -54,17 +54,12 @@ MemoryStream MemoryStream::CreateOnGlobalMem(GlobalMem& global_mem) {
 }
 
 
-std::span<const std::byte> MemoryStream::GetBuffer() const {
+const std::byte* MemoryStream::GetBuffer() const {
 
     LPCVOID buffer{};
-    SIZE_T size{};
-    HRESULT result = Ptr()->GetBuffer(&buffer, &size);
+    HRESULT result = Ptr()->GetBuffer(&buffer);
     ZAF_THROW_IF_COM_ERROR(result);
-
-    return std::span<const std::byte>{
-        reinterpret_cast<const std::byte*>(buffer),
-        static_cast<std::size_t>(size),
-    };
+    return static_cast<const std::byte*>(buffer);
 }
 
 }

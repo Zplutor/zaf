@@ -49,7 +49,7 @@ public:
     HRESULT STDMETHODCALLTYPE Stat(STATSTG* state, DWORD grfStatFlag) override;
     HRESULT STDMETHODCALLTYPE Clone(IStream** new_stream) override;
 
-    HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer, SIZE_T* size) override;
+    HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer) override;
 
 protected:
     MemoryStreamImpl() noexcept = default;

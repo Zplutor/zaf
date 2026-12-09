@@ -7,18 +7,10 @@ namespace zaf::internal {
 
 class ExternalMemoryStream : public MemoryStreamImpl {
 public:
-    ExternalMemoryStream(const void* memory, std::size_t size) :
+    ExternalMemoryStream(const void* memory, std::size_t size, bool can_write) :
         memory_(reinterpret_cast<std::byte*>(const_cast<void*>(memory))),
         size_(size),
-        can_write_(false) {
-
-        ZAF_EXPECT(memory);
-    }
-
-    ExternalMemoryStream(void* memory, std::size_t size) :
-        memory_(reinterpret_cast<std::byte*>(memory)),
-        size_(size),
-        can_write_(true) {
+        can_write_(can_write) {
 
         ZAF_EXPECT(memory);
     }
@@ -46,13 +38,7 @@ public:
 
     std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
         try {
-            if (can_write_) {
-                return std::make_unique<ExternalMemoryStream>(memory_, size_);
-            }
-            else {
-                return std::make_unique<ExternalMemoryStream>(
-                    static_cast<const void*>(memory_), size_);
-            }
+            return std::make_unique<ExternalMemoryStream>(memory_, size_, can_write_);
         }
         catch (...) {
             return nullptr;

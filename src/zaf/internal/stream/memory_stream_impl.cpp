@@ -281,21 +281,19 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer, SIZE_T* size) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer) {
 
-    if (!buffer || !size) {
+    if (!buffer) {
         return E_INVALIDARG;
     }
 
     std::byte* pointer{};
-    std::size_t buffer_size{};
-    HRESULT hresult = GetInfo(&pointer, &buffer_size);
+    HRESULT hresult = GetInfo(&pointer, nullptr);
     if (FAILED(hresult)) {
         return hresult;
     }
 
     *buffer = pointer;
-    *size = buffer_size;
     return S_OK;
 }
 

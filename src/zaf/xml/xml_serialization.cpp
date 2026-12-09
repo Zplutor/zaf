@@ -22,7 +22,7 @@ MemoryStream XMLSerializeToMemoryStream(
     const XMLSerializable& serializable,
     const XMLOutputOptions& options) {
 
-    auto stream = MemoryStream::FromMemory(0);
+    auto stream = MemoryStream::Create(0);
     XMLSerialize(serializable, stream, options);
     return stream;
 }
@@ -36,13 +36,13 @@ std::wstring XMLSerializeToText(const XMLSerializable& serializable) {
     });
 
     auto buffer = stream.GetBuffer();
-    if (!buffer.data()) {
+    if (!buffer) {
         return {};
     }
 
     return std::wstring{ 
-        reinterpret_cast<const wchar_t*>(buffer.data()),
-        buffer.size() / sizeof(wchar_t) 
+        reinterpret_cast<const wchar_t*>(buffer),
+        stream.Size() / sizeof(wchar_t) 
     };
 }
 
@@ -61,7 +61,10 @@ void XMLDeserialize(
 
 void XMLDeserialize(XMLSerializable& serializable, std::wstring_view text) {
 
-    auto stream = Stream::CreateOnMemory(text.data(), text.length() * sizeof(wchar_t));
+    auto stream = MemoryStream::CreateOnReadOnlyMemory(
+        text.data(), 
+        text.length() * sizeof(wchar_t));
+
     XMLReader reader{ std::move(stream), { .code_page = CodePage::UTF16 } };
 
     reader.ReadXMLDeclaration();
