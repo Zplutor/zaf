@@ -5,7 +5,7 @@
 
 using namespace zaf;
 
-TEST(PlainMemoryStreamTest, CreateOnConstMemory) {
+TEST(ExternalMemoryStreamTest, CreateOnConstMemory) {
 
     const void* memory{};
     ASSERT_THROW(Stream::CreateOnMemory(memory, 1), PreconditionError);
@@ -27,7 +27,7 @@ TEST(PlainMemoryStreamTest, CreateOnConstMemory) {
 }
 
 
-TEST(PlainMemoryStreamTest, CreateOnMutableMemory) {
+TEST(ExternalMemoryStreamTest, CreateOnMutableMemory) {
 
     void* memory{};
     ASSERT_THROW(Stream::CreateOnMemory(memory, 1), PreconditionError);
@@ -50,7 +50,7 @@ TEST(PlainMemoryStreamTest, CreateOnMutableMemory) {
 }
 
 
-TEST(PlainMemoryStreamTest, GetPosition) {
+TEST(ExternalMemoryStreamTest, GetPosition) {
 
     std::string memory("StreamTest.GetPosition");
     auto stream = zaf::Stream::CreateOnMemory(memory.data(), memory.size());
@@ -75,7 +75,7 @@ TEST(PlainMemoryStreamTest, GetPosition) {
 }
 
 
-TEST(PlainMemoryStreamTest, Read) {
+TEST(ExternalMemoryStreamTest, Read) {
 
     std::string memory{ "FromMemoryNotOwnFunction" };
 
@@ -102,7 +102,7 @@ TEST(PlainMemoryStreamTest, Read) {
 }
 
 
-TEST(PlainMemoryStreamTest, Seek) {
+TEST(ExternalMemoryStreamTest, Seek) {
 
     std::string memory{ "FromMemoryNotOwn_Seek" };
     auto stream = zaf::Stream::CreateOnMemory(memory.data(), memory.size());
@@ -143,7 +143,7 @@ TEST(PlainMemoryStreamTest, Seek) {
 }
 
 
-TEST(PlainMemoryStreamTest, WriteToConstMemory) {
+TEST(ExternalMemoryStreamTest, WriteToConstMemory) {
 
     std::string memory{ "WriteToConstMemory" };
     auto stream = zaf::Stream::CreateOnMemory(
@@ -155,7 +155,7 @@ TEST(PlainMemoryStreamTest, WriteToConstMemory) {
 }
 
 
-TEST(PlainMemoryStreamTest, WriteToMutableMemory) {
+TEST(ExternalMemoryStreamTest, WriteToMutableMemory) {
 
     std::string memory{ "WriteToMutableMemory" };
     auto stream = Stream::CreateOnMemory(memory.data(), memory.size());

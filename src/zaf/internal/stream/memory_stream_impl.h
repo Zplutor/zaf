@@ -2,17 +2,12 @@
 
 #include <zaf/base/non_copyable.h>
 #include <zaf/io/stream/memory_stream.h>
-#include <zaf/io/stream/memory_stream_core.h>
 
 namespace zaf::internal {
 
 class MemoryStreamImpl : public IMemoryStream, NonCopyableNonMovable {
 public:
-    explicit MemoryStreamImpl(std::unique_ptr<MemoryStreamCore> core);
-
-    MemoryStreamImpl(
-        std::unique_ptr<MemoryStreamCore> core,
-        std::size_t seek_position);
+    virtual ~MemoryStreamImpl() = default;
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** object) override;
     ULONG STDMETHODCALLTYPE AddRef() override;
@@ -56,9 +51,16 @@ public:
 
     const std::byte* GetMemory() override;
 
+protected:
+    MemoryStreamImpl() noexcept = default;
+
+    virtual bool CanWrite() noexcept = 0;
+    virtual HRESULT GetInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
+    virtual HRESULT Resize(std::size_t new_size) noexcept = 0;
+    virtual std::unique_ptr<MemoryStreamImpl> Clone() noexcept = 0;
+
 private:
     ULONG reference_count_{ 1 };
-    std::unique_ptr<MemoryStreamCore> core_;
     std::size_t seek_position_{};
 };
 

@@ -5,7 +5,7 @@
 
 using namespace zaf;
 
-TEST(ReferencedGlobalMemStreamTest, CreateOnMutableGlobalMem) {
+TEST(GlobalMemStreamTest, CreateOnMutableGlobalMem) {
 
     {
         GlobalMem mem;
@@ -27,7 +27,7 @@ TEST(ReferencedGlobalMemStreamTest, CreateOnMutableGlobalMem) {
 }
 
 
-TEST(ReferencedGlobalMemStreamTest, CreateOnConstGlobalMem) {
+TEST(GlobalMemStreamTest, CreateOnConstGlobalMem) {
 
     {
         const GlobalMem mem;

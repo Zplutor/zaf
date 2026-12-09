@@ -3,47 +3,39 @@
 #include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/error/invalid_operation_error.h>
-#include <zaf/internal/stream/byte_array_stream_core.h>
-#include <zaf/internal/stream/memory_stream_impl.h>
-#include <zaf/internal/stream/plain_memory_core.h>
-#include <zaf/internal/stream/referenced_global_mem_stream_core.h>
+#include <zaf/internal/stream/byte_array_stream.h>
+#include <zaf/internal/stream/external_memory_stream.h>
+#include <zaf/internal/stream/global_mem_stream.h>
 
 namespace zaf {
-namespace {
-
-Stream MakeMemoryStream(std::unique_ptr<MemoryStreamCore> core) {
-    return Stream::FromPtr(MakeCOMPtr<internal::MemoryStreamImpl>(std::move(core)));
-}
-
-}
 
 Stream Stream::FromMemory(std::size_t initial_size) {
-    return MakeMemoryStream(std::make_unique<internal::ByteArrayStreamCore>(initial_size));
+    return Stream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(initial_size));
 }
 
 
 Stream Stream::FromMemory(const void* data, std::size_t size) {
-    return MakeMemoryStream(std::make_unique<internal::ByteArrayStreamCore>(data, size));
+    return Stream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size));
 }
 
 
 Stream Stream::CreateOnMemory(const void* data, std::size_t size) {
-    return MakeMemoryStream(std::make_unique<internal::PlainMemoryStreamCore>(data, size));
+    return Stream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size));
 }
 
 
 Stream Stream::CreateOnMemory(void* data, std::size_t size) {
-    return MakeMemoryStream(std::make_unique<internal::PlainMemoryStreamCore>(data, size));
+    return Stream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size));
 }
 
 
 Stream Stream::CreateOnGlobalMem(const GlobalMem& global_mem) {
-    return MakeMemoryStream(std::make_unique<internal::ReferencedGlobalMemStreamCore>(global_mem));
+    return Stream::FromPtr(MakeCOMPtr<internal::GlobalMemStream>(global_mem));
 }
 
 
 Stream Stream::CreateOnGlobalMem(GlobalMem& global_mem) {
-    return MakeMemoryStream(std::make_unique<internal::ReferencedGlobalMemStreamCore>(global_mem));
+    return Stream::FromPtr(MakeCOMPtr<internal::GlobalMemStream>(global_mem));
 }
 
 

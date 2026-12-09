@@ -1,13 +1,13 @@
 #pragma once
 
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/io/stream/memory_stream_core.h>
+#include <zaf/internal/stream/memory_stream_impl.h>
 
 namespace zaf::internal {
 
-class PlainMemoryStreamCore : public MemoryStreamCore {
+class ExternalMemoryStream : public MemoryStreamImpl {
 public:
-    PlainMemoryStreamCore(const void* memory, std::size_t size) :
+    ExternalMemoryStream(const void* memory, std::size_t size) :
         memory_(reinterpret_cast<std::byte*>(const_cast<void*>(memory))),
         size_(size),
         can_write_(false) {
@@ -15,7 +15,7 @@ public:
         ZAF_EXPECT(memory);
     }
 
-    PlainMemoryStreamCore(void* memory, std::size_t size) :
+    ExternalMemoryStream(void* memory, std::size_t size) :
         memory_(reinterpret_cast<std::byte*>(memory)),
         size_(size),
         can_write_(true) {
@@ -44,13 +44,13 @@ public:
         return E_NOTIMPL;
     }
 
-    std::unique_ptr<MemoryStreamCore> Clone() noexcept {
+    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
         try {
             if (can_write_) {
-                return std::make_unique<PlainMemoryStreamCore>(memory_, size_);
+                return std::make_unique<ExternalMemoryStream>(memory_, size_);
             }
             else {
-                return std::make_unique<PlainMemoryStreamCore>(
+                return std::make_unique<ExternalMemoryStream>(
                     static_cast<const void*>(memory_), size_);
             }
         }

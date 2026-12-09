@@ -3,20 +3,20 @@
 #include <optional>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
-#include <zaf/io/stream/memory_stream_core.h>
+#include <zaf/internal/stream/memory_stream_impl.h>
 
 namespace zaf::internal {
 
-class ReferencedGlobalMemStreamCore : public MemoryStreamCore {
+class GlobalMemStream : public MemoryStreamImpl {
 public:
-    explicit ReferencedGlobalMemStreamCore(const GlobalMem& global_mem) :
+    explicit GlobalMemStream(const GlobalMem& global_mem) :
         global_mem_(const_cast<GlobalMem&>(global_mem)),
         can_write_(false) {
 
         ZAF_EXPECT(global_mem_);
     }
 
-    explicit ReferencedGlobalMemStreamCore(GlobalMem& global_mem) :
+    explicit GlobalMemStream(GlobalMem& global_mem) :
         global_mem_(global_mem), 
         can_write_(true) {
 
@@ -66,17 +66,17 @@ public:
         }
     }
 
-    std::unique_ptr<MemoryStreamCore> Clone() noexcept override {
+    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
         try {
             if (lock_) {
                 lock_.reset();
             }
 
             if (can_write_) {
-                return std::make_unique<ReferencedGlobalMemStreamCore>(global_mem_);
+                return std::make_unique<GlobalMemStream>(global_mem_);
             }
             else {
-                return std::make_unique<ReferencedGlobalMemStreamCore>(
+                return std::make_unique<GlobalMemStream>(
                     static_cast<const GlobalMem&>(global_mem_));
             }
         }

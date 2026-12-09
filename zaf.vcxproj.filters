@@ -2560,10 +2560,7 @@
     <ClInclude Include="src\zaf\xml\xml_input_options.h">
       <Filter>zaf\xml</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\io\stream\memory_stream_core.h">
-      <Filter>zaf\io\stream</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\byte_array_stream_core.h">
+    <ClInclude Include="src\zaf\internal\stream\byte_array_stream.h">
       <Filter>zaf\internal\stream</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\io\stream\memory_stream.h">
@@ -2572,13 +2569,13 @@
     <ClInclude Include="src\zaf\internal\stream\memory_stream_impl.h">
       <Filter>zaf\internal\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\plain_memory_core.h">
+    <ClInclude Include="src\zaf\internal\stream\external_memory_stream.h">
       <Filter>zaf\internal\stream</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\io\stream\stream.h">
       <Filter>zaf\io\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\referenced_global_mem_stream_core.h">
+    <ClInclude Include="src\zaf\internal\stream\global_mem_stream.h">
       <Filter>zaf\internal\stream</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\event\style_update_info.h">

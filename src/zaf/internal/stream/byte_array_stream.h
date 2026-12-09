@@ -1,0 +1,68 @@
+#pragma once
+
+#include <zaf/base/byte_array.h>
+#include <zaf/internal/stream/memory_stream_impl.h>
+
+namespace zaf::internal {
+
+class ByteArrayStream : public MemoryStreamImpl {
+public:
+    ByteArrayStream() noexcept {
+
+    }
+
+    ByteArrayStream(const void* data, std::size_t size) : 
+        byte_array_(ByteArray::FromMemory(data, size)) {
+
+    }
+
+    explicit ByteArrayStream(std::size_t initial_size) {
+        byte_array_.Resize(initial_size);
+    }
+
+    bool CanWrite() noexcept override {
+        return true;
+    }
+
+    HRESULT GetInfo(std::byte** pointer, std::size_t* size) noexcept override {
+
+        if (pointer) {
+            *pointer = byte_array_.Data();
+        }
+
+        if (size) {
+            *size = byte_array_.Size();
+        }
+
+        return S_OK;
+    }
+
+    HRESULT Resize(std::size_t new_size) noexcept override {
+        try {
+            byte_array_.Resize(new_size);
+            return S_OK;
+        }
+        catch (...) {
+            return E_OUTOFMEMORY;
+        }
+    }
+
+    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
+        try {
+            return std::unique_ptr<ByteArrayStream>(new ByteArrayStream{ byte_array_ });
+        }
+        catch (...) {
+            return nullptr;
+        }
+    }
+
+private:
+    explicit ByteArrayStream(ByteArray byte_array) noexcept : byte_array_(std::move(byte_array)) {
+
+    }
+
+private:
+    ByteArray byte_array_;
+};
+
+}

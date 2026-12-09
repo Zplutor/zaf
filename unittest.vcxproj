@@ -493,8 +493,8 @@
     <ClCompile Include="unittest\case\internal\no_self_ref_ptr_test.cpp" />
     <ClCompile Include="unittest\case\internal\textual\line_utility_test.cpp" />
     <ClCompile Include="unittest\case\io\stream\byte_array_stream_test.cpp" />
-    <ClCompile Include="unittest\case\io\stream\plain_memory_stream_test.cpp" />
-    <ClCompile Include="unittest\case\io\stream\referenced_global_mem_stream_test.cpp" />
+    <ClCompile Include="unittest\case\io\stream\external_memory_stream_test.cpp" />
+    <ClCompile Include="unittest\case\io\stream\global_mem_stream_test.cpp" />
     <ClCompile Include="unittest\case\core\object\boxing\boolean_test.cpp" />
     <ClCompile Include="unittest\case\core\object\boxing\boxing_traits_test.cpp" />
     <ClCompile Include="unittest\case\core\object\boxing\boxing_test.cpp" />

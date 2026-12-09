@@ -2,22 +2,6 @@
 
 namespace zaf::internal {
 
-MemoryStreamImpl::MemoryStreamImpl(std::unique_ptr<MemoryStreamCore> core) : 
-    core_(std::move(core)) {
-
-}
-
-
-MemoryStreamImpl::MemoryStreamImpl(
-    std::unique_ptr<MemoryStreamCore> core,
-    std::size_t seek_position)
-    :
-    core_(std::move(core)),
-    seek_position_(seek_position) {
-
-}
-
-
 HRESULT __stdcall MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
 
     if (!object) {
@@ -64,7 +48,7 @@ HRESULT __stdcall MemoryStreamImpl::Read(
 
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = core_->GetInfo(&pointer, &size);
+    HRESULT hresult = GetInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -84,7 +68,7 @@ HRESULT __stdcall MemoryStreamImpl::Read(
 
 HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* written_size) {
 
-    if (!core_->CanWrite()) {
+    if (!CanWrite()) {
         return E_NOTIMPL;
     }
 
@@ -94,7 +78,7 @@ HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* writt
 
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = core_->GetInfo(&pointer, &size);
+    HRESULT hresult = GetInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -103,7 +87,7 @@ HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* writt
 
     std::size_t new_size = seek_position_ + write_size;
     if (size < new_size) {
-        HRESULT resize_result = core_->Resize(new_size);
+        HRESULT resize_result = Resize(new_size);
         if (FAILED(resize_result)) {
             write_size = static_cast<ULONG>(size - seek_position_);
             if (write_size == 0) {
@@ -111,7 +95,7 @@ HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* writt
             }
         }
         else {
-            hresult = core_->GetInfo(&pointer, nullptr);
+            hresult = GetInfo(&pointer, nullptr);
             if (FAILED(hresult)) {
                 return hresult;
             }
@@ -134,7 +118,7 @@ HRESULT __stdcall MemoryStreamImpl::Seek(
     ULARGE_INTEGER* new_position) {
 
     std::size_t size{};
-    HRESULT hresult = core_->GetInfo(nullptr, &size);
+    HRESULT hresult = GetInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -171,7 +155,7 @@ HRESULT __stdcall MemoryStreamImpl::Seek(
 
 
 HRESULT __stdcall MemoryStreamImpl::SetSize(ULARGE_INTEGER libNewSize) {
-    return core_->Resize(libNewSize.QuadPart);
+    return Resize(libNewSize.QuadPart);
 }
 
 
@@ -197,7 +181,7 @@ HRESULT __stdcall MemoryStreamImpl::CopyTo(
 
     std::byte* read_pointer{};
     std::size_t read_size{};
-    HRESULT hresult = core_->GetInfo(&read_pointer, &read_size);
+    HRESULT hresult = GetInfo(&read_pointer, &read_size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -257,7 +241,7 @@ HRESULT __stdcall MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
     }
 
     std::size_t size{};
-    HRESULT hresult = core_->GetInfo(nullptr, &size);
+    HRESULT hresult = GetInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -271,7 +255,7 @@ HRESULT __stdcall MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
     state->ctime.dwHighDateTime = 0;
     state->atime.dwLowDateTime = 0;
     state->atime.dwHighDateTime = 0;
-    state->grfMode = core_->CanWrite() ? STGM_READWRITE : STGM_READ;
+    state->grfMode = CanWrite() ? STGM_READWRITE : STGM_READ;
     state->grfLocksSupported = 0;
     state->clsid = CLSID_NULL;
     state->grfStateBits = 0;
@@ -286,25 +270,21 @@ HRESULT __stdcall MemoryStreamImpl::Clone(IStream** new_stream) {
         return E_INVALIDARG;
     }
 
-    auto new_core = core_->Clone();
-    if (!new_core) {
+    auto cloned = Clone();
+    if (!cloned) {
         return E_OUTOFMEMORY;
     }
 
-    try {
-        *new_stream = new MemoryStreamImpl{ std::move(new_core) , seek_position_ };
-        return S_OK;
-    }
-    catch (const std::bad_alloc&) {
-        return E_OUTOFMEMORY;
-    }
+    cloned->seek_position_ = seek_position_;
+    *new_stream = cloned.release();
+    return S_OK;
 }
 
 
 const std::byte* MemoryStreamImpl::GetMemory() {
 
     std::byte* pointer{};
-    HRESULT hresult = core_->GetInfo(&pointer, nullptr);
+    HRESULT hresult = GetInfo(&pointer, nullptr);
     if (SUCCEEDED(hresult)) {
         return pointer;
     }
