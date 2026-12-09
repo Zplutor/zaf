@@ -2,6 +2,7 @@
 #include <zaf/base/range.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;
@@ -321,7 +322,7 @@ TEST(RangeTest, Hash) {
 
 TEST(RangeTest, WriteToXML) {
 
-    auto stream = Stream::FromMemory(0);
+    auto stream = MemoryStream::FromMemory(0);
     XMLWriter writer{ stream };
 
     Range range{ 10, 50 };
@@ -330,9 +331,10 @@ TEST(RangeTest, WriteToXML) {
     writer.Flush();
 
     std::string_view expected = R"(<Range Index="10" Length="50" />)";
+    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(stream.UnderlyingBuffer()),
-        stream.Size()
+        reinterpret_cast<const char*>(buffer.data()),
+        buffer.size()
     };
     ASSERT_EQ(expected, actual);
 }

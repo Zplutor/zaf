@@ -1,5 +1,5 @@
 #include <zaf/xml/xml_serialization.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/base/string/encoding_conversion.h>
 #include <zaf/xml/xml_reader.h>
 #include <zaf/xml/xml_writer.h>
@@ -18,11 +18,11 @@ void XMLSerialize(
 }
 
 
-Stream XMLSerializeToMemoryStream(
+MemoryStream XMLSerializeToMemoryStream(
     const XMLSerializable& serializable,
     const XMLOutputOptions& options) {
 
-    auto stream = Stream::FromMemory(0);
+    auto stream = MemoryStream::FromMemory(0);
     XMLSerialize(serializable, stream, options);
     return stream;
 }
@@ -35,14 +35,14 @@ std::wstring XMLSerializeToText(const XMLSerializable& serializable) {
         .use_bom = false 
     });
 
-    auto buffer = stream.UnderlyingBuffer();
-    if (!buffer) {
+    auto buffer = stream.GetBuffer();
+    if (!buffer.data()) {
         return {};
     }
 
     return std::wstring{ 
-        reinterpret_cast<const wchar_t*>(buffer),
-        stream.Size() / sizeof(wchar_t) 
+        reinterpret_cast<const wchar_t*>(buffer.data()),
+        buffer.size() / sizeof(wchar_t) 
     };
 }
 

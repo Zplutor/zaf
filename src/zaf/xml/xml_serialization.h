@@ -6,7 +6,7 @@
 */
 
 #include <zaf/base/code_page.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_input_options.h>
 #include <zaf/xml/xml_output_options.h>
 #include <zaf/xml/xml_serializable.h>
@@ -68,7 +68,7 @@ Serializes the specified object to an XML document and writes the result to a me
     Any exceptions thrown by the WriteToXML() mehtod of the object, or any exceptions thrown by the
     stream when writing the result.
 */
-Stream XMLSerializeToMemoryStream(
+MemoryStream XMLSerializeToMemoryStream(
     const XMLSerializable& serializable,
     const XMLOutputOptions& options = {});
 

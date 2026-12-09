@@ -2,6 +2,7 @@
 #include <zaf/graphic/color.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;
@@ -34,7 +35,7 @@ TEST(ColorTest, ToString) {
 
 TEST(ColorTest, WriteToXML) {
 
-    auto stream = Stream::FromMemory(0);
+    auto stream = MemoryStream::FromMemory(0);
     XMLWriter writer{ stream };
 
     Color color{ 0.1f, 0.2f, 0.3f, 0.4f };
@@ -42,9 +43,10 @@ TEST(ColorTest, WriteToXML) {
     writer.Flush();
 
     std::string_view expected = R"(<Color R="0.100000" G="0.200000" B="0.300000" A="0.400000" />)";
+    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(stream.UnderlyingBuffer()),
-        stream.Size()
+        reinterpret_cast<const char*>(buffer.data()),
+        buffer.size()
     };
     ASSERT_EQ(expected, actual);
 }

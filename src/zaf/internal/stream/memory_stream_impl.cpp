@@ -2,7 +2,7 @@
 
 namespace zaf::internal {
 
-HRESULT __stdcall MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
 
     if (!object) {
         return E_INVALIDARG;
@@ -23,12 +23,12 @@ HRESULT __stdcall MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
 }
 
 
-ULONG __stdcall MemoryStreamImpl::AddRef() {
+ULONG STDMETHODCALLTYPE MemoryStreamImpl::AddRef() {
     return InterlockedIncrement(&reference_count_);
 }
 
 
-ULONG __stdcall MemoryStreamImpl::Release() {
+ULONG STDMETHODCALLTYPE MemoryStreamImpl::Release() {
     LONG new_reference_count = InterlockedDecrement(&reference_count_);
     if (new_reference_count == 0) {
         delete this;
@@ -37,7 +37,7 @@ ULONG __stdcall MemoryStreamImpl::Release() {
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Read(
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Read(
     void* buffer,
     ULONG expected_read_size,
     ULONG* actual_read_size) {
@@ -66,7 +66,7 @@ HRESULT __stdcall MemoryStreamImpl::Read(
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* written_size) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* written_size) {
 
     if (!CanWrite()) {
         return E_NOTIMPL;
@@ -112,7 +112,7 @@ HRESULT __stdcall MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* writt
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Seek(
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Seek(
     LARGE_INTEGER offset, 
     DWORD origin, 
     ULARGE_INTEGER* new_position) {
@@ -154,12 +154,12 @@ HRESULT __stdcall MemoryStreamImpl::Seek(
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::SetSize(ULARGE_INTEGER libNewSize) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::SetSize(ULARGE_INTEGER libNewSize) {
     return Resize(libNewSize.QuadPart);
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::CopyTo(
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::CopyTo(
     IStream* other_stream,
     ULARGE_INTEGER size, 
     ULARGE_INTEGER* actual_read_size,
@@ -206,17 +206,17 @@ HRESULT __stdcall MemoryStreamImpl::CopyTo(
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Commit(DWORD grfCommitFlags) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Commit(DWORD grfCommitFlags) {
     return S_OK;
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Revert(void) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Revert(void) {
     return S_OK;
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::LockRegion(
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::LockRegion(
     ULARGE_INTEGER libOffset,
     ULARGE_INTEGER cb, 
     DWORD dwLockType) {
@@ -225,7 +225,7 @@ HRESULT __stdcall MemoryStreamImpl::LockRegion(
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::UnlockRegion(
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::UnlockRegion(
     ULARGE_INTEGER libOffset, 
     ULARGE_INTEGER cb,
     DWORD dwLockType) {
@@ -234,7 +234,7 @@ HRESULT __stdcall MemoryStreamImpl::UnlockRegion(
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
 
     if (!state) {
         return E_INVALIDARG;
@@ -264,7 +264,7 @@ HRESULT __stdcall MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
 }
 
 
-HRESULT __stdcall MemoryStreamImpl::Clone(IStream** new_stream) {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
 
     if (!new_stream) {
         return E_INVALIDARG;
@@ -281,14 +281,22 @@ HRESULT __stdcall MemoryStreamImpl::Clone(IStream** new_stream) {
 }
 
 
-const std::byte* MemoryStreamImpl::GetMemory() {
+HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer, SIZE_T* size) {
+
+    if (!buffer || !size) {
+        return E_INVALIDARG;
+    }
 
     std::byte* pointer{};
-    HRESULT hresult = GetInfo(&pointer, nullptr);
-    if (SUCCEEDED(hresult)) {
-        return pointer;
+    std::size_t buffer_size{};
+    HRESULT hresult = GetInfo(&pointer, &buffer_size);
+    if (FAILED(hresult)) {
+        return hresult;
     }
-    return nullptr;
+
+    *buffer = pointer;
+    *size = buffer_size;
+    return S_OK;
 }
 
 }

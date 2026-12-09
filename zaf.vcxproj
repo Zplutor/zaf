@@ -335,6 +335,7 @@
     <ClCompile Include="src\zaf\internal\tree\tree_node_expander.cpp" />
     <ClCompile Include="src\zaf\internal\tree\utility.cpp" />
     <ClCompile Include="src\zaf\internal\window\window_focused_control_manager.cpp" />
+    <ClCompile Include="src\zaf\io\stream\memory_stream.cpp" />
     <ClCompile Include="src\zaf\io\stream\stream.cpp" />
     <ClCompile Include="src\zaf\core\object\boxing\boolean.cpp" />
     <ClCompile Include="src\zaf\core\object\boxing\boolean_parser.cpp" />
@@ -888,6 +889,7 @@
     <ClInclude Include="src\zaf\internal\tree\tree_visitor.h" />
     <ClInclude Include="src\zaf\internal\tree\utility.h" />
     <ClInclude Include="src\zaf\internal\window\window_focused_control_manager.h" />
+    <ClInclude Include="src\zaf\io\stream\i_memory_stream.h" />
     <ClInclude Include="src\zaf\io\stream\memory_stream.h" />
     <ClInclude Include="src\zaf\io\stream\stream.h" />
     <ClInclude Include="src\zaf\core\object\boxing\boolean.h" />

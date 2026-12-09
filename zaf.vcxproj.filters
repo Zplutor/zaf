@@ -976,6 +976,9 @@
     <ClCompile Include="src\zaf\internal\stream\memory_stream_impl.cpp">
       <Filter>zaf\internal\stream</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\io\stream\memory_stream.cpp">
+      <Filter>zaf\io\stream</Filter>
+    </ClCompile>
     <ClCompile Include="src\zaf\io\stream\stream.cpp">
       <Filter>zaf\io\stream</Filter>
     </ClCompile>
@@ -2562,6 +2565,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\internal\stream\byte_array_stream.h">
       <Filter>zaf\internal\stream</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\io\stream\i_memory_stream.h">
+      <Filter>zaf\io\stream</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\io\stream\memory_stream.h">
       <Filter>zaf\io\stream</Filter>

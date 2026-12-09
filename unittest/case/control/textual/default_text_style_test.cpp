@@ -2,6 +2,7 @@
 #include <zaf/control/textual/default_text_style.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;
@@ -14,7 +15,7 @@ TEST(DefaultTextStyleTest, WriteToXML) {
     style.SetTextColor(Color{ 0, 0, 0 });
     style.SetTextBackColor(Color{ 0.3f, 0.3f, 0.3f, 0.4f });
 
-    auto stream = Stream::FromMemory(0);
+    auto stream = MemoryStream::FromMemory(0);
     XMLWriter writer{ stream };
 
     style.WriteToXML(writer);
@@ -34,9 +35,10 @@ TEST(DefaultTextStyleTest, WriteToXML) {
         R"(</TextBackColor>)"
         R"(</DefaultTextStyle>)";
 
+    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(stream.UnderlyingBuffer()),
-        stream.Size()
+        reinterpret_cast<const char*>(buffer.data()),
+        buffer.size()
     };
     ASSERT_EQ(expected, actual);
 }

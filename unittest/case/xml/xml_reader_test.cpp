@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <zaf/base/windows/com/com_error.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
 
@@ -8,7 +9,7 @@ using namespace zaf;
 namespace {
 
 XMLReader CreateReader(std::string_view xml) {
-    auto stream = Stream::FromMemory(xml.data(), xml.size());
+    auto stream = MemoryStream::FromMemory(xml.data(), xml.size());
     return XMLReader{ stream };
 }
 

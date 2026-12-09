@@ -44,49 +44,6 @@ An encapsulation class for the IStream interface.
 class Stream {
 public:
     /**
-    Creates a memory stream with the specified initial size.
-
-    @param initial_size
-        The initial size of the stream.
-
-    @return
-        The new memory stream. The content of the stream is zero-initialized.
-
-    @post
-        The returned stream is not null.
-
-    @throw std::bad_alloc
-        Thrown if memory allocation fails.
-    */
-    static Stream FromMemory(std::size_t initial_size);
-
-    /**
-    Creates a memory stream whose data is copied from the specified memory.
-
-    @param data
-        The pointer to the memory.
-
-    @param size
-        The size of the memory.
-
-    @pre
-        data is not null.
-
-    @return
-        The new memory stream.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
-
-    @throw std::bad_alloc
-        Thrown if memory allocation fails.
-    */
-    static Stream FromMemory(const void* data, std::size_t size);
-
-    /**
     Creates a read-only stream on the specified memory.
 
     @param data
@@ -320,18 +277,6 @@ public:
         Thrown if the operation fails.
     */
     std::size_t Write(const void* data, std::size_t size);
-
-    /**
-    Gets the pointer to the underlying buffer that can access all content of the stream.
-
-    @return
-        The pointer to the underlying buffer. May be null if the stream doesn't have such a buffer,
-        or the size of the stream is zero.
-
-    @note
-        Only memory streams support getting the underlying buffer.
-    */
-    const std::byte* UnderlyingBuffer() const noexcept;
 
 protected:
     explicit Stream(COMPtr<IStream> ptr) noexcept : ptr_(std::move(ptr)) { }

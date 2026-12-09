@@ -5,6 +5,7 @@
 #include <zaf/core/object/creation.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;
@@ -317,15 +318,16 @@ TEST(RangedTextStyleTest, WriteToXML) {
 
     constexpr auto test = [](const RangedTextStyle& style, std::string_view expected) {
     
-        auto stream = Stream::FromMemory(0);
+        auto stream = MemoryStream::FromMemory(0);
         XMLWriter writer{ stream };
 
         style.WriteToXML(writer);
         writer.Flush();
 
+        auto buffer = stream.GetBuffer();
         std::string_view actual{
-            reinterpret_cast<const char*>(stream.UnderlyingBuffer()),
-            stream.Size()
+            reinterpret_cast<const char*>(buffer.data()),
+            buffer.size()
         };
         return actual == expected;
     };

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <zaf/base/non_copyable.h>
-#include <zaf/io/stream/memory_stream.h>
+#include <zaf/io/stream/i_memory_stream.h>
 
 namespace zaf::internal {
 
@@ -49,7 +49,7 @@ public:
     HRESULT STDMETHODCALLTYPE Stat(STATSTG* state, DWORD grfStatFlag) override;
     HRESULT STDMETHODCALLTYPE Clone(IStream** new_stream) override;
 
-    const std::byte* GetMemory() override;
+    HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer, SIZE_T* size) override;
 
 protected:
     MemoryStreamImpl() noexcept = default;

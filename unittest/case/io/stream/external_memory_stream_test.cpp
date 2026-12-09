@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/io/stream/memory_stream.h>
 
 using namespace zaf;
 
@@ -12,18 +12,18 @@ TEST(ExternalMemoryStreamTest, CreateOnConstMemory) {
 
     const std::byte* content = reinterpret_cast<const std::byte*>("01234");
 
-    auto stream = Stream::CreateOnMemory(content, 0);
+    auto stream = MemoryStream::CreateOnMemory(content, 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
     //The underlying buffer points to the original content even if the size is zero.
-    ASSERT_EQ(stream.UnderlyingBuffer(), content);
+    ASSERT_EQ(stream.GetBuffer().data(), content);
 
-    stream = Stream::CreateOnMemory(content, 1);
+    stream = MemoryStream::CreateOnMemory(content, 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_FALSE(stream.CanWrite());
-    ASSERT_EQ(stream.UnderlyingBuffer(), content);
+    ASSERT_EQ(stream.GetBuffer().data(), content);
 }
 
 
@@ -35,18 +35,18 @@ TEST(ExternalMemoryStreamTest, CreateOnMutableMemory) {
     std::string string("01234");
     void* content = string.data();
 
-    auto stream = Stream::CreateOnMemory(content, 0);
+    auto stream = MemoryStream::CreateOnMemory(content, 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
     //The underlying buffer points to the original content even if the size is zero.
-    ASSERT_EQ(stream.UnderlyingBuffer(), content);
+    ASSERT_EQ(stream.GetBuffer().data(), content);
 
-    stream = Stream::CreateOnMemory(content, 1);
+    stream = MemoryStream::CreateOnMemory(content, 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
-    ASSERT_EQ(stream.UnderlyingBuffer(), content);
+    ASSERT_EQ(stream.GetBuffer().data(), content);
 }
 
 

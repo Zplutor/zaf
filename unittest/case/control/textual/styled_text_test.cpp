@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/io/stream/memory_stream.h>
 #include <zaf/control/textual/styled_text.h>
 #include <zaf/core/object/creation.h>
 #include <zaf/xml/xml_error.h>
@@ -376,7 +376,7 @@ TEST(StyledTextTest, WriteToXML) {
     text.SetTextColorInRange(Color{ 0, 1, 0, 1 }, Range{ 6, 4 });
     text.SetTextBackColorInRange(Color{ 0.5f, 0.5f, 0.5f, 0.5f }, Range{ 6, 4 });
 
-    auto stream = Stream::FromMemory(0);
+    auto stream = MemoryStream::FromMemory(0);
     XMLWriter writer{ stream };
     text.WriteToXML(writer);
     writer.Flush();
@@ -417,9 +417,10 @@ TEST(StyledTextTest, WriteToXML) {
         R"(</RangedTextStyle>)"
         R"(</StyledText>)";
 
+    auto buffer = stream.GetBuffer();
     std::string_view actual{
-        reinterpret_cast<const char*>(stream.UnderlyingBuffer()),
-        stream.Size()
+        reinterpret_cast<const char*>(buffer.data()),
+        buffer.size()
     };
     ASSERT_EQ(expected, actual);
 }
@@ -466,7 +467,7 @@ TEST(StyledTextTest, ReadFromXML_Text) {
             </RangedTextStyle>
         </StyledText>)";
 
-        XMLReader reader{ Stream::FromMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::FromMemory(xml.data(), xml.size()) };
         StyledText text;
         text.ReadFromXML(reader);
         return text;
