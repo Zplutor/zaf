@@ -5,19 +5,22 @@
 
 namespace zaf {
 
-GlobalMemLock::GlobalMemLock(HGLOBAL handle, LPVOID pointer) noexcept :
+template<typename POINTER_TYPE>
+GlobalMemLock<POINTER_TYPE>::GlobalMemLock(HGLOBAL handle, POINTER_TYPE pointer) noexcept :
     handle_(handle),
     pointer_(pointer) {
 
 }
 
 
-GlobalMemLock::~GlobalMemLock() {
+template<typename POINTER_TYPE>
+GlobalMemLock<POINTER_TYPE>::~GlobalMemLock() {
     Reset();
 }
 
 
-GlobalMemLock::GlobalMemLock(GlobalMemLock&& other) noexcept :
+template<typename POINTER_TYPE>
+GlobalMemLock<POINTER_TYPE>::GlobalMemLock(GlobalMemLock&& other) noexcept :
     handle_(other.handle_),
     pointer_(other.pointer_) {
 
@@ -26,7 +29,9 @@ GlobalMemLock::GlobalMemLock(GlobalMemLock&& other) noexcept :
 }
 
 
-GlobalMemLock& GlobalMemLock::operator=(GlobalMemLock&& other) noexcept {
+template<typename POINTER_TYPE>
+GlobalMemLock<POINTER_TYPE>& GlobalMemLock<POINTER_TYPE>::operator=(
+    GlobalMemLock&& other) noexcept {
     if (this != &other) {
         Reset();
         handle_ = other.handle_;
@@ -38,7 +43,8 @@ GlobalMemLock& GlobalMemLock::operator=(GlobalMemLock&& other) noexcept {
 }
 
 
-void GlobalMemLock::Reset() noexcept {
+template<typename POINTER_TYPE>
+void GlobalMemLock<POINTER_TYPE>::Reset() noexcept {
     if (handle_) {
         GlobalUnlock(handle_);
         handle_ = nullptr;
@@ -47,9 +53,14 @@ void GlobalMemLock::Reset() noexcept {
 }
 
 
-LPVOID GlobalMemLock::Pointer() const noexcept {
+template<typename POINTER_TYPE>
+POINTER_TYPE GlobalMemLock<POINTER_TYPE>::Pointer() const noexcept {
     return pointer_;
 }
+
+
+template class GlobalMemLock<LPVOID>;
+template class GlobalMemLock<LPCVOID>;
 
 
 GlobalMem GlobalMem::Alloc(std::size_t size, GlobalMemFlags flags) {
@@ -150,13 +161,9 @@ HGLOBAL GlobalMem::Handle() const noexcept {
 }
 
 
-bool GlobalMem::IsNull() const noexcept {
-    return !!handle_;
-}
-
 
 GlobalMem::operator bool() const noexcept {
-    return IsNull();
+    return !!handle_;
 }
 
 
@@ -170,13 +177,23 @@ bool GlobalMem::IsDiscarded() const {
 }
 
 
-GlobalMemLock GlobalMem::Lock() const {
+GlobalMemLock<LPVOID> GlobalMem::Lock() {
+    return GlobalMemLock<LPVOID>{ handle_, InnerLock() };
+}
+
+
+GlobalMemLock<LPCVOID> GlobalMem::Lock() const {
+    return GlobalMemLock<LPCVOID>{ handle_, InnerLock() };
+}
+
+
+LPVOID GlobalMem::InnerLock() const {
 
     LPVOID pointer = GlobalLock(handle_);
     if (!pointer) {
         ZAF_THROW_WIN32_ERROR(GetLastError());
     }
-    return GlobalMemLock{ handle_, pointer };
+    return pointer;
 }
 
 

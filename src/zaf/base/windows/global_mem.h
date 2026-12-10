@@ -2,7 +2,7 @@
 
 /**
 @file
-    Defines the `zaf::GlobalMem` class and related classes.
+    Defines the `zaf::GlobalMem` class and related facilities.
 */
 
 #include <Windows.h>
@@ -39,7 +39,11 @@ ZAF_ENABLE_FLAGS_ENUM(GlobalMemFlags);
 /**
 Represents a lock to a `zaf::GlobalMem` instance, providing access to the memory buffer of the 
 GlobalMem.
+
+@tparam POINTER_TYPE
+    The type of the pointer to the locked memory. Must be `LPVOID` or `LPCVOID`.
 */
+template<typename POINTER_TYPE>
 class GlobalMemLock : NonCopyable {
 public:
     /**
@@ -51,7 +55,7 @@ public:
     @param pointer
         The pointer returned by `GlobalLock()`.
     */
-    GlobalMemLock(HGLOBAL handle, LPVOID pointer) noexcept;
+    GlobalMemLock(HGLOBAL handle, POINTER_TYPE pointer) noexcept;
 
     /**
     Destructs the instance, unlocks the memory pointer.
@@ -74,14 +78,14 @@ public:
     @return
         The pointer to the locked memory.
     */
-    LPVOID Pointer() const noexcept;
+    POINTER_TYPE Pointer() const noexcept;
 
 private:
     void Reset() noexcept;
 
 private:
     HGLOBAL handle_{};
-    LPVOID pointer_{};
+    POINTER_TYPE pointer_{};
 };
 
 
@@ -227,15 +231,7 @@ public:
     HGLOBAL Handle() const noexcept;
 
     /**
-    Indicates whether the GlobalMem is null.
-
-    @return
-        True if the managed HGLOBAL is null; otherwise false.
-    */
-    bool IsNull() const noexcept;
-
-    /**
-    The bool conversion operator that indicates whether the GlobalMem is not null.
+    The bool conversion operator that indicates whether the managed `HGLOBAL` is not null.
 
     @return
         True if the managed `HGLOBAL` is not null; otherwise, false.
@@ -254,17 +250,30 @@ public:
     bool IsDiscarded() const;
 
     /**
-    Locks the GlobalMem to gain access to the memory.
+    Locks the GlobalMem to gain read-write access to the memory.
 
     @return 
-        The GlobalMemLock instance. Call its `Pointer()` method to obtain the pointer to the 
-        memory buffer.
+        The `zaf::GlobalMemLock<LPVOID>` instance. Call its `Pointer()` method to obtain the 
+        pointer to the memory buffer.
 
     @throw zaf::Win32Error
         Thrown if fails to lock. A discard GlobalMem cannot be locked.
     */
     [[nodiscard]]
-    GlobalMemLock Lock() const;
+    GlobalMemLock<LPVOID> Lock();
+
+    /**
+    Locks the GlobalMem to gain read-only access to the memory.
+
+    @return 
+        The `zaf::GlobalMemLock<LPCVOID>` instance. Call its `Pointer()` method to obtain the 
+        pointer to the memory buffer.
+
+    @throw zaf::Win32Error
+        Thrown if fails to lock. A discard GlobalMem cannot be locked.
+    */
+    [[nodiscard]]
+    GlobalMemLock<LPCVOID> Lock() const;
 
     /**
     Converts the content in the GlobalMem to a string.
@@ -280,6 +289,9 @@ public:
         the content is valid before calling this method.
     */
     std::wstring ToString() const;
+
+private:
+    LPVOID InnerLock() const;
 
 private:
     HGLOBAL handle_{};

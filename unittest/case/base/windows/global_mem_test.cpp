@@ -1,3 +1,4 @@
+#include <utility>
 #include <gtest/gtest.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/win32_error.h>
@@ -10,10 +11,22 @@ static_assert(!std::is_copy_assignable_v<zaf::GlobalMem>);
 static_assert(std::is_move_constructible_v<zaf::GlobalMem>);
 static_assert(std::is_move_assignable_v<zaf::GlobalMem>);
 
-static_assert(!std::is_copy_constructible_v<GlobalMemLock>);
-static_assert(!std::is_copy_assignable_v<GlobalMemLock>);
-static_assert(std::is_move_constructible_v<GlobalMemLock>);
-static_assert(std::is_move_assignable_v<GlobalMemLock>);
+static_assert(!std::is_copy_constructible_v<GlobalMemLock<LPVOID>>);
+static_assert(!std::is_copy_assignable_v<GlobalMemLock<LPVOID>>);
+static_assert(std::is_move_constructible_v<GlobalMemLock<LPVOID>>);
+static_assert(std::is_move_assignable_v<GlobalMemLock<LPVOID>>);
+
+static_assert(!std::is_copy_constructible_v<GlobalMemLock<LPCVOID>>);
+static_assert(!std::is_copy_assignable_v<GlobalMemLock<LPCVOID>>);
+static_assert(std::is_move_constructible_v<GlobalMemLock<LPCVOID>>);
+static_assert(std::is_move_assignable_v<GlobalMemLock<LPCVOID>>);
+
+static_assert(std::is_same_v<
+    decltype(std::declval<GlobalMem&>().Lock()),
+    GlobalMemLock<LPVOID>>);
+static_assert(std::is_same_v<
+    decltype(std::declval<const GlobalMem&>().Lock()),
+    GlobalMemLock<LPCVOID>>);
 
 
 TEST(GlobalMemTest, FromString) {
@@ -51,7 +64,7 @@ TEST(GlobalMemTest, Alloc) {
 
     {
         auto memory = zaf::GlobalMem::Alloc(10, zaf::GlobalMemFlags::Fixed);
-        ASSERT_TRUE(memory.IsNull());
+        ASSERT_TRUE(memory);
         ASSERT_FALSE(memory.IsDiscarded());
         ASSERT_GE(memory.Size(), 10);
 
@@ -63,7 +76,7 @@ TEST(GlobalMemTest, Alloc) {
 
     {
         auto memory = zaf::GlobalMem::Alloc(10, zaf::GlobalMemFlags::Movable);
-        ASSERT_TRUE(memory.IsNull());
+        ASSERT_TRUE(memory);
         ASSERT_FALSE(memory.IsDiscarded());
         ASSERT_GE(memory.Size(), 10);
 

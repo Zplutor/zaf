@@ -39,7 +39,7 @@ std::wstring Clipboard::GetText() {
         ZAF_THROW_WIN32_ERROR(GetLastError());
     }
 
-    GlobalMemLock lock{ handle, pointer };
+    GlobalMemLock<LPVOID> lock{ handle, pointer };
     return std::wstring{ reinterpret_cast<wchar_t*>(pointer) };
 }
 

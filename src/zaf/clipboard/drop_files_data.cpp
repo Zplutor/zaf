@@ -78,8 +78,7 @@ void DropFilesData::ReadFromMedium(const Medium& medium, const DataDescriptor& d
     medium.VisitGlobalMem([this](const GlobalMem& global_mem) {
         
         auto lock = global_mem.Lock();
-        auto d = (DROPFILES*)(lock.Pointer());
-        auto drop_files_info = reinterpret_cast<HDROP>(lock.Pointer());
+        auto drop_files_info = reinterpret_cast<HDROP>(const_cast<LPVOID>(lock.Pointer()));
 
         UINT file_count = DragQueryFile(drop_files_info, -1, nullptr, 0);
         for (UINT index = 0; index < file_count; ++index) {

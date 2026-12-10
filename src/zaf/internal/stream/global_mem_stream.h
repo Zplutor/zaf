@@ -87,7 +87,7 @@ public:
 
 private:
     GlobalMem& global_mem_;
-    std::optional<GlobalMemLock> lock_;
+    std::optional<GlobalMemLock<LPVOID>> lock_;
     bool can_write_{};
 };
 
