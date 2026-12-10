@@ -2,11 +2,11 @@
 
 /**
 @file
-    Defines the class zaf::GlobalMem.
+    Defines the `zaf::GlobalMem` class and related classes.
 */
 
 #include <Windows.h>
-#include <zaf/base/error/precondition_error.h>
+#include <string_view>
 #include <zaf/base/flags_enum.h>
 #include <zaf/base/non_copyable.h>
 
@@ -37,75 +37,47 @@ ZAF_ENABLE_FLAGS_ENUM(GlobalMemFlags);
 
 
 /**
-Represents a lock to a GlobalMem instance, providing access to the memory pointer of the GlobalMem.
+Represents a lock to a `zaf::GlobalMem` instance, providing access to the memory buffer of the 
+GlobalMem.
 */
 class GlobalMemLock : NonCopyable {
 public:
     /**
-    Constructs an instance with the specified HGLOBAL and the locked memory pointer.
+    Constructs an instance with the specified `HGLOBAL` and the pointer to the locked memory.
 
     @param handle
-        The HGLOBAL handle.
+        The `HGLOBAL` handle.
 
     @param pointer
-        The memory pointer returned by GlobalLock().
+        The pointer returned by `GlobalLock()`.
     */
-    GlobalMemLock(HGLOBAL handle, LPVOID pointer) noexcept :
-        handle_(handle),
-        pointer_(pointer) {
-
-    }
-
-    /**
-    Constructs an instance by moving from another instance.
-    */
-    GlobalMemLock(GlobalMemLock&& other) noexcept :
-        handle_(other.handle_),
-        pointer_(other.pointer_) {
-
-        other.handle_ = nullptr;
-        other.pointer_ = nullptr;
-    }
-
-    /**
-    Assigns the instance by moving from another instance.
-    */
-    GlobalMemLock& operator=(GlobalMemLock&& other) noexcept {
-        if (this != &other) {
-            Reset();
-            handle_ = other.handle_;
-            pointer_ = other.pointer_;
-            other.handle_ = nullptr;
-            other.pointer_ = nullptr;
-        }
-        return *this;
-    }
+    GlobalMemLock(HGLOBAL handle, LPVOID pointer) noexcept;
 
     /**
     Destructs the instance, unlocks the memory pointer.
     */
-    ~GlobalMemLock() {
-        Reset();
-    }
+    ~GlobalMemLock();
 
     /**
-    Gets the locked memory pointer.
+    Constructs an instance by moving from another instance.
+    */
+    GlobalMemLock(GlobalMemLock&& other) noexcept;
+
+    /**
+    Assigns the instance by moving from another instance.
+    */
+    GlobalMemLock& operator=(GlobalMemLock&& other) noexcept;
+
+    /**
+    Gets the pointer to the locked memory.
 
     @return
-        The locked memory pointer.
+        The pointer to the locked memory.
     */
-    LPVOID Pointer() const noexcept {
-        return pointer_;
-    }
+    LPVOID Pointer() const noexcept;
 
 private:
-    void Reset() noexcept {
-        if (handle_) {
-            GlobalUnlock(handle_);
-            handle_ = nullptr;
-            pointer_ = nullptr;
-        }
-    }
+    void Reset() noexcept;
 
 private:
     HGLOBAL handle_{};
@@ -114,12 +86,12 @@ private:
 
 
 /**
-An encapsulation class for the HGLOBAL.
+An encapsulation class for the `HGLOBAL`.
 */
 class GlobalMem : NonCopyable {
 public:
     /**
-    Creates a GlobalMem instance by allocating memory of a specified size.
+    Creates a GlobalMem instance by allocating memory of the specified size.
 
     @param size
         The size of the memory to allocate, in bytes. It can be zero.
@@ -128,7 +100,7 @@ public:
         The flags that control how the memory is allocated.
 
     @return
-        The new GlobalMem instance. The size of instance will be larger than the requested size.
+        The new GlobalMem instance. The size of instance may be larger than the requested size.
 
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
@@ -138,12 +110,12 @@ public:
         is a discarded instance. A discarded GlobalMem has zero size, cannot be locked, and should 
         be re-allocated to a new size for further use.
 
-        This method calls GlobalAlloc() to create the HGLOBAL.
+        This method calls `GlobalAlloc()` to create the `HGLOBAL`.
     */
     static GlobalMem Alloc(std::size_t size, GlobalMemFlags flags);
 
     /**
-    Creates a GlobalMem instance by copying the content of a specified string.
+    Creates a GlobalMem instance by copying the content from the specified string.
 
     @param string
         The string which will be copied to the new GlobalMem instance.
@@ -159,7 +131,8 @@ public:
         Thrown if the memory allocation fails.
 
     @details
-        This method calls GlobalAlloc() to create the HGLOBAL, and then copy the string into it.
+        This method calls `GlobalAlloc()` to create the `HGLOBAL`, and then copies the string into
+        it.
     */
     static GlobalMem FromString(std::wstring_view string, GlobalMemFlags flags);
 
@@ -170,48 +143,36 @@ public:
     GlobalMem() noexcept = default;
 
     /**
-    Constructs an instance with the specified HGLOBAL.
+    Constructs an instance with the specified `HGLOBAL`.
 
     @param handle
-        The HGLOBAL that will be managed by the instance.
+        The `HGLOBAL` that will be managed by the instance.
 
     @pre 
         handle is not null.
 
     @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
 
     @details
-        After constructing the instance, the ownership of the HGLOBAL is transferred to the 
-        instance, users should not free the HGLOBAL manually.
+        After constructing the instance, the ownership of the `HGLOBAL` is transferred to the 
+        instance, users should not free the `HGLOBAL` manually.
     */
-    explicit GlobalMem(HGLOBAL handle) : handle_(handle) {
-        ZAF_EXPECT(handle_);
-    }
+    explicit GlobalMem(HGLOBAL handle);
 
     /**
-    Destructs the instance by freeing the managed HGLOBAL.
+    Destructs the instance by freeing the managed `HGLOBAL`.
     */
-    ~GlobalMem() {
-        Reset();
-    }
+    ~GlobalMem();
 
     /**
     Constructs an instance by moving from another instance.
     */
-    GlobalMem(GlobalMem&& other) noexcept : handle_(other.Detach()) {
-
-    }
+    GlobalMem(GlobalMem&& other) noexcept;
 
     /**
     Assigns the current instance by moving from another instance.
     */
-    GlobalMem& operator=(GlobalMem&& other) noexcept {
-        if (this != &other) {
-            Reset(other.Detach());
-        }
-        return *this;
-    }
+    GlobalMem& operator=(GlobalMem&& other) noexcept;
 
     /**
     Gets the size of the GlobalMem.
@@ -237,46 +198,33 @@ public:
     void ReAlloc(std::size_t new_size);
 
     /**
-    Resets the managed HGLOBAL to a new one.
+    Resets the managed `HGLOBAL` to a new one.
 
     @param new_handle
-        The new HGLOBAL to set.
+        The new `HGLOBAL` to set.
 
     @details
-        The original HGLOBAL will be freed.
+        The original `HGLOBAL` will be freed.
     */
-    void Reset(HGLOBAL new_handle = nullptr) noexcept {
-        if (handle_ != new_handle) {
-            if (handle_) {
-                GlobalFree(handle_);
-            }
-            handle_ = new_handle;
-        }
-    }
+    void Reset(HGLOBAL new_handle = nullptr) noexcept;
 
     /**
-    Detaches the managed HGLOBAL and sets the current GlobalMem to null.
+    Detaches the managed `HGLOBAL` and sets the current GlobalMem to null.
 
     @return
-        The managed HGLOBAL. The ownership of the HGLOBAL is transferred to the user, users should 
-        free the HGLOBAL manually.
+        The managed `HGLOBAL`. The ownership of the `HGLOBAL` is transferred to the caller, callers
+        should free the `HGLOBAL` manually.
     */
     [[nodiscard]]
-    HGLOBAL Detach() noexcept {
-        auto result = handle_;
-        handle_ = nullptr;
-        return result;
-    }
+    HGLOBAL Detach() noexcept;
 
     /**
-    Gets the managed HGLOBAL.
+    Gets the managed `HGLOBAL`.
 
     @return
-        The managed HGLOBAL.
+        The managed `HGLOBAL`.
     */
-    HGLOBAL Handle() const noexcept {
-        return handle_;
-    }
+    HGLOBAL Handle() const noexcept;
 
     /**
     Indicates whether the GlobalMem is null.
@@ -284,19 +232,15 @@ public:
     @return
         True if the managed HGLOBAL is null; otherwise false.
     */
-    bool IsNull() const noexcept {
-        return !!handle_;
-    }
+    bool IsNull() const noexcept;
 
     /**
     The bool conversion operator that indicates whether the GlobalMem is not null.
 
     @return
-        True if the managed HGLOBAL is not null; otherwise, false.
+        True if the managed `HGLOBAL` is not null; otherwise, false.
     */
-    explicit operator bool() const noexcept {
-        return IsNull();
-    }
+    explicit operator bool() const noexcept;
     
     /**
     Indicates whether the GlobalMem is discarded.
@@ -304,16 +248,17 @@ public:
     @return 
         True if the GlobalMem is discarded; otherwise false.
 
-    @throw
+    @throw zaf::Win32Error
         Thrown if fails to check.
     */
     bool IsDiscarded() const;
 
     /**
-    Locks the GlobalMem to gain access to the memory pointer.
+    Locks the GlobalMem to gain access to the memory.
 
     @return 
-        The GlobalMemLock instance. Call its Pointer() method to obtain the pointer to the memory.
+        The GlobalMemLock instance. Call its `Pointer()` method to obtain the pointer to the 
+        memory buffer.
 
     @throw zaf::Win32Error
         Thrown if fails to lock. A discard GlobalMem cannot be locked.

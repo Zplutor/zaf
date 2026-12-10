@@ -1,8 +1,56 @@
 #include <zaf/base/windows/global_mem.h>
 #include <strsafe.h>
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/win32_error.h>
 
 namespace zaf {
+
+GlobalMemLock::GlobalMemLock(HGLOBAL handle, LPVOID pointer) noexcept :
+    handle_(handle),
+    pointer_(pointer) {
+
+}
+
+
+GlobalMemLock::~GlobalMemLock() {
+    Reset();
+}
+
+
+GlobalMemLock::GlobalMemLock(GlobalMemLock&& other) noexcept :
+    handle_(other.handle_),
+    pointer_(other.pointer_) {
+
+    other.handle_ = nullptr;
+    other.pointer_ = nullptr;
+}
+
+
+GlobalMemLock& GlobalMemLock::operator=(GlobalMemLock&& other) noexcept {
+    if (this != &other) {
+        Reset();
+        handle_ = other.handle_;
+        pointer_ = other.pointer_;
+        other.handle_ = nullptr;
+        other.pointer_ = nullptr;
+    }
+    return *this;
+}
+
+
+void GlobalMemLock::Reset() noexcept {
+    if (handle_) {
+        GlobalUnlock(handle_);
+        handle_ = nullptr;
+        pointer_ = nullptr;
+    }
+}
+
+
+LPVOID GlobalMemLock::Pointer() const noexcept {
+    return pointer_;
+}
+
 
 GlobalMem GlobalMem::Alloc(std::size_t size, GlobalMemFlags flags) {
 
@@ -31,6 +79,29 @@ GlobalMem GlobalMem::FromString(std::wstring_view string, GlobalMemFlags flags) 
 }
 
 
+GlobalMem::GlobalMem(HGLOBAL handle) : handle_(handle) {
+    ZAF_EXPECT(handle_);
+}
+
+
+GlobalMem::~GlobalMem() {
+    Reset();
+}
+
+
+GlobalMem::GlobalMem(GlobalMem&& other) noexcept : handle_(other.Detach()) {
+
+}
+
+
+GlobalMem& GlobalMem::operator=(GlobalMem&& other) noexcept {
+    if (this != &other) {
+        Reset(other.Detach());
+    }
+    return *this;
+}
+
+
 std::size_t GlobalMem::Size() const {
 
     //It's curious that GlobalSize won't set last error to zero for discarded memory.
@@ -53,6 +124,39 @@ void GlobalMem::ReAlloc(std::size_t new_size) {
     }
 
     handle_ = new_handle;
+}
+
+
+void GlobalMem::Reset(HGLOBAL new_handle) noexcept {
+    if (handle_ != new_handle) {
+        if (handle_) {
+            GlobalFree(handle_);
+        }
+        handle_ = new_handle;
+    }
+}
+
+
+HGLOBAL GlobalMem::Detach() noexcept {
+
+    auto result = handle_;
+    handle_ = nullptr;
+    return result;
+}
+
+
+HGLOBAL GlobalMem::Handle() const noexcept {
+    return handle_;
+}
+
+
+bool GlobalMem::IsNull() const noexcept {
+    return !!handle_;
+}
+
+
+GlobalMem::operator bool() const noexcept {
+    return IsNull();
 }
 
 
