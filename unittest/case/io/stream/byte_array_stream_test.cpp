@@ -23,15 +23,15 @@ TEST(ByteArrayStreamTest, Create_InitialSize) {
 
 TEST(ByteArrayStreamTest, Create_CopyMemory) {
 
-    ASSERT_THROW(MemoryStream::CreateCopy(nullptr, 1), PreconditionError);
+    ASSERT_THROW(MemoryStream::CreateFromMemory(nullptr, 1), PreconditionError);
 
-    auto stream = MemoryStream::CreateCopy("0", 0);
+    auto stream = MemoryStream::CreateFromMemory("0", 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());
     ASSERT_EQ(stream.GetBuffer(), nullptr);
 
-    stream = MemoryStream::CreateCopy("123", 1);
+    stream = MemoryStream::CreateFromMemory("123", 1);
     ASSERT_EQ(stream.Size(), 1);
     ASSERT_EQ(stream.Position(), 0);
     ASSERT_TRUE(stream.CanWrite());

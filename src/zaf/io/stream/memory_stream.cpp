@@ -11,17 +11,17 @@ MemoryStream MemoryStream::Create(std::size_t initial_size) {
 }
 
 
-MemoryStream MemoryStream::CreateCopy(const void* data, std::size_t size) {
+MemoryStream MemoryStream::CreateFromMemory(const void* data, std::size_t size) {
     return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size));
 }
 
 
-MemoryStream MemoryStream::CreateOnReadOnlyMemory(const void* data, std::size_t size) {
+MemoryStream MemoryStream::CreateOverMemory(const void* data, std::size_t size) {
     return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, false));
 }
 
 
-MemoryStream MemoryStream::CreateOnWritableMemory(void* data, std::size_t size) {
+MemoryStream MemoryStream::CreateOverMemory(void* data, std::size_t size) {
     return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, true));
 }
 

@@ -54,7 +54,7 @@ TEST(ColorTest, WriteToXML) {
 TEST(ColorTest, ReadFromXML) {
 
     constexpr auto deserialize = [](std::string_view xml) {
-        XMLReader reader{ MemoryStream::CreateOnReadOnlyMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateOverMemory(xml.data(), xml.size()) };
         Color color;
         color.ReadFromXML(reader);
         return color;

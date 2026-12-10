@@ -61,7 +61,7 @@ void XMLDeserialize(
 
 void XMLDeserialize(XMLSerializable& serializable, std::wstring_view text) {
 
-    auto stream = MemoryStream::CreateOnReadOnlyMemory(
+    auto stream = MemoryStream::CreateOverMemory(
         text.data(), 
         text.length() * sizeof(wchar_t));
 

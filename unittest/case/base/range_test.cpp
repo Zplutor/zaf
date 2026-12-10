@@ -342,7 +342,7 @@ TEST(RangeTest, WriteToXML) {
 TEST(RangeTest, ReadFromXML) {
 
     constexpr auto deserialize = [](std::string_view xml) {
-        XMLReader reader{ MemoryStream::CreateOnReadOnlyMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateOverMemory(xml.data(), xml.size()) };
         Range range;
         range.ReadFromXML(reader);
         return range;

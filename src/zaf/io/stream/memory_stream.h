@@ -30,7 +30,7 @@ public:
     static MemoryStream Create(std::size_t initial_size = 0);
 
     /**
-    Creates a memory stream whose data is a copy of the specified memory.
+    Creates a memory stream whose data is copied from the specified memory.
 
     @param data
         The pointer to the memory.
@@ -42,19 +42,19 @@ public:
         data is not null.
 
     @return
-        A new memory stream whose data is a copy of the specified memory. The size of the stream
+        A new memory stream whose data is copied from the specified memory. The size of the stream
         will auto grow up if needed.
 
     @throw std::bad_alloc
     @throw zaf::PreconditionError
     */
-    static MemoryStream CreateCopy(const void* data, std::size_t size);
+    static MemoryStream CreateFromMemory(const void* data, std::size_t size);
 
     /**
-    Creates a read-only memory stream on the specified memory without copying it.
+    Creates a read-only memory stream over the specified memory without copying it.
 
     @param data
-        The pointer to the memory. The memory should be valid during the lifecycle of the stream.
+        The pointer to the memory. The memory should be valid during the lifetime of the stream.
 
     @param size
         The size of the memory.
@@ -68,13 +68,13 @@ public:
     @throw std::bad_alloc
     @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnReadOnlyMemory(const void* data, std::size_t size);
+    static MemoryStream CreateOverMemory(const void* data, std::size_t size);
 
     /**
-    Creates a writable memory stream on the specified memory without copying it.
+    Creates a writable memory stream over the specified memory without copying it.
 
     @param data
-        The pointer to the memory. The memory should be valid during the lifecycle of the stream.
+        The pointer to the memory. The memory should be valid during the lifetime of the stream.
 
     @param size
         The size of the memory.
@@ -89,14 +89,14 @@ public:
     @throw std::bad_alloc
     @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnWritableMemory(void* data, std::size_t size);
+    static MemoryStream CreateOverMemory(void* data, std::size_t size);
 
     /**
-    Creates a read-only stream on the specified GlobalMem object.
+    Creates a read-only stream over the specified GlobalMem object.
 
     @param global_mem
         The GlobalMem object on which the stream created. The content of the object won't be copied
-        into the stream, users should ensure that the object is valid during the lifecycle of the
+        into the stream, users should ensure that the object is valid during the lifetime of the
         stream.
 
     @pre
@@ -121,7 +121,7 @@ public:
 
     @param global_mem
         The GlobalMem object on which the stream created. The content of the object won't be copied
-        into the stream, users should ensure that the object is valid during the lifecycle of the
+        into the stream, users should ensure that the object is valid during the lifetime of the
         stream.
 
     @pre

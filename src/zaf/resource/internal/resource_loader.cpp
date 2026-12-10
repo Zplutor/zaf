@@ -50,7 +50,7 @@ Stream ResourceLoader::Load(const std::wstring& dll, const std::wstring& name, f
         ZAF_THROW_WIN32_ERROR(GetLastError());
     }
 
-    return MemoryStream::CreateOnReadOnlyMemory(resource_data, resource_size);
+    return MemoryStream::CreateOverMemory(resource_data, resource_size);
 }
 
 

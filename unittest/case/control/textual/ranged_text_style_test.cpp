@@ -393,7 +393,7 @@ TEST(RangedTextStyleTest, WriteToXML) {
 TEST(RangedTextStyleTest, ReadFromXML) {
 
     constexpr auto deserialize = [](std::string_view xml) {
-        XMLReader reader{ MemoryStream::CreateOnReadOnlyMemory(xml.data(), xml.size()) };
+        XMLReader reader{ MemoryStream::CreateOverMemory(xml.data(), xml.size()) };
         RangedTextStyle style;
         style.ReadFromXML(reader);
         return style;
