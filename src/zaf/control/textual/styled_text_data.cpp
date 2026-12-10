@@ -43,7 +43,7 @@ Medium StyledTextData::WriteToStyledTextFormat() const {
 
     auto global_mem = GlobalMem::Alloc(1, GlobalMemFlags::Movable);
     {
-        auto stream = Stream::CreateOnGlobalMem(global_mem);
+        auto stream = MemoryStream::CreateOverGlobalMem(global_mem);
         XMLSerialize(styled_text_, stream, { .code_page = CodePage::UTF8 });
     }
 
@@ -86,7 +86,7 @@ StyledText StyledTextData::ReadWithStyledTextFormat(const Medium& medium) {
 
     StyledText result;
     medium.VisitGlobalMem([&result](const GlobalMem& global_mem) {
-        auto stream = Stream::CreateOnGlobalMem(global_mem);
+        auto stream = MemoryStream::CreateOverGlobalMem(global_mem);
         XMLDeserialize(result, stream, { .code_page = CodePage::UTF8 });
     });
 

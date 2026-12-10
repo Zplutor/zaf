@@ -92,54 +92,59 @@ public:
     static MemoryStream CreateOverMemory(void* data, std::size_t size);
 
     /**
-    Creates a read-only stream over the specified GlobalMem object.
+    Creates a memory stream that adopts the specified GlobalMem object and uses it as the backing
+    storage.
 
     @param global_mem
-        The GlobalMem object on which the stream created. The content of the object won't be copied
-        into the stream, users should ensure that the object is valid during the lifetime of the
-        stream.
+        The GlobalMem object that the stream adopts. It will be freed when the stream is destroyed.
 
     @pre
-        global_mem is not null.
+        The managed `HGLOBAL` of the specified GlobalMem object is not null.
 
     @return
-        The stream that reads directly from the specified GlobalMem object.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
+        A new memory stream that uses the specified GlobalMem object as the backing storage. The 
+        size of the stream will auto grow up if needed.
 
     @throw std::bad_alloc
-        Thrown if fails to create the stream.
+    @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnGlobalMem(const GlobalMem& global_mem);
+    static MemoryStream CreateFromGlobalMem(GlobalMem&& global_mem);
 
     /**
-    Creates a read-write stream on the specified GlobalMem object.
+    Creates a read-only memory stream over the specified GlobalMem object without adopting it.
 
     @param global_mem
-        The GlobalMem object on which the stream created. The content of the object won't be copied
-        into the stream, users should ensure that the object is valid during the lifetime of the
-        stream.
+        The GlobalMem object over which the stream created. It should be valid during the lifetime
+        of the stream.
 
     @pre
-        global_mem is not null.
+        The managed `HGLOBAL` of the specified GlobalMem object is not null.
 
     @return
-        The stream that reads from and writes to the specified GlobalMem object directly.
-
-    @post
-        The returned stream is not null.
-
-    @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
+        A read-only stream that reads directly from the specified GlobalMem object.
 
     @throw std::bad_alloc
-        Thrown if fails to create the stream.
+    @throw zaf::PreconditionError
     */
-    static MemoryStream CreateOnGlobalMem(GlobalMem& global_mem);
+    static MemoryStream CreateOverGlobalMem(const GlobalMem& global_mem);
+
+    /**
+    Creates a writable memory stream over the specified GlobalMem object without copying it.
+
+    @param global_mem
+        The GlobalMem object over which the stream created. It should be valid during the lifetime
+        of the stream.
+
+    @pre
+        The managed `HGLOBAL` of the specified GlobalMem object is not null.
+
+    @return
+        A writable stream that reads from and writes to the specified GlobalMem object directly.
+
+    @throw std::bad_alloc
+    @throw zaf::PreconditionError
+    */
+    static MemoryStream CreateOverGlobalMem(GlobalMem& global_mem);
 
     /**
     Creates an instance with the specified COM pointer.

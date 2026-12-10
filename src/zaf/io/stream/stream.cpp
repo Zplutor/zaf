@@ -3,19 +3,8 @@
 #include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/error/invalid_operation_error.h>
-#include <zaf/io/stream/memory_stream.h>
 
 namespace zaf {
-
-Stream Stream::CreateOnGlobalMem(const GlobalMem& global_mem) {
-    return MemoryStream::CreateOnGlobalMem(global_mem);
-}
-
-
-Stream Stream::CreateOnGlobalMem(GlobalMem& global_mem) {
-    return MemoryStream::CreateOnGlobalMem(global_mem);
-}
-
 
 Stream Stream::FromFile(const std::filesystem::path& path) {
 

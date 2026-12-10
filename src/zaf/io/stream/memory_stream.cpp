@@ -26,6 +26,24 @@ MemoryStream MemoryStream::CreateOverMemory(void* data, std::size_t size) {
 }
 
 
+MemoryStream MemoryStream::CreateFromGlobalMem(GlobalMem&& global_mem) {
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Detach(), true, true);
+    return MemoryStream::FromPtr(std::move(ptr));
+}
+
+
+MemoryStream MemoryStream::CreateOverGlobalMem(const GlobalMem& global_mem) {
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Handle(), false, false);
+    return MemoryStream::FromPtr(std::move(ptr));
+}
+
+
+MemoryStream MemoryStream::CreateOverGlobalMem(GlobalMem& global_mem) {
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Handle(), true, false);
+    return MemoryStream::FromPtr(std::move(ptr));
+}
+
+
 MemoryStream MemoryStream::FromPtr(COMPtr<IMemoryStream> ptr) {
     ZAF_EXPECT(ptr);
     return MemoryStream{ std::move(ptr) };
@@ -41,16 +59,6 @@ MemoryStream::MemoryStream(COMPtr<IMemoryStream> ptr) noexcept :
 
 const COMPtr<IMemoryStream>& MemoryStream::Ptr() const noexcept {
     return ptr_;
-}
-
-
-MemoryStream MemoryStream::CreateOnGlobalMem(const GlobalMem& global_mem) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::GlobalMemStream>(global_mem));
-}
-
-
-MemoryStream MemoryStream::CreateOnGlobalMem(GlobalMem& global_mem) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::GlobalMemStream>(global_mem));
 }
 
 
