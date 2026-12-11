@@ -6,23 +6,39 @@
 
 namespace zaf {
 
-Stream Stream::FromFile(const std::filesystem::path& path) {
+Stream Stream::CreateFromFile(const std::filesystem::path& path) {
 
-    COMPtr<IStream> inner;
+    COMPtr<IStream> ptr;
     HRESULT hresult = SHCreateStreamOnFileEx(
         path.c_str(),
         STGM_READ, 
         FILE_ATTRIBUTE_NORMAL, 
         FALSE, 
         nullptr, 
-        inner.Reset());
+        ptr.Reset());
 
     ZAF_THROW_IF_COM_ERROR(hresult);
-    return Stream::FromPtr(std::move(inner));
+    return Stream::FromPtr(std::move(ptr));
 }
 
 
-std::size_t Stream::Size() const {
+Stream Stream::FromPtr(COMPtr<IStream> ptr) {
+    ZAF_EXPECT(ptr);
+    return Stream{ std::move(ptr) };
+}
+
+
+Stream::Stream(COMPtr<IStream> ptr) noexcept : ptr_(std::move(ptr)) {
+
+}
+
+
+const COMPtr<IStream>& Stream::Ptr() const noexcept {
+    return ptr_;
+}
+
+
+std::uint64_t Stream::Size() const {
 
     STATSTG state{};
     HRESULT result = Ptr()->Stat(&state, STATFLAG_NONAME);
@@ -31,7 +47,7 @@ std::size_t Stream::Size() const {
 }
 
 
-std::size_t Stream::Position() const {
+std::uint64_t Stream::Position() const {
     return const_cast<Stream*>(this)->Seek(SeekOrigin::Current, 0);
 }
 
@@ -46,7 +62,7 @@ bool Stream::CanWrite() const {
 }
 
 
-std::size_t Stream::Seek(SeekOrigin origin, std::int64_t offset) {
+std::uint64_t Stream::Seek(SeekOrigin origin, std::int64_t offset) {
 
     LARGE_INTEGER move;
     move.QuadPart = offset;

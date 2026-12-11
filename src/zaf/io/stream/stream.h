@@ -9,7 +9,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
-#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/com_ptr.h>
 
 namespace zaf {
@@ -44,19 +43,21 @@ A wrapper class over the `IStream` interface.
 class Stream {
 public:
     /**
-    Creates a read-only stream from file.
+    Creates a read-only stream from the specified file.
 
     @param path
-        A file path.
+        The file path from which the stream is created.
 
-    @throw zaf::Error
+    @return
+        A new stream reads from the specified file.
+
+    @throw zaf::COMError
         Thrown if fail to create the stream.
     */
-    static Stream FromFile(const std::filesystem::path& path);
+    static Stream CreateFromFile(const std::filesystem::path& path);
 
-public:
     /**
-    Creates an instance with the specified COM pointer.
+    Creates an instance from the specified COM pointer.
 
     @param ptr
         The COM pointer that the instance owns.
@@ -65,22 +66,17 @@ public:
         ptr is not null.
 
     @throw zaf::PreconditionError
-        Thrown if the precondition is violated.
     */
-    static Stream FromPtr(COMPtr<IStream> ptr) {
-        ZAF_EXPECT(ptr);
-        return Stream{ std::move(ptr) };
-    }
+    static Stream FromPtr(COMPtr<IStream> ptr);
 
+public:
     /**
     Gets the underlying COM pointer.
 
     @return
         The COM pointer that the instance owns.
     */
-    const COMPtr<IStream>& Ptr() const noexcept {
-        return ptr_;
-    }
+    const COMPtr<IStream>& Ptr() const noexcept;
 
     /**
     Gets the size of the stream.
@@ -91,7 +87,7 @@ public:
     @throw zaf::COMError
         Thrown if the operation fails.
     */
-    std::size_t Size() const;
+    std::uint64_t Size() const;
 
     /**
     Gets the current read write position of the stream.
@@ -102,7 +98,7 @@ public:
     @throw zaf::COMError
         Thrown if the operation fails.
     */
-    std::size_t Position() const;
+    std::uint64_t Position() const;
 
     /**
     Indicates whether the stream is writable.
@@ -131,7 +127,7 @@ public:
     @throw zaf::COMError
         Thrown if fails to change the position.
     */
-    std::size_t Seek(SeekOrigin origin, std::int64_t offset);
+    std::uint64_t Seek(SeekOrigin origin, std::int64_t offset);
 
     /**
     Reads content at the current position from the stream.
@@ -174,7 +170,7 @@ public:
     std::size_t Write(const void* data, std::size_t size);
 
 protected:
-    explicit Stream(COMPtr<IStream> ptr) noexcept : ptr_(std::move(ptr)) { }
+    explicit Stream(COMPtr<IStream> ptr) noexcept;
 
 private:
     COMPtr<IStream> ptr_;

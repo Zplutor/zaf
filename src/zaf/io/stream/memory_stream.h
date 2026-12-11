@@ -30,7 +30,7 @@ public:
     static MemoryStream Create(std::size_t initial_size = 0);
 
     /**
-    Creates a memory stream whose data is copied from the specified memory.
+    Creates a memory stream by copying the specified memory.
 
     @param data
         The pointer to the memory.
@@ -92,8 +92,7 @@ public:
     static MemoryStream CreateOverMemory(void* data, std::size_t size);
 
     /**
-    Creates a memory stream that adopts the specified GlobalMem object and uses it as the backing
-    storage.
+    Creates a memory stream by adopting the specified global memory object as its backing storage.
 
     @param global_mem
         The GlobalMem object that the stream adopts. It will be freed when the stream is destroyed.
@@ -147,7 +146,7 @@ public:
     static MemoryStream CreateOverGlobalMem(GlobalMem& global_mem);
 
     /**
-    Creates an instance with the specified COM pointer.
+    Creates an instance from the specified COM pointer.
 
     @param ptr
         The COM pointer that the instance owns.
@@ -172,7 +171,10 @@ public:
     Gets the buffer of the memory stream.
 
     @return
-        The pointer to the buffer. May be null if the stream has no buffer.
+        The pointer to the buffer.
+
+    @post
+        The returned pointer is not null.
 
     @throw zaf::COMError
         Thrown if the operation fails.

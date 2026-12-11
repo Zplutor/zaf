@@ -11,7 +11,7 @@ Stream DefaultURILoader::Load(std::wstring_view uri, float dpi) {
     auto parse_result = internal::ParseURI(uri);
 
     if (parse_result.type == internal::URIType::File) {
-        return Stream::FromFile(parse_result.value);
+        return Stream::CreateFromFile(parse_result.value);
     }
 
     if (parse_result.type == internal::URIType::Resource) {
@@ -36,7 +36,7 @@ Stream DefaultURILoader::LoadResourceURI(std::wstring_view resource_location, fl
 Stream DefaultURILoader::LoadRelativeURI(std::wstring_view uri) {
 
     auto working_directory_path = Application::Instance().GetWorkingDirectoryPath();
-    return Stream::FromFile(working_directory_path / uri);
+    return Stream::CreateFromFile(working_directory_path / uri);
 }
 
 }
