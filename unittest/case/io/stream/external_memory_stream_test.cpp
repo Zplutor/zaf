@@ -1,59 +1,210 @@
 #include <gtest/gtest.h>
-#include <zaf/base/windows/com/com_error.h>
+#include <array>
+#include <string>
+#include <string_view>
 #include <zaf/base/error/precondition_error.h>
+#include <zaf/base/windows/com/com_error.h>
 #include <zaf/io/stream/memory_stream.h>
 
 using namespace zaf;
 
-TEST(ExternalMemoryStreamTest, CreateOnConstMemory) {
-
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Const_Precondition) {
     const void* memory{};
     ASSERT_THROW(MemoryStream::CreateOverMemory(memory, 1), PreconditionError);
-
-    const std::byte* content = reinterpret_cast<const std::byte*>("01234");
-
-    auto stream = MemoryStream::CreateOverMemory(content, 0);
-    ASSERT_EQ(stream.Size(), 0);
-    ASSERT_EQ(stream.Position(), 0);
-    ASSERT_FALSE(stream.CanWrite());
-    //The underlying buffer points to the original content even if the size is zero.
-    ASSERT_EQ(stream.GetBuffer(), content);
-
-    stream = MemoryStream::CreateOverMemory(content, 1);
-    ASSERT_EQ(stream.Size(), 1);
-    ASSERT_EQ(stream.Position(), 0);
-    ASSERT_FALSE(stream.CanWrite());
-    ASSERT_EQ(stream.GetBuffer(), content);
 }
 
 
-TEST(ExternalMemoryStreamTest, CreateOnMutableMemory) {
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Const_ZeroSize) {
 
-    void* memory{};
-    ASSERT_THROW(MemoryStream::CreateOverMemory(memory, 1), PreconditionError);
-
-    std::string string("01234");
-    void* content = string.data();
-
-    auto stream = MemoryStream::CreateOverMemory(content, 0);
+    auto source = "content";
+    auto stream = MemoryStream::CreateOverMemory(source, 0);
     ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
-    ASSERT_TRUE(stream.CanWrite());
     //The underlying buffer points to the original content even if the size is zero.
+    ASSERT_EQ(reinterpret_cast<const char*>(stream.GetBuffer()), source);
+
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1", 1), COMError);
+
+    ASSERT_TRUE(stream.CanRead());
+    std::array<std::byte, 2> buffer{};
+    auto read_size = stream.Read(2, &buffer[0]);
+    ASSERT_EQ(read_size, 0);
+    ASSERT_EQ(buffer[0], std::byte{});
+    ASSERT_EQ(buffer[1], std::byte{});
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Const_NoneZeroSize) {
+
+    const std::byte* content = reinterpret_cast<const std::byte*>("01234");
+
+    auto stream = MemoryStream::CreateOverMemory(content, 3);
+    ASSERT_EQ(stream.Size(), 3);
+    ASSERT_EQ(stream.Position(), 0);
     ASSERT_EQ(stream.GetBuffer(), content);
 
-    stream = MemoryStream::CreateOverMemory(content, 1);
-    ASSERT_EQ(stream.Size(), 1);
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1234", 4), COMError);
+
+    ASSERT_TRUE(stream.CanRead());
+    std::array<char, 5> buffer{};
+    auto read_size = stream.Read(5, &buffer[0]);
+    ASSERT_EQ(read_size, 3);
+    ASSERT_EQ(buffer[0], '0');
+    ASSERT_EQ(buffer[1], '1');
+    ASSERT_EQ(buffer[2], '2');
+    ASSERT_EQ(buffer[3], 0);
+    ASSERT_EQ(buffer[4], 0);
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_Precondition) {
+    void* memory{};
+    ASSERT_THROW(MemoryStream::CreateOverMemory(memory, 1), PreconditionError);
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_ZeroSize) {
+
+    std::string source = "content";
+    auto stream = MemoryStream::CreateOverMemory(source.data(), 0);
+    ASSERT_EQ(stream.Size(), 0);
     ASSERT_EQ(stream.Position(), 0);
+    //The underlying buffer points to the original content even if the size is zero.
+    ASSERT_EQ(reinterpret_cast<const char*>(stream.GetBuffer()), source.data());
+
     ASSERT_TRUE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1", 1), COMError);
+
+    ASSERT_TRUE(stream.CanRead());
+    std::array<std::byte, 2> buffer{};
+    auto read_size = stream.Read(2, &buffer[0]);
+    ASSERT_EQ(read_size, 0);
+    ASSERT_EQ(buffer[0], std::byte{});
+    ASSERT_EQ(buffer[1], std::byte{});
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_NoneZeroSize) {
+
+    std::string source = "01234";
+    auto* content = reinterpret_cast<std::byte*>(source.data());
+
+    auto stream = MemoryStream::CreateOverMemory(content, 3);
+    ASSERT_EQ(stream.Size(), 3);
+    ASSERT_EQ(stream.Position(), 0);
     ASSERT_EQ(stream.GetBuffer(), content);
+
+    ASSERT_TRUE(stream.CanWrite());
+    ASSERT_EQ(stream.Write("1234", 4), 3);
+    ASSERT_EQ(source[0], '1');
+    ASSERT_EQ(source[1], '2');
+    ASSERT_EQ(source[2], '3');
+    ASSERT_EQ(source[3], '3');
+    ASSERT_EQ(source[4], '4');
+
+    ASSERT_TRUE(stream.CanRead());
+    stream.Seek(StreamSeekOrigin::Begin, 0);
+    std::array<char, 5> buffer{};
+    auto read_size = stream.Read(5, &buffer[0]);
+    ASSERT_EQ(read_size, 3);
+    ASSERT_EQ(buffer[0], '1');
+    ASSERT_EQ(buffer[1], '2');
+    ASSERT_EQ(buffer[2], '3');
+    ASSERT_EQ(buffer[3], 0);
+    ASSERT_EQ(buffer[4], 0);
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_ReadOnly) {
+
+    std::string memory = "Read";
+    auto stream = MemoryStream::CreateOverMemory(
+        memory.data(),
+        memory.size(),
+        StreamAccessMode::Read);
+
+    ASSERT_TRUE(stream.CanRead());
+    char buffer[4]{};
+    auto read_size = stream.Read(4, buffer);
+    ASSERT_EQ(read_size, 4);
+    ASSERT_EQ(buffer[0], 'R');
+    ASSERT_EQ(buffer[1], 'e');
+    ASSERT_EQ(buffer[2], 'a');
+    ASSERT_EQ(buffer[3], 'd');
+
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1234", 4), COMError);
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_WriteOnly) {
+
+    std::string memory = "Write";
+    auto stream = MemoryStream::CreateOverMemory(
+        memory.data(),
+        memory.size(),
+        StreamAccessMode::Write);
+
+    ASSERT_FALSE(stream.CanRead());
+    std::byte byte{};
+    ASSERT_THROW(stream.Read(1, &byte), COMError);
+
+    ASSERT_TRUE(stream.CanWrite());
+    stream.Write("1234", 4);
+    ASSERT_EQ(memory[0], '1');
+    ASSERT_EQ(memory[1], '2');
+    ASSERT_EQ(memory[2], '3');
+    ASSERT_EQ(memory[3], '4');
+    ASSERT_EQ(memory[4], 'e');
+}
+
+
+TEST(ExternalMemoryStreamTest, CreateOverMemory_Mutable_ReadWrite) {
+
+    std::array<char, 10> memory{};
+    auto stream = MemoryStream::CreateOverMemory(memory.data(), memory.size());
+
+    ASSERT_TRUE(stream.CanRead());
+    ASSERT_TRUE(stream.CanWrite());
+    stream.Write("from", 4);
+
+    stream.Seek(StreamSeekOrigin::Begin, 0);
+    std::array<char, 4> read_content;
+    stream.Read(4, &read_content[0]);
+    ASSERT_EQ(read_content[0], 'f');
+    ASSERT_EQ(read_content[1], 'r');
+    ASSERT_EQ(read_content[2], 'o');
+    ASSERT_EQ(read_content[3], 'm');
+
+    std::string writable{ "WriteToMutableMemory" };
+    stream = MemoryStream::CreateOverMemory(writable.data(), writable.size());
+
+    ASSERT_EQ(stream.Write("WRITE", 5), 5);
+    ASSERT_EQ(stream.Position(), 5);
+    ASSERT_EQ(writable, "WRITEToMutableMemory");
+
+    //Write content that beyond the length of the memory.
+    std::string_view extra = "TOMUTABLEMEMORY-!!";
+    ASSERT_EQ(stream.Write(extra.data(), extra.size()), 15);
+    ASSERT_EQ(stream.Position(), 20);
+    ASSERT_EQ(stream.Size(), 20);
+    ASSERT_EQ(writable, "WRITETOMUTABLEMEMORY");
+
+    //Write more content to the end of the stream.
+    ASSERT_EQ(stream.Write("0", 0), 0);
+    ASSERT_THROW(stream.Write("1", 1), COMError);
+    ASSERT_EQ(stream.Position(), 20);
+    ASSERT_EQ(stream.Size(), 20);
+    ASSERT_EQ(writable, "WRITETOMUTABLEMEMORY");
 }
 
 
 TEST(ExternalMemoryStreamTest, GetPosition) {
 
     std::string memory("StreamTest.GetPosition");
-    auto stream = zaf::MemoryStream::CreateOverMemory(memory.data(), memory.size());
+    auto stream = MemoryStream::CreateOverMemory(memory.data(), memory.size());
     ASSERT_EQ(stream.Position(), 0);
 
     auto buffer = std::make_unique<std::byte[]>(1);
@@ -64,13 +215,13 @@ TEST(ExternalMemoryStreamTest, GetPosition) {
     stream.Read(3, buffer.get());
     ASSERT_EQ(stream.Position(), 4);
 
-    stream.Seek(zaf::SeekOrigin::Begin, 2);
+    stream.Seek(StreamSeekOrigin::Begin, 2);
     ASSERT_EQ(stream.Position(), 2);
 
-    stream.Seek(zaf::SeekOrigin::Current, 3);
+    stream.Seek(StreamSeekOrigin::Current, 3);
     ASSERT_EQ(stream.Position(), 5);
 
-    stream.Seek(zaf::SeekOrigin::End, 0);
+    stream.Seek(StreamSeekOrigin::End, 0);
     ASSERT_EQ(stream.Position(), 22);
 }
 
@@ -79,7 +230,7 @@ TEST(ExternalMemoryStreamTest, Read) {
 
     std::string memory{ "FromMemoryNotOwnFunction" };
 
-    auto stream = zaf::MemoryStream::CreateOverMemory(memory.data(), memory.size());
+    auto stream = MemoryStream::CreateOverMemory(memory.data(), memory.size());
 
     //Test get length
     ASSERT_EQ(stream.Size(), memory.length());
@@ -105,76 +256,39 @@ TEST(ExternalMemoryStreamTest, Read) {
 TEST(ExternalMemoryStreamTest, Seek) {
 
     std::string memory{ "FromMemoryNotOwn_Seek" };
-    auto stream = zaf::MemoryStream::CreateOverMemory(memory.data(), memory.size());
+    auto stream = MemoryStream::CreateOverMemory(memory.data(), memory.size());
 
-    auto new_seek = stream.Seek(zaf::SeekOrigin::Begin, 5);
+    auto new_seek = stream.Seek(StreamSeekOrigin::Begin, 5);
     ASSERT_EQ(new_seek, 5);
     char buffer[10]{};
     auto read_size = stream.Read(4, buffer);
     ASSERT_EQ(read_size, 4);
     ASSERT_EQ(std::memcmp(buffer, "emor", read_size), 0);
 
-    new_seek = stream.Seek(zaf::SeekOrigin::Current, -3);
+    new_seek = stream.Seek(StreamSeekOrigin::Current, -3);
     ASSERT_EQ(new_seek, 6);
     read_size = stream.Read(4, buffer);
     ASSERT_EQ(read_size, 4);
     ASSERT_EQ(std::memcmp(buffer, "mory", read_size), 0);
 
-    new_seek = stream.Seek(zaf::SeekOrigin::End, -9);
+    new_seek = stream.Seek(StreamSeekOrigin::End, -9);
     ASSERT_EQ(new_seek, 12);
     read_size = stream.Read(4, buffer);
     ASSERT_EQ(read_size, 4);
     ASSERT_EQ(std::memcmp(buffer, "tOwn", read_size), 0);
 
     //Seek to end
-    new_seek = stream.Seek(zaf::SeekOrigin::Begin, 100);
+    new_seek = stream.Seek(StreamSeekOrigin::Begin, 100);
     ASSERT_EQ(new_seek, memory.length());
 
-    new_seek = stream.Seek(zaf::SeekOrigin::Current, 100);
+    new_seek = stream.Seek(StreamSeekOrigin::Current, 100);
     ASSERT_EQ(new_seek, memory.length());
 
-    new_seek = stream.Seek(zaf::SeekOrigin::End, 100);
+    new_seek = stream.Seek(StreamSeekOrigin::End, 100);
     ASSERT_EQ(new_seek, memory.length());
 
     //Exception
-    ASSERT_THROW(stream.Seek(zaf::SeekOrigin::Begin, -30), COMError);
-    ASSERT_THROW(stream.Seek(zaf::SeekOrigin::Current, -30), COMError);
-    ASSERT_THROW(stream.Seek(zaf::SeekOrigin::End, -30), COMError);
-}
-
-
-TEST(ExternalMemoryStreamTest, WriteToConstMemory) {
-
-    std::string memory{ "WriteToConstMemory" };
-    auto stream = zaf::MemoryStream::CreateOverMemory(
-        static_cast<const void*>(memory.data()), 
-        memory.size());
-
-    ASSERT_THROW(stream.Write(L"something", 9), COMError);
-    ASSERT_EQ(memory, "WriteToConstMemory");
-}
-
-
-TEST(ExternalMemoryStreamTest, WriteToMutableMemory) {
-
-    std::string memory{ "WriteToMutableMemory" };
-    auto stream = MemoryStream::CreateOverMemory(memory.data(), memory.size());
-
-    ASSERT_EQ(stream.Write("WRITE", 5), 5);
-    ASSERT_EQ(stream.Position(), 5);
-    ASSERT_EQ(memory, "WRITEToMutableMemory");
-
-    //Write content that beyond the length of the memory.
-    std::string_view content = "TOMUTABLEMEMORY-!!";
-    ASSERT_EQ(stream.Write(content.data(), content.size()), 15);
-    ASSERT_EQ(stream.Position(), 20);
-    ASSERT_EQ(stream.Size(), 20);
-    ASSERT_EQ(memory, "WRITETOMUTABLEMEMORY");
-
-    //Write more content to the end of the stream.
-    ASSERT_EQ(stream.Write("0", 0), 0);
-    ASSERT_THROW(stream.Write("1", 1), COMError);
-    ASSERT_EQ(stream.Position(), 20);
-    ASSERT_EQ(stream.Size(), 20);
-    ASSERT_EQ(memory, "WRITETOMUTABLEMEMORY");
+    ASSERT_THROW(stream.Seek(StreamSeekOrigin::Begin, -30), COMError);
+    ASSERT_THROW(stream.Seek(StreamSeekOrigin::Current, -30), COMError);
+    ASSERT_THROW(stream.Seek(StreamSeekOrigin::End, -30), COMError);
 }

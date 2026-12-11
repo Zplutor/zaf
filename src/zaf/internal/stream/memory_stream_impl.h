@@ -2,6 +2,7 @@
 
 #include <zaf/base/non_copyable.h>
 #include <zaf/io/stream/i_memory_stream.h>
+#include <zaf/io/stream/stream.h>
 
 namespace zaf::internal {
 
@@ -52,14 +53,18 @@ public:
     HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer) override;
 
 protected:
-    MemoryStreamImpl() noexcept = default;
+    explicit MemoryStreamImpl(StreamAccessMode access_mode) noexcept;
 
-    virtual bool CanWrite() noexcept = 0;
-    virtual HRESULT GetInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
+    StreamAccessMode AccessMode() const noexcept;
+    bool CanRead() const noexcept;
+    bool CanWrite() const noexcept;
+
+    virtual HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
     virtual HRESULT Resize(std::size_t new_size) noexcept = 0;
     virtual std::unique_ptr<MemoryStreamImpl> Clone() noexcept = 0;
 
 private:
+    const StreamAccessMode access_mode_{};
     ULONG reference_count_{ 1 };
     std::size_t seek_position_{};
 };

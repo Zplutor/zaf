@@ -2,16 +2,15 @@
 #include <Shlwapi.h>
 #include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/error/invalid_operation_error.h>
 
 namespace zaf {
 
-Stream Stream::CreateFromFile(const std::filesystem::path& path) {
+Stream Stream::CreateFromFile(const std::filesystem::path& path, StreamAccessMode access_mode) {
 
     COMPtr<IStream> ptr;
     HRESULT hresult = SHCreateStreamOnFileEx(
         path.c_str(),
-        STGM_READ, 
+        static_cast<DWORD>(access_mode), 
         FILE_ATTRIBUTE_NORMAL, 
         FALSE, 
         nullptr, 
@@ -38,6 +37,29 @@ const COMPtr<IStream>& Stream::Ptr() const noexcept {
 }
 
 
+StreamAccessMode Stream::AccessMode() const {
+
+    STATSTG state{};
+    HRESULT result = Ptr()->Stat(&state, STATFLAG_NONAME);
+    ZAF_THROW_IF_COM_ERROR(result);
+    return static_cast<StreamAccessMode>(state.grfMode);
+}
+
+
+bool Stream::CanRead() const {
+    auto access_mode = AccessMode();
+    return (access_mode == StreamAccessMode::Read) || (access_mode == StreamAccessMode::ReadWrite);
+}
+
+
+bool Stream::CanWrite() const {
+    auto access_mode = AccessMode();
+    return 
+        (access_mode == StreamAccessMode::Write) || 
+        (access_mode == StreamAccessMode::ReadWrite);
+}
+
+
 std::uint64_t Stream::Size() const {
 
     STATSTG state{};
@@ -48,21 +70,11 @@ std::uint64_t Stream::Size() const {
 
 
 std::uint64_t Stream::Position() const {
-    return const_cast<Stream*>(this)->Seek(SeekOrigin::Current, 0);
+    return const_cast<Stream*>(this)->Seek(StreamSeekOrigin::Current, 0);
 }
 
 
-bool Stream::CanWrite() const {
-
-    STATSTG state{};
-    HRESULT result = Ptr()->Stat(&state, STATFLAG_NONAME);
-    ZAF_THROW_IF_COM_ERROR(result);
-
-    return (state.grfMode == STGM_WRITE) || (state.grfMode == STGM_READWRITE);
-}
-
-
-std::uint64_t Stream::Seek(SeekOrigin origin, std::int64_t offset) {
+std::uint64_t Stream::Seek(StreamSeekOrigin origin, std::int64_t offset) {
 
     LARGE_INTEGER move;
     move.QuadPart = offset;

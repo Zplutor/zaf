@@ -2,6 +2,31 @@
 
 namespace zaf::internal {
 
+MemoryStreamImpl::MemoryStreamImpl(StreamAccessMode access_mode) noexcept :
+    access_mode_(access_mode) {
+
+}
+
+
+StreamAccessMode MemoryStreamImpl::AccessMode() const noexcept {
+    return access_mode_;
+}
+
+
+bool MemoryStreamImpl::CanRead() const noexcept {
+    return 
+        (access_mode_ == StreamAccessMode::Read) ||
+        (access_mode_ == StreamAccessMode::ReadWrite);
+}
+
+
+bool MemoryStreamImpl::CanWrite() const noexcept {
+    return
+        (access_mode_ == StreamAccessMode::Write) ||
+        (access_mode_ == StreamAccessMode::ReadWrite);
+}
+
+
 HRESULT STDMETHODCALLTYPE MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
 
     if (!object) {
@@ -46,9 +71,13 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Read(
         return STG_E_INVALIDPOINTER;
     }
 
+    if (!CanRead()) {
+        return STG_E_ACCESSDENIED;
+    }
+
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = GetInfo(&pointer, &size);
+    HRESULT hresult = GetBufferInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -68,17 +97,17 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Read(
 
 HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* written_size) {
 
-    if (!CanWrite()) {
-        return E_NOTIMPL;
-    }
-
     if (!pv) {
         return STG_E_INVALIDPOINTER;
     }
 
+    if (!CanWrite()) {
+        return STG_E_ACCESSDENIED;
+    }
+
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = GetInfo(&pointer, &size);
+    HRESULT hresult = GetBufferInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -95,7 +124,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Write(const void* pv, ULONG cb, ULON
             }
         }
         else {
-            hresult = GetInfo(&pointer, nullptr);
+            hresult = GetBufferInfo(&pointer, nullptr);
             if (FAILED(hresult)) {
                 return hresult;
             }
@@ -118,7 +147,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Seek(
     ULARGE_INTEGER* new_position) {
 
     std::size_t size{};
-    HRESULT hresult = GetInfo(nullptr, &size);
+    HRESULT hresult = GetBufferInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -181,7 +210,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::CopyTo(
 
     std::byte* read_pointer{};
     std::size_t read_size{};
-    HRESULT hresult = GetInfo(&read_pointer, &read_size);
+    HRESULT hresult = GetBufferInfo(&read_pointer, &read_size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -241,7 +270,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFl
     }
 
     std::size_t size{};
-    HRESULT hresult = GetInfo(nullptr, &size);
+    HRESULT hresult = GetBufferInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -255,7 +284,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFl
     state->ctime.dwHighDateTime = 0;
     state->atime.dwLowDateTime = 0;
     state->atime.dwHighDateTime = 0;
-    state->grfMode = CanWrite() ? STGM_READWRITE : STGM_READ;
+    state->grfMode = static_cast<DWORD>(access_mode_);
     state->grfLocksSupported = 0;
     state->clsid = CLSID_NULL;
     state->grfStateBits = 0;
@@ -288,7 +317,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer) {
     }
 
     std::byte* pointer{};
-    HRESULT hresult = GetInfo(&pointer, nullptr);
+    HRESULT hresult = GetBufferInfo(&pointer, nullptr);
     if (FAILED(hresult)) {
         return hresult;
     }

@@ -25,15 +25,57 @@ TEST(GlobalMemStreamTest, CreateFromGlobalMem_Destruction) {
 }
 
 
-TEST(GlobalMemStreamTest, CreateFromGlobalMem) {
+TEST(GlobalMemStreamTest, CreateFromGlobalMem_ReadOnly) {
+
+    auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
+    auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem), StreamAccessMode::Read);
+
+    ASSERT_TRUE(stream.CanRead());
+    wchar_t buffer[4]{};
+    auto read_size = stream.Read(4 * sizeof(wchar_t), buffer);
+    ASSERT_EQ(read_size, 4 * sizeof(wchar_t));
+    ASSERT_EQ(buffer[0], L'R');
+    ASSERT_EQ(buffer[1], L'e');
+    ASSERT_EQ(buffer[2], L'a');
+    ASSERT_EQ(buffer[3], L'd');
+
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1234", 4), COMError);
+}
+
+
+TEST(GlobalMemStreamTest, CreateFromGlobalMem_WriteOnly) {
+
+    auto mem = GlobalMem::FromString(L"Write", GlobalMemFlags::Fixed);
+    auto handle = mem.Handle();
+    auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem), StreamAccessMode::Write);
+
+    ASSERT_FALSE(stream.CanRead());
+    std::byte byte{};
+    ASSERT_THROW(stream.Read(1, &byte), COMError);
+
+    ASSERT_TRUE(stream.CanWrite());
+    stream.Write(L"1234", 4 * sizeof(wchar_t));
+    auto pointer = reinterpret_cast<const wchar_t*>(GlobalLock(handle));
+    ASSERT_EQ(pointer[0], L'1');
+    ASSERT_EQ(pointer[1], L'2');
+    ASSERT_EQ(pointer[2], L'3');
+    ASSERT_EQ(pointer[3], L'4');
+    ASSERT_EQ(pointer[4], L'e');
+    GlobalUnlock(handle);
+}
+
+
+TEST(GlobalMemStreamTest, CreateFromGlobalMem_ReadWrite) {
 
     auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Fixed);
     auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem));
 
+    ASSERT_TRUE(stream.CanRead());
     ASSERT_TRUE(stream.CanWrite());
     stream.Write("from", 4);
 
-    stream.Seek(SeekOrigin::Begin, 0);
+    stream.Seek(StreamSeekOrigin::Begin, 0);
     std::array<char, 4> content;
     stream.Read(4, &content[0]);
     ASSERT_EQ(content[0], 'f');
@@ -61,20 +103,22 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_Destruction) {
 }
 
 
-TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const) {
+TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_ReadOnly) {
 
-    const auto mem = GlobalMem::FromString(L"tees", GlobalMemFlags::Fixed);
+    const auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
     auto stream = MemoryStream::CreateOverGlobalMem(mem);
-    ASSERT_FALSE(stream.CanWrite());
 
+    ASSERT_TRUE(stream.CanRead());
     wchar_t buffer[4]{};
     auto read_size = stream.Read(4 * sizeof(wchar_t), buffer);
     ASSERT_EQ(read_size, 4 * sizeof(wchar_t));
-
-    ASSERT_EQ(buffer[0], L't');
+    ASSERT_EQ(buffer[0], L'R');
     ASSERT_EQ(buffer[1], L'e');
-    ASSERT_EQ(buffer[2], L'e');
-    ASSERT_EQ(buffer[3], L's');
+    ASSERT_EQ(buffer[2], L'a');
+    ASSERT_EQ(buffer[3], L'd');
+
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1234", 4), COMError);
 }
 
 
@@ -96,16 +140,60 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_Destruction) {
 }
 
 
-TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable) {
+TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadOnly) {
+
+    auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
+    auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::Read);
+
+    ASSERT_TRUE(stream.CanRead());
+    wchar_t buffer[4]{};
+    auto read_size = stream.Read(4 * sizeof(wchar_t), buffer);
+    ASSERT_EQ(read_size, 4 * sizeof(wchar_t));
+    ASSERT_EQ(buffer[0], L'R');
+    ASSERT_EQ(buffer[1], L'e');
+    ASSERT_EQ(buffer[2], L'a');
+    ASSERT_EQ(buffer[3], L'd');
+
+    ASSERT_FALSE(stream.CanWrite());
+    ASSERT_THROW(stream.Write("1234", 4), COMError);
+}
+
+
+TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_WriteOnly) {
+
+    auto mem = GlobalMem::FromString(L"Write", GlobalMemFlags::Fixed);
+    auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::Write);
+
+    ASSERT_FALSE(stream.CanRead());
+    std::byte byte{};
+    ASSERT_THROW(stream.Read(1, &byte), COMError);
+
+    ASSERT_TRUE(stream.CanWrite());
+    stream.Write(L"1234", 4 * sizeof(wchar_t));
+    auto mem_lock = mem.Lock();
+    auto pointer = reinterpret_cast<const wchar_t*>(mem_lock.Pointer());
+    ASSERT_EQ(pointer[0], L'1');
+    ASSERT_EQ(pointer[1], L'2');
+    ASSERT_EQ(pointer[2], L'3');
+    ASSERT_EQ(pointer[3], L'4');
+    ASSERT_EQ(pointer[4], L'e');
+}
+
+
+TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadWrite) {
 
     auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Fixed);
-    auto stream = MemoryStream::CreateOverGlobalMem(mem);
-    ASSERT_TRUE(stream.CanWrite());
-    stream.Write("112", 3);
+    auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::ReadWrite);
 
-    auto mem_lock = mem.Lock();
-    auto pointer = reinterpret_cast<const char*>(mem_lock.Pointer());
-    ASSERT_EQ(pointer[0], '1');
-    ASSERT_EQ(pointer[1], '1');
-    ASSERT_EQ(pointer[2], '2');
+    ASSERT_TRUE(stream.CanRead());
+    ASSERT_TRUE(stream.CanWrite());
+    stream.Write("from", 4);
+
+    stream.Seek(StreamSeekOrigin::Begin, 0);
+    std::array<char, 4> content;
+    stream.Read(4, &content[0]);
+    ASSERT_EQ(content[0], 'f');
+    ASSERT_EQ(content[1], 'r');
+    ASSERT_EQ(content[2], 'o');
+    ASSERT_EQ(content[3], 'm');
 }

@@ -1,30 +1,31 @@
 #pragma once
 
 #include <zaf/base/byte_array.h>
+#include <zaf/io/stream/stream.h>
 #include <zaf/internal/stream/memory_stream_impl.h>
 
 namespace zaf::internal {
 
 class ByteArrayStream : public MemoryStreamImpl {
 public:
-    ByteArrayStream() noexcept {
+    explicit ByteArrayStream(StreamAccessMode access_mode) noexcept : 
+        MemoryStreamImpl(access_mode) {
 
     }
 
-    ByteArrayStream(const void* data, std::size_t size) : 
+    ByteArrayStream(const void* data, std::size_t size, StreamAccessMode access_mode) : 
+        MemoryStreamImpl(access_mode),
         byte_array_(ByteArray::FromMemory(data, size)) {
 
     }
 
-    explicit ByteArrayStream(std::size_t initial_size) {
+    explicit ByteArrayStream(std::size_t initial_size, StreamAccessMode access_mode) : 
+        MemoryStreamImpl(access_mode) {
+
         byte_array_.Resize(initial_size);
     }
 
-    bool CanWrite() noexcept override {
-        return true;
-    }
-
-    HRESULT GetInfo(std::byte** pointer, std::size_t* size) noexcept override {
+    HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
 
         if (pointer) {
             *pointer = byte_array_.Data();
@@ -49,7 +50,10 @@ public:
 
     std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
         try {
-            return std::unique_ptr<ByteArrayStream>(new ByteArrayStream{ byte_array_ });
+            return std::unique_ptr<ByteArrayStream>(new ByteArrayStream{ 
+                byte_array_, 
+                AccessMode() 
+            });
         }
         catch (...) {
             return nullptr;
@@ -57,7 +61,9 @@ public:
     }
 
 private:
-    explicit ByteArrayStream(ByteArray byte_array) noexcept : byte_array_(std::move(byte_array)) {
+    ByteArrayStream(ByteArray byte_array, StreamAccessMode access_mode) noexcept :
+        MemoryStreamImpl(access_mode),
+        byte_array_(std::move(byte_array)) {
 
     }
 

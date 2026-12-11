@@ -3,15 +3,16 @@
 #include <optional>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
+#include <zaf/io/stream/stream.h>
 #include <zaf/internal/stream/memory_stream_impl.h>
 
 namespace zaf::internal {
 
 class GlobalMemStream : public MemoryStreamImpl {
 public:
-    GlobalMemStream(HGLOBAL handle, bool can_write, bool is_adopted) :
+    GlobalMemStream(HGLOBAL handle, StreamAccessMode access_mode, bool is_adopted) :
+        MemoryStreamImpl(access_mode),
         global_mem_(handle),
-        can_write_(can_write),
         is_adopted_(is_adopted) {
 
         ZAF_EXPECT(global_mem_);
@@ -23,11 +24,7 @@ public:
         }
     }
 
-    bool CanWrite() noexcept override {
-        return can_write_;
-    }
-
-    HRESULT GetInfo(std::byte** pointer, std::size_t* size) noexcept override {
+    HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
 
         try {
             if (!lock_) {
@@ -50,7 +47,7 @@ public:
 
     HRESULT Resize(std::size_t new_size) noexcept override {
 
-        if (!can_write_) {
+        if (!CanWrite()) {
             return E_NOTIMPL;
         }
 
@@ -81,10 +78,10 @@ public:
                 auto original_lock = global_mem_.Lock();
                 std::memcpy(cloned_lock.Pointer(), original_lock.Pointer(), mem_size);
 
-                return std::make_unique<GlobalMemStream>(cloned_mem.Detach(), can_write_, true);
+                return std::make_unique<GlobalMemStream>(cloned_mem.Detach(), AccessMode(), true);
             }
             else {
-                return std::make_unique<GlobalMemStream>(global_mem_.Handle(), can_write_, false);
+                return std::make_unique<GlobalMemStream>(global_mem_.Handle(), AccessMode(), false);
             }
         }
         catch (...) {
@@ -95,7 +92,6 @@ public:
 private:
     GlobalMem global_mem_;
     std::optional<GlobalMemLock<LPVOID>> lock_;
-    const bool can_write_{};
     const bool is_adopted_{};
 };
 

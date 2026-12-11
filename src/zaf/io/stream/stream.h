@@ -2,7 +2,7 @@
 
 /**
 @file
-    Defines the `zaf::Stream` wrapper class.
+    Defines the `zaf::Stream` wrapper class and related facilities.
 */
 
 #include <Objidl.h>
@@ -16,9 +16,31 @@ namespace zaf {
 class GlobalMem;
 
 /**
+The access mode of a stream.
+*/
+enum class StreamAccessMode {
+
+    /**
+    The stream is read-only.
+    */
+    Read = STGM_READ,
+
+    /**
+    The stream is write-only.
+    */
+    Write = STGM_WRITE,
+
+    /**
+    The stream is readable and writable.
+    */
+    ReadWrite = STGM_READWRITE,
+};
+
+
+/**
 The origin from which the offset is applied when seeking within a stream.
 */
-enum class SeekOrigin {
+enum class StreamSeekOrigin {
 
     /**
     Seeks relative to the beginning of the stream.
@@ -43,18 +65,23 @@ A wrapper class over the `IStream` interface.
 class Stream {
 public:
     /**
-    Creates a read-only stream from the specified file.
+    Creates a stream from the specified file.
 
     @param path
         The file path from which the stream is created.
 
+    @param access_mode
+        The access mode of the stream.
+
     @return
-        A new stream reads from the specified file.
+        A new stream that uses the specified file as its backing storage.
 
     @throw zaf::COMError
         Thrown if fail to create the stream.
     */
-    static Stream CreateFromFile(const std::filesystem::path& path);
+    static Stream CreateFromFile(
+        const std::filesystem::path& path,
+        StreamAccessMode access_mode = StreamAccessMode::Read);
 
     /**
     Creates an instance from the specified COM pointer.
@@ -79,6 +106,47 @@ public:
     const COMPtr<IStream>& Ptr() const noexcept;
 
     /**
+    Gets the access mode of the stream.
+
+    @return
+        The access mode of the stream.
+
+    @throw zaf::COMError
+        Thrown if the operation fails.
+    */
+    StreamAccessMode AccessMode() const;
+
+    /**
+    Indicates whether the stream is readable.
+
+    @return
+        True if the stream is readable; otherwise false.
+
+    @throw zaf::COMError
+        Thrown if the operation fails.
+
+    @details
+        This method is equivalent to checking whether the access mode of the stream is `Read` or 
+        `ReadWrite`.
+    */
+    bool CanRead() const;
+
+    /**
+    Indicates whether the stream is writable.
+
+    @return
+        True if the stream is writable; otherwise false.
+
+    @throw zaf::COMError
+        Thrown if the operation fails.
+
+    @details
+        This methods is equivalent to checking whether the access mode of the stream is `Write` or
+        `ReadWrite`.
+    */
+    bool CanWrite() const;
+
+    /**
     Gets the size of the stream.
 
     @return
@@ -101,17 +169,6 @@ public:
     std::uint64_t Position() const;
 
     /**
-    Indicates whether the stream is writable.
-
-    @return
-        True if the stream is writable; otherwise false.
-
-    @throw zaf::COMError
-        Thrown if the operation fails.
-    */
-    bool CanWrite() const;
-
-    /**
     Changes the read write position of the stream.
 
     @param origin
@@ -127,7 +184,7 @@ public:
     @throw zaf::COMError
         Thrown if fails to change the position.
     */
-    std::uint64_t Seek(SeekOrigin origin, std::int64_t offset);
+    std::uint64_t Seek(StreamSeekOrigin origin, std::int64_t offset);
 
     /**
     Reads content at the current position from the stream.

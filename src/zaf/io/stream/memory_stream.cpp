@@ -7,39 +7,61 @@
 namespace zaf {
 
 MemoryStream MemoryStream::Create(std::size_t initial_size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(initial_size));
+    auto ptr = MakeCOMPtr<internal::ByteArrayStream>(initial_size, StreamAccessMode::ReadWrite);
+    return MemoryStream::FromPtr(std::move(ptr));
 }
 
 
-MemoryStream MemoryStream::CreateFromMemory(const void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size));
+MemoryStream MemoryStream::CreateFromMemory(
+    const void* data,
+    std::size_t size,
+    StreamAccessMode access_mode) {
+
+    return MemoryStream::FromPtr(MakeCOMPtr<internal::ByteArrayStream>(data, size, access_mode));
 }
 
 
 MemoryStream MemoryStream::CreateOverMemory(const void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, false));
+    auto ptr = MakeCOMPtr<internal::ExternalMemoryStream>(data, size, StreamAccessMode::Read);
+    return MemoryStream::FromPtr(std::move(ptr));
 }
 
 
-MemoryStream MemoryStream::CreateOverMemory(void* data, std::size_t size) {
-    return MemoryStream::FromPtr(MakeCOMPtr<internal::ExternalMemoryStream>(data, size, true));
+MemoryStream MemoryStream::CreateOverMemory(
+    void* data, 
+    std::size_t size, 
+    StreamAccessMode access_mode) {
+
+    auto ptr = MakeCOMPtr<internal::ExternalMemoryStream>(data, size, access_mode);
+    return MemoryStream::FromPtr(std::move(ptr));
 }
 
 
-MemoryStream MemoryStream::CreateFromGlobalMem(GlobalMem&& global_mem) {
-    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Detach(), true, true);
+MemoryStream MemoryStream::CreateFromGlobalMem(
+    GlobalMem&& global_mem,
+    StreamAccessMode access_mode) {
+
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Detach(), access_mode, true);
     return MemoryStream::FromPtr(std::move(ptr));
 }
 
 
 MemoryStream MemoryStream::CreateOverGlobalMem(const GlobalMem& global_mem) {
-    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Handle(), false, false);
+
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(
+        global_mem.Handle(), 
+        StreamAccessMode::Read, 
+        false);
+
     return MemoryStream::FromPtr(std::move(ptr));
 }
 
 
-MemoryStream MemoryStream::CreateOverGlobalMem(GlobalMem& global_mem) {
-    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Handle(), true, false);
+MemoryStream MemoryStream::CreateOverGlobalMem(
+    GlobalMem& global_mem,
+    StreamAccessMode access_mode) {
+
+    auto ptr = MakeCOMPtr<internal::GlobalMemStream>(global_mem.Handle(), access_mode, false);
     return MemoryStream::FromPtr(std::move(ptr));
 }
 
