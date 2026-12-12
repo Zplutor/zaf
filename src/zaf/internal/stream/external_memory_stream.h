@@ -33,12 +33,16 @@ public:
         return E_NOTIMPL;
     }
 
-    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
         try {
-            return std::make_unique<ExternalMemoryStream>(memory_, size_, AccessMode());
+            new_stream.reset(new ExternalMemoryStream{ memory_, size_, AccessMode() });
+            return S_OK;
+        }
+        catch (const std::bad_alloc&) {
+            return STG_E_INSUFFICIENTMEMORY;
         }
         catch (...) {
-            return nullptr;
+            return E_UNEXPECTED;
         }
     }
 

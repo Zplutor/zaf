@@ -3,6 +3,7 @@
 #include <optional>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
+#include <zaf/base/windows/win32_error.h>
 #include <zaf/io/stream/stream.h>
 #include <zaf/internal/stream/memory_stream_impl.h>
 
@@ -63,7 +64,7 @@ public:
         }
     }
 
-    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
         try {
             if (lock_) {
                 lock_.reset();
@@ -78,14 +79,21 @@ public:
                 auto original_lock = global_mem_.Lock();
                 std::memcpy(cloned_lock.Pointer(), original_lock.Pointer(), mem_size);
 
-                return std::make_unique<GlobalMemStream>(cloned_mem.Detach(), AccessMode(), true);
+                new_stream.reset(new GlobalMemStream{ cloned_mem.Detach(), AccessMode(), true });
             }
             else {
-                return std::make_unique<GlobalMemStream>(global_mem_.Handle(), AccessMode(), false);
+                new_stream.reset(new GlobalMemStream{ global_mem_.Handle(), AccessMode(), false });
             }
+            return S_OK;
+        }
+        catch (const std::bad_alloc&) {
+            return STG_E_INSUFFICIENTMEMORY;
+        }
+        catch (const Win32Error& error) {
+            return HRESULT_FROM_WIN32(static_cast<DWORD>(error.code().value()));
         }
         catch (...) {
-            return nullptr;
+            return E_UNEXPECTED;
         }
     }
 

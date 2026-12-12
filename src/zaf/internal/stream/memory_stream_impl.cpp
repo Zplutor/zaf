@@ -195,7 +195,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::CopyTo(
     ULARGE_INTEGER* actual_write_size) {
     
     if (!other_stream) {
-        return E_INVALIDARG;
+        return STG_E_INVALIDPOINTER;
     }
 
     if (static_cast<IStream*>(this) == other_stream) {
@@ -266,7 +266,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::UnlockRegion(
 HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
 
     if (!state) {
-        return E_INVALIDARG;
+        return STG_E_INVALIDPOINTER;
     }
 
     std::size_t size{};
@@ -296,12 +296,13 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFl
 HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
 
     if (!new_stream) {
-        return E_INVALIDARG;
+        return STG_E_INVALIDPOINTER;
     }
 
-    auto cloned = Clone();
-    if (!cloned) {
-        return E_OUTOFMEMORY;
+    std::unique_ptr<MemoryStreamImpl> cloned;
+    HRESULT hresult = Clone(cloned);
+    if (FAILED(hresult)) {
+        return hresult;
     }
 
     cloned->seek_position_ = seek_position_;
@@ -313,7 +314,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
 HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer) {
 
     if (!buffer) {
-        return E_INVALIDARG;
+        return STG_E_INVALIDPOINTER;
     }
 
     std::byte* pointer{};

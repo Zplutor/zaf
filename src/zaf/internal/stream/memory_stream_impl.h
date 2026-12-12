@@ -61,7 +61,7 @@ protected:
 
     virtual HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
     virtual HRESULT Resize(std::size_t new_size) noexcept = 0;
-    virtual std::unique_ptr<MemoryStreamImpl> Clone() noexcept = 0;
+    virtual HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept = 0;
 
 private:
     const StreamAccessMode access_mode_{};

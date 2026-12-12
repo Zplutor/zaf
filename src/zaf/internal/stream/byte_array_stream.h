@@ -48,15 +48,16 @@ public:
         }
     }
 
-    std::unique_ptr<MemoryStreamImpl> Clone() noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
         try {
-            return std::unique_ptr<ByteArrayStream>(new ByteArrayStream{ 
-                byte_array_, 
-                AccessMode() 
-            });
+            new_stream.reset(new ByteArrayStream{ byte_array_, AccessMode() });
+            return S_OK;
+        }
+        catch (const std::bad_alloc&) {
+            return STG_E_INSUFFICIENTMEMORY;
         }
         catch (...) {
-            return nullptr;
+            return E_UNEXPECTED;
         }
     }
 
