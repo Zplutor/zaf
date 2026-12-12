@@ -6,9 +6,9 @@
 
 namespace zaf::internal {
 
-class MemoryStreamImpl : public IMemoryStream, NonCopyableNonMovable {
+class MemoryStreamBase : public IMemoryStream, NonCopyableNonMovable {
 public:
-    virtual ~MemoryStreamImpl() = default;
+    virtual ~MemoryStreamBase() = default;
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** object) override;
     ULONG STDMETHODCALLTYPE AddRef() override;
@@ -53,7 +53,7 @@ public:
     HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer) override;
 
 protected:
-    explicit MemoryStreamImpl(StreamAccessMode access_mode) noexcept;
+    explicit MemoryStreamBase(StreamAccessMode access_mode) noexcept;
 
     StreamAccessMode AccessMode() const noexcept;
     bool CanRead() const noexcept;
@@ -61,7 +61,7 @@ protected:
 
     virtual HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
     virtual HRESULT Resize(std::size_t new_size) noexcept = 0;
-    virtual HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept = 0;
+    virtual HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept = 0;
 
 private:
     const StreamAccessMode access_mode_{};

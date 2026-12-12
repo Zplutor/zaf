@@ -2,25 +2,25 @@
 
 #include <zaf/base/byte_array.h>
 #include <zaf/io/stream/stream.h>
-#include <zaf/internal/stream/memory_stream_impl.h>
+#include <zaf/internal/stream/memory_stream_base.h>
 
 namespace zaf::internal {
 
-class ByteArrayStream : public MemoryStreamImpl {
+class ByteArrayStream : public MemoryStreamBase {
 public:
     explicit ByteArrayStream(StreamAccessMode access_mode) noexcept : 
-        MemoryStreamImpl(access_mode) {
+        MemoryStreamBase(access_mode) {
 
     }
 
     ByteArrayStream(const void* data, std::size_t size, StreamAccessMode access_mode) : 
-        MemoryStreamImpl(access_mode),
+        MemoryStreamBase(access_mode),
         byte_array_(ByteArray::FromMemory(data, size)) {
 
     }
 
     explicit ByteArrayStream(std::size_t initial_size, StreamAccessMode access_mode) : 
-        MemoryStreamImpl(access_mode) {
+        MemoryStreamBase(access_mode) {
 
         byte_array_.Resize(initial_size);
     }
@@ -48,7 +48,7 @@ public:
         }
     }
 
-    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept override {
         try {
             new_stream.reset(new ByteArrayStream{ byte_array_, AccessMode() });
             return S_OK;
@@ -63,7 +63,7 @@ public:
 
 private:
     ByteArrayStream(ByteArray byte_array, StreamAccessMode access_mode) noexcept :
-        MemoryStreamImpl(access_mode),
+        MemoryStreamBase(access_mode),
         byte_array_(std::move(byte_array)) {
 
     }

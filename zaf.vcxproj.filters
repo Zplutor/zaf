@@ -973,7 +973,7 @@
     <ClCompile Include="src\zaf\xml\xml_reader.cpp">
       <Filter>zaf\xml</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\memory_stream_impl.cpp">
+    <ClCompile Include="src\zaf\internal\stream\memory_stream_base.cpp">
       <Filter>zaf\internal\stream</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\io\stream\memory_stream.cpp">
@@ -2572,7 +2572,7 @@
     <ClInclude Include="src\zaf\io\stream\memory_stream.h">
       <Filter>zaf\io\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\memory_stream_impl.h">
+    <ClInclude Include="src\zaf\internal\stream\memory_stream_base.h">
       <Filter>zaf\internal\stream</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\internal\stream\external_memory_stream.h">

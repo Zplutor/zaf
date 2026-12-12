@@ -5,14 +5,14 @@
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/io/stream/stream.h>
-#include <zaf/internal/stream/memory_stream_impl.h>
+#include <zaf/internal/stream/memory_stream_base.h>
 
 namespace zaf::internal {
 
-class GlobalMemStream : public MemoryStreamImpl {
+class GlobalMemStream : public MemoryStreamBase {
 public:
     GlobalMemStream(HGLOBAL handle, StreamAccessMode access_mode, bool is_adopted) :
-        MemoryStreamImpl(access_mode),
+        MemoryStreamBase(access_mode),
         global_mem_(handle),
         is_adopted_(is_adopted) {
 
@@ -64,7 +64,7 @@ public:
         }
     }
 
-    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept override {
         try {
             if (lock_) {
                 lock_.reset();

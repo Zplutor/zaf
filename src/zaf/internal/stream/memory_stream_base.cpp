@@ -1,33 +1,33 @@
-#include <zaf/internal/stream/memory_stream_impl.h>
+#include <zaf/internal/stream/memory_stream_base.h>
 
 namespace zaf::internal {
 
-MemoryStreamImpl::MemoryStreamImpl(StreamAccessMode access_mode) noexcept :
+MemoryStreamBase::MemoryStreamBase(StreamAccessMode access_mode) noexcept :
     access_mode_(access_mode) {
 
 }
 
 
-StreamAccessMode MemoryStreamImpl::AccessMode() const noexcept {
+StreamAccessMode MemoryStreamBase::AccessMode() const noexcept {
     return access_mode_;
 }
 
 
-bool MemoryStreamImpl::CanRead() const noexcept {
+bool MemoryStreamBase::CanRead() const noexcept {
     return 
         (access_mode_ == StreamAccessMode::Read) ||
         (access_mode_ == StreamAccessMode::ReadWrite);
 }
 
 
-bool MemoryStreamImpl::CanWrite() const noexcept {
+bool MemoryStreamBase::CanWrite() const noexcept {
     return
         (access_mode_ == StreamAccessMode::Write) ||
         (access_mode_ == StreamAccessMode::ReadWrite);
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::QueryInterface(REFIID iid, void** object) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::QueryInterface(REFIID iid, void** object) {
 
     if (!object) {
         return E_INVALIDARG;
@@ -48,12 +48,12 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::QueryInterface(REFIID iid, void** ob
 }
 
 
-ULONG STDMETHODCALLTYPE MemoryStreamImpl::AddRef() {
+ULONG STDMETHODCALLTYPE MemoryStreamBase::AddRef() {
     return InterlockedIncrement(&reference_count_);
 }
 
 
-ULONG STDMETHODCALLTYPE MemoryStreamImpl::Release() {
+ULONG STDMETHODCALLTYPE MemoryStreamBase::Release() {
     LONG new_reference_count = InterlockedDecrement(&reference_count_);
     if (new_reference_count == 0) {
         delete this;
@@ -62,7 +62,7 @@ ULONG STDMETHODCALLTYPE MemoryStreamImpl::Release() {
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Read(
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Read(
     void* buffer,
     ULONG expected_read_size,
     ULONG* actual_read_size) {
@@ -95,7 +95,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Read(
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Write(const void* pv, ULONG cb, ULONG* written_size) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Write(const void* pv, ULONG cb, ULONG* written_size) {
 
     if (!pv) {
         return STG_E_INVALIDPOINTER;
@@ -141,7 +141,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Write(const void* pv, ULONG cb, ULON
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Seek(
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Seek(
     LARGE_INTEGER offset, 
     DWORD origin, 
     ULARGE_INTEGER* new_position) {
@@ -183,12 +183,12 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Seek(
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::SetSize(ULARGE_INTEGER libNewSize) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::SetSize(ULARGE_INTEGER libNewSize) {
     return Resize(libNewSize.QuadPart);
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::CopyTo(
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::CopyTo(
     IStream* other_stream,
     ULARGE_INTEGER size, 
     ULARGE_INTEGER* actual_read_size,
@@ -235,17 +235,17 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::CopyTo(
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Commit(DWORD grfCommitFlags) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Commit(DWORD grfCommitFlags) {
     return S_OK;
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Revert(void) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Revert(void) {
     return S_OK;
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::LockRegion(
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::LockRegion(
     ULARGE_INTEGER libOffset,
     ULARGE_INTEGER cb, 
     DWORD dwLockType) {
@@ -254,7 +254,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::LockRegion(
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::UnlockRegion(
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::UnlockRegion(
     ULARGE_INTEGER libOffset, 
     ULARGE_INTEGER cb,
     DWORD dwLockType) {
@@ -263,7 +263,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::UnlockRegion(
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFlag) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Stat(STATSTG* state, DWORD grfStatFlag) {
 
     if (!state) {
         return STG_E_INVALIDPOINTER;
@@ -293,13 +293,13 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Stat(STATSTG* state, DWORD grfStatFl
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::Clone(IStream** new_stream) {
 
     if (!new_stream) {
         return STG_E_INVALIDPOINTER;
     }
 
-    std::unique_ptr<MemoryStreamImpl> cloned;
+    std::unique_ptr<MemoryStreamBase> cloned;
     HRESULT hresult = Clone(cloned);
     if (FAILED(hresult)) {
         return hresult;
@@ -311,7 +311,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamImpl::Clone(IStream** new_stream) {
 }
 
 
-HRESULT STDMETHODCALLTYPE MemoryStreamImpl::GetBuffer(LPCVOID* buffer) {
+HRESULT STDMETHODCALLTYPE MemoryStreamBase::GetBuffer(LPCVOID* buffer) {
 
     if (!buffer) {
         return STG_E_INVALIDPOINTER;

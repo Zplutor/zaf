@@ -2,14 +2,14 @@
 
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/io/stream/stream.h>
-#include <zaf/internal/stream/memory_stream_impl.h>
+#include <zaf/internal/stream/memory_stream_base.h>
 
 namespace zaf::internal {
 
-class ExternalMemoryStream : public MemoryStreamImpl {
+class ExternalMemoryStream : public MemoryStreamBase {
 public:
     ExternalMemoryStream(const void* memory, std::size_t size, StreamAccessMode access_mode) :
-        MemoryStreamImpl(access_mode),
+        MemoryStreamBase(access_mode),
         memory_(reinterpret_cast<std::byte*>(const_cast<void*>(memory))),
         size_(size) {
 
@@ -33,7 +33,7 @@ public:
         return E_NOTIMPL;
     }
 
-    HRESULT Clone(std::unique_ptr<MemoryStreamImpl>& new_stream) noexcept override {
+    HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept override {
         try {
             new_stream.reset(new ExternalMemoryStream{ memory_, size_, AccessMode() });
             return S_OK;

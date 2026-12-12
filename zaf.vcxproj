@@ -325,7 +325,7 @@
     <ClCompile Include="src\zaf\internal\property_grid\property_data.cpp" />
     <ClCompile Include="src\zaf\internal\property_grid\property_grid_data_manager.cpp" />
     <ClCompile Include="src\zaf\internal\property_grid\split_distance_manager.cpp" />
-    <ClCompile Include="src\zaf\internal\stream\memory_stream_impl.cpp" />
+    <ClCompile Include="src\zaf\internal\stream\memory_stream_base.cpp" />
     <ClCompile Include="src\zaf\internal\system_message_window.cpp" />
     <ClCompile Include="src\zaf\internal\tab_stop_utility.cpp" />
     <ClCompile Include="src\zaf\internal\tree\tree_core.cpp" />
@@ -873,7 +873,7 @@
     <ClInclude Include="src\zaf\internal\property_grid\property_grid_data_manager.h" />
     <ClInclude Include="src\zaf\internal\property_grid\split_distance_manager.h" />
     <ClInclude Include="src\zaf\internal\stream\byte_array_stream.h" />
-    <ClInclude Include="src\zaf\internal\stream\memory_stream_impl.h" />
+    <ClInclude Include="src\zaf\internal\stream\memory_stream_base.h" />
     <ClInclude Include="src\zaf\internal\stream\external_memory_stream.h" />
     <ClInclude Include="src\zaf\internal\stream\global_mem_stream.h" />
     <ClInclude Include="src\zaf\internal\system_message_window.h" />
