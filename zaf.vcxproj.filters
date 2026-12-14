@@ -973,6 +973,12 @@
     <ClCompile Include="src\zaf\xml\xml_reader.cpp">
       <Filter>zaf\xml</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\internal\stream\byte_array_stream.cpp">
+      <Filter>zaf\internal\stream</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\internal\stream\byte_array_view_stream.cpp">
+      <Filter>zaf\internal\stream</Filter>
+    </ClCompile>
     <ClCompile Include="src\zaf\internal\stream\memory_stream_base.cpp">
       <Filter>zaf\internal\stream</Filter>
     </ClCompile>
@@ -3336,6 +3342,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\com_library.h">
       <Filter>zaf\base\windows\com</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\internal\stream\byte_array_view_stream.h">
+      <Filter>zaf\internal\stream</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

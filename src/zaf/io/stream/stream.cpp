@@ -110,4 +110,14 @@ std::size_t Stream::Write(const void* data, std::size_t size) {
     return written_size;
 }
 
+
+Stream Stream::CloneAsView() const {
+
+    COMPtr<IStream> new_stream;
+    HRESULT hresult = Ptr()->Clone(new_stream.Reset());
+    ZAF_THROW_IF_COM_ERROR(hresult);
+
+    return Stream::FromPtr(std::move(new_stream));
+}
+
 }

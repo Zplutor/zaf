@@ -16,7 +16,7 @@ public:
         ZAF_EXPECT(memory);
     }
 
-    HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
+    HRESULT GetUnderlyingBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
 
         if (pointer) {
             *pointer = memory_;
@@ -29,13 +29,13 @@ public:
         return S_OK;
     }
 
-    HRESULT Resize(std::size_t new_size) noexcept override {
+    HRESULT ResizeUnderlyingBuffer(std::size_t new_size) noexcept override {
         return E_NOTIMPL;
     }
 
-    HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept override {
+    HRESULT CreateViewStream(std::unique_ptr<MemoryStreamBase>& view_stream) noexcept override {
         try {
-            new_stream.reset(new ExternalMemoryStream{ memory_, size_, AccessMode() });
+            view_stream.reset(new ExternalMemoryStream{ memory_, size_, AccessMode() });
             return S_OK;
         }
         catch (const std::bad_alloc&) {

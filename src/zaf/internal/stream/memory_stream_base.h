@@ -52,16 +52,17 @@ public:
 
     HRESULT STDMETHODCALLTYPE GetBuffer(LPCVOID* buffer) override;
 
+    StreamAccessMode AccessMode() const noexcept;
+
 protected:
     explicit MemoryStreamBase(StreamAccessMode access_mode) noexcept;
 
-    StreamAccessMode AccessMode() const noexcept;
     bool CanRead() const noexcept;
     bool CanWrite() const noexcept;
 
-    virtual HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
-    virtual HRESULT Resize(std::size_t new_size) noexcept = 0;
-    virtual HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept = 0;
+    virtual HRESULT GetUnderlyingBufferInfo(std::byte** pointer, std::size_t* size) noexcept = 0;
+    virtual HRESULT ResizeUnderlyingBuffer(std::size_t new_size) noexcept = 0;
+    virtual HRESULT CreateViewStream(std::unique_ptr<MemoryStreamBase>& view_stream) noexcept = 0;
 
 private:
     const StreamAccessMode access_mode_{};

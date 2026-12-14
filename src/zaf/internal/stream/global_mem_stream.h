@@ -25,7 +25,7 @@ public:
         }
     }
 
-    HRESULT GetBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
+    HRESULT GetUnderlyingBufferInfo(std::byte** pointer, std::size_t* size) noexcept override {
 
         try {
             if (!lock_) {
@@ -46,7 +46,7 @@ public:
         }
     }
 
-    HRESULT Resize(std::size_t new_size) noexcept override {
+    HRESULT ResizeUnderlyingBuffer(std::size_t new_size) noexcept override {
 
         if (!CanWrite()) {
             return E_NOTIMPL;
@@ -64,7 +64,7 @@ public:
         }
     }
 
-    HRESULT Clone(std::unique_ptr<MemoryStreamBase>& new_stream) noexcept override {
+    HRESULT CreateViewStream(std::unique_ptr<MemoryStreamBase>& view_stream) noexcept override {
         try {
             if (lock_) {
                 lock_.reset();
@@ -79,10 +79,10 @@ public:
                 auto original_lock = global_mem_.Lock();
                 std::memcpy(cloned_lock.Pointer(), original_lock.Pointer(), mem_size);
 
-                new_stream.reset(new GlobalMemStream{ cloned_mem.Detach(), AccessMode(), true });
+                view_stream.reset(new GlobalMemStream{ cloned_mem.Detach(), AccessMode(), true });
             }
             else {
-                new_stream.reset(new GlobalMemStream{ global_mem_.Handle(), AccessMode(), false });
+                view_stream.reset(new GlobalMemStream{ global_mem_.Handle(), AccessMode(), false });
             }
             return S_OK;
         }

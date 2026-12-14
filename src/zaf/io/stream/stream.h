@@ -226,6 +226,21 @@ public:
     */
     std::size_t Write(const void* data, std::size_t size);
 
+    /**
+    Creates a new stream that provides a view of the same underlying storage as the current stream.
+
+    @return
+        A view stream that shares the underlying storage with the current stream but has its own
+        seek position.
+
+    @throw zaf::COMError
+        Thrown if the operation fails.
+
+    @details
+        This method calls `IStream::Clone()` to create the new stream.
+    */
+    Stream CloneAsView() const;
+
 protected:
     explicit Stream(COMPtr<IStream> ptr) noexcept;
 

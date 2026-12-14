@@ -77,7 +77,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Read(
 
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = GetBufferInfo(&pointer, &size);
+    HRESULT hresult = GetUnderlyingBufferInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -107,7 +107,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Write(const void* pv, ULONG cb, ULON
 
     std::byte* pointer{};
     std::size_t size{};
-    HRESULT hresult = GetBufferInfo(&pointer, &size);
+    HRESULT hresult = GetUnderlyingBufferInfo(&pointer, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -116,7 +116,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Write(const void* pv, ULONG cb, ULON
 
     std::size_t new_size = seek_position_ + write_size;
     if (size < new_size) {
-        HRESULT resize_result = Resize(new_size);
+        HRESULT resize_result = ResizeUnderlyingBuffer(new_size);
         if (FAILED(resize_result)) {
             write_size = static_cast<ULONG>(size - seek_position_);
             if (write_size == 0) {
@@ -124,7 +124,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Write(const void* pv, ULONG cb, ULON
             }
         }
         else {
-            hresult = GetBufferInfo(&pointer, nullptr);
+            hresult = GetUnderlyingBufferInfo(&pointer, nullptr);
             if (FAILED(hresult)) {
                 return hresult;
             }
@@ -147,7 +147,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Seek(
     ULARGE_INTEGER* new_position) {
 
     std::size_t size{};
-    HRESULT hresult = GetBufferInfo(nullptr, &size);
+    HRESULT hresult = GetUnderlyingBufferInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -184,7 +184,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Seek(
 
 
 HRESULT STDMETHODCALLTYPE MemoryStreamBase::SetSize(ULARGE_INTEGER libNewSize) {
-    return Resize(libNewSize.QuadPart);
+    return ResizeUnderlyingBuffer(libNewSize.QuadPart);
 }
 
 
@@ -210,7 +210,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::CopyTo(
 
     std::byte* read_pointer{};
     std::size_t read_size{};
-    HRESULT hresult = GetBufferInfo(&read_pointer, &read_size);
+    HRESULT hresult = GetUnderlyingBufferInfo(&read_pointer, &read_size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -270,7 +270,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Stat(STATSTG* state, DWORD grfStatFl
     }
 
     std::size_t size{};
-    HRESULT hresult = GetBufferInfo(nullptr, &size);
+    HRESULT hresult = GetUnderlyingBufferInfo(nullptr, &size);
     if (FAILED(hresult)) {
         return hresult;
     }
@@ -299,14 +299,14 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::Clone(IStream** new_stream) {
         return STG_E_INVALIDPOINTER;
     }
 
-    std::unique_ptr<MemoryStreamBase> cloned;
-    HRESULT hresult = Clone(cloned);
+    std::unique_ptr<MemoryStreamBase> view_stream;
+    HRESULT hresult = CreateViewStream(view_stream);
     if (FAILED(hresult)) {
         return hresult;
     }
 
-    cloned->seek_position_ = seek_position_;
-    *new_stream = cloned.release();
+    view_stream->seek_position_ = seek_position_;
+    *new_stream = view_stream.release();
     return S_OK;
 }
 
@@ -318,7 +318,7 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::GetBuffer(LPCVOID* buffer) {
     }
 
     std::byte* pointer{};
-    HRESULT hresult = GetBufferInfo(&pointer, nullptr);
+    HRESULT hresult = GetUnderlyingBufferInfo(&pointer, nullptr);
     if (FAILED(hresult)) {
         return hresult;
     }
