@@ -1,10 +1,26 @@
 #include <gtest/gtest.h>
 #include <array>
+#include <cstring>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/io/stream/memory_stream.h>
 
 using namespace zaf;
+
+namespace {
+
+MemoryStream AsMemoryStream(const Stream& stream) {
+    return MemoryStream::FromPtr(stream.Ptr().Query<IMemoryStream>(IID_IMemoryStream));
+}
+
+GlobalMem MakeFixedGlobalMem(const char* data, std::size_t size) {
+    auto mem = GlobalMem::Alloc(size, GlobalMemFlags::Fixed);
+    auto lock = mem.Lock();
+    std::memcpy(lock.Pointer(), data, size);
+    return mem;
+}
+
+}
 
 TEST(GlobalMemStreamTest, CreateFromGlobalMem_Precondition) {
     ASSERT_THROW(MemoryStream::CreateFromGlobalMem(GlobalMem{}), PreconditionError);
@@ -196,4 +212,83 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadWrite) {
     ASSERT_EQ(content[1], 'r');
     ASSERT_EQ(content[2], 'o');
     ASSERT_EQ(content[3], 'm');
+}
+
+
+TEST(GlobalMemStreamTest, CloneAsView_BasicInfo) {
+
+    auto mem = MakeFixedGlobalMem("AAAA", 4);
+    auto original_stream = MemoryStream::CreateFromGlobalMem(
+        std::move(mem), 
+        StreamAccessMode::Read);
+
+    auto view_stream1 = AsMemoryStream(original_stream.CloneAsView());
+    ASSERT_EQ(original_stream.GetBuffer(), view_stream1.GetBuffer());
+    ASSERT_EQ(original_stream.Size(), view_stream1.Size());
+    ASSERT_EQ(original_stream.AccessMode(), view_stream1.AccessMode());
+
+    auto view_stream2 = AsMemoryStream(view_stream1.CloneAsView());
+    ASSERT_EQ(original_stream.GetBuffer(), view_stream2.GetBuffer());
+    ASSERT_EQ(original_stream.Size(), view_stream2.Size());
+    ASSERT_EQ(original_stream.AccessMode(), view_stream2.AccessMode());
+}
+
+
+TEST(GlobalMemStreamTest, CloneAsView_SeekPosition) {
+
+    auto mem = MakeFixedGlobalMem("AAAA", 4);
+    auto original_stream = MemoryStream::CreateFromGlobalMem(std::move(mem));
+    original_stream.Seek(StreamSeekOrigin::Begin, 2);
+
+    auto view_stream1 = AsMemoryStream(original_stream.CloneAsView());
+    ASSERT_EQ(original_stream.Position(), view_stream1.Position());
+
+    // Seek the view stream, the original stream will not change.
+    view_stream1.Seek(StreamSeekOrigin::Begin, 3);
+    ASSERT_EQ(original_stream.Position(), 2);
+    ASSERT_EQ(view_stream1.Position(), 3);
+
+    auto view_stream2 = AsMemoryStream(view_stream1.CloneAsView());
+    ASSERT_EQ(view_stream1.Position(), view_stream2.Position());
+}
+
+
+TEST(GlobalMemStreamTest, CloneAsView_WriteToSameBuffer) {
+
+    auto mem = MakeFixedGlobalMem("AAAAA", 5);
+    auto original_stream = MemoryStream::CreateFromGlobalMem(std::move(mem));
+
+    auto view_stream1 = AsMemoryStream(original_stream.CloneAsView());
+    view_stream1.Write("BBB", 3);
+    {
+        std::array<char, 4> buffer{};
+        original_stream.Read(4, &buffer[0]);
+        ASSERT_EQ(buffer[0], 'B');
+        ASSERT_EQ(buffer[1], 'B');
+        ASSERT_EQ(buffer[2], 'B');
+        ASSERT_EQ(buffer[3], 'A');
+    }
+
+    auto view_stream2 = AsMemoryStream(view_stream1.CloneAsView());
+    view_stream2.Write("CC", 2);
+    {
+        std::array<char, 5> buffer{};
+        original_stream.Seek(StreamSeekOrigin::Begin, 0);
+        original_stream.Read(5, &buffer[0]);
+        ASSERT_EQ(buffer[0], 'B');
+        ASSERT_EQ(buffer[1], 'B');
+        ASSERT_EQ(buffer[2], 'B');
+        ASSERT_EQ(buffer[3], 'C');
+        ASSERT_EQ(buffer[4], 'C');
+    }
+    {
+        std::array<char, 5> buffer{};
+        view_stream1.Seek(StreamSeekOrigin::Begin, 0);
+        view_stream1.Read(5, &buffer[0]);
+        ASSERT_EQ(buffer[0], 'B');
+        ASSERT_EQ(buffer[1], 'B');
+        ASSERT_EQ(buffer[2], 'B');
+        ASSERT_EQ(buffer[3], 'C');
+        ASSERT_EQ(buffer[4], 'C');
+    }
 }

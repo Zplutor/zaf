@@ -66,40 +66,4 @@ HRESULT GlobalMemStream::ResizeUnderlyingBuffer(std::size_t new_size) noexcept {
     }
 }
 
-
-HRESULT GlobalMemStream::CreateViewStream(
-    std::unique_ptr<MemoryStreamBase>& view_stream) noexcept {
-
-    try {
-        if (lock_) {
-            lock_.reset();
-        }
-
-        if (is_adopted_) {
-
-            auto mem_size = global_mem_.Size();
-            auto cloned_mem = GlobalMem::Alloc(mem_size, GlobalMemFlags::Fixed);
-
-            auto cloned_lock = cloned_mem.Lock();
-            auto original_lock = global_mem_.Lock();
-            std::memcpy(cloned_lock.Pointer(), original_lock.Pointer(), mem_size);
-
-            view_stream.reset(new GlobalMemStream{ cloned_mem.Detach(), AccessMode(), true });
-        }
-        else {
-            view_stream.reset(new GlobalMemStream{ global_mem_.Handle(), AccessMode(), false });
-        }
-        return S_OK;
-    }
-    catch (const std::bad_alloc&) {
-        return STG_E_INSUFFICIENTMEMORY;
-    }
-    catch (const Win32Error& error) {
-        return HRESULT_FROM_WIN32(static_cast<DWORD>(error.code().value()));
-    }
-    catch (...) {
-        return E_UNEXPECTED;
-    }
-}
-
 }

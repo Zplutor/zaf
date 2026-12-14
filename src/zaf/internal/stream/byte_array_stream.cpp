@@ -1,5 +1,4 @@
 #include <zaf/internal/stream/byte_array_stream.h>
-#include <zaf/internal/stream/byte_array_view_stream.h>
 
 namespace zaf::internal {
 
@@ -48,23 +47,6 @@ HRESULT ByteArrayStream::ResizeUnderlyingBuffer(std::size_t new_size) noexcept {
     }
     catch (...) {
         return E_OUTOFMEMORY;
-    }
-}
-
-
-HRESULT ByteArrayStream::CreateViewStream(
-    std::unique_ptr<MemoryStreamBase>& view_stream) noexcept {
-
-    try {
-        auto this_stream = RetainCOMPtr(this);
-        view_stream.reset(new ByteArrayViewStream{ std::move(this_stream) });
-        return S_OK;
-    }
-    catch (const std::bad_alloc&) {
-        return STG_E_INSUFFICIENTMEMORY;
-    }
-    catch (...) {
-        return E_UNEXPECTED;
     }
 }
 

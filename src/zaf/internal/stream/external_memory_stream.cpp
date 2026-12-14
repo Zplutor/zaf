@@ -36,20 +36,4 @@ HRESULT ExternalMemoryStream::ResizeUnderlyingBuffer(std::size_t new_size) noexc
     return E_NOTIMPL;
 }
 
-
-HRESULT ExternalMemoryStream::CreateViewStream(
-    std::unique_ptr<MemoryStreamBase>& view_stream) noexcept {
-
-    try {
-        view_stream.reset(new ExternalMemoryStream{ memory_, size_, AccessMode() });
-        return S_OK;
-    }
-    catch (const std::bad_alloc&) {
-        return STG_E_INSUFFICIENTMEMORY;
-    }
-    catch (...) {
-        return E_UNEXPECTED;
-    }
-}
-
 }

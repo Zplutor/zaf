@@ -1,29 +1,11 @@
 #include <zaf/internal/stream/memory_stream_base.h>
+#include <zaf/internal/stream/memory_stream_view.h>
 
 namespace zaf::internal {
 
 MemoryStreamBase::MemoryStreamBase(StreamAccessMode access_mode) noexcept :
     access_mode_(access_mode) {
 
-}
-
-
-StreamAccessMode MemoryStreamBase::AccessMode() const noexcept {
-    return access_mode_;
-}
-
-
-bool MemoryStreamBase::CanRead() const noexcept {
-    return 
-        (access_mode_ == StreamAccessMode::Read) ||
-        (access_mode_ == StreamAccessMode::ReadWrite);
-}
-
-
-bool MemoryStreamBase::CanWrite() const noexcept {
-    return
-        (access_mode_ == StreamAccessMode::Write) ||
-        (access_mode_ == StreamAccessMode::ReadWrite);
 }
 
 
@@ -325,6 +307,41 @@ HRESULT STDMETHODCALLTYPE MemoryStreamBase::GetBuffer(LPCVOID* buffer) {
 
     *buffer = pointer;
     return S_OK;
+}
+
+
+HRESULT MemoryStreamBase::CreateViewStream(
+    std::unique_ptr<MemoryStreamBase>& view_stream) noexcept {
+
+    try {
+        view_stream.reset(new MemoryStreamView{ RetainCOMPtr(this) });
+        return S_OK;
+    }
+    catch (const std::bad_alloc&) {
+        return STG_E_INSUFFICIENTMEMORY;
+    }
+    catch (...) {
+        return E_UNEXPECTED;
+    }
+}
+
+
+StreamAccessMode MemoryStreamBase::AccessMode() const noexcept {
+    return access_mode_;
+}
+
+
+bool MemoryStreamBase::CanRead() const noexcept {
+    return
+        (access_mode_ == StreamAccessMode::Read) ||
+        (access_mode_ == StreamAccessMode::ReadWrite);
+}
+
+
+bool MemoryStreamBase::CanWrite() const noexcept {
+    return
+        (access_mode_ == StreamAccessMode::Write) ||
+        (access_mode_ == StreamAccessMode::ReadWrite);
 }
 
 }
