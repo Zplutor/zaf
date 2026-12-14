@@ -979,6 +979,12 @@
     <ClCompile Include="src\zaf\internal\stream\byte_array_view_stream.cpp">
       <Filter>zaf\internal\stream</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\internal\stream\external_memory_stream.cpp">
+      <Filter>zaf\internal\stream</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\internal\stream\global_mem_stream.cpp">
+      <Filter>zaf\internal\stream</Filter>
+    </ClCompile>
     <ClCompile Include="src\zaf\internal\stream\memory_stream_base.cpp">
       <Filter>zaf\internal\stream</Filter>
     </ClCompile>
