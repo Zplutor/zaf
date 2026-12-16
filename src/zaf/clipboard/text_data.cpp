@@ -23,7 +23,7 @@ Medium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    return Medium::FromGlobalMem(GlobalMem::FromString(text_, GlobalMemFlags::Movable));
+    return Medium::FromGlobalMem(GlobalMem::AllocMovableFromString(text_));
 }
 
 

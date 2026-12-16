@@ -14,7 +14,7 @@ MemoryStream AsMemoryStream(const Stream& stream) {
 }
 
 GlobalMem MakeFixedGlobalMem(const char* data, std::size_t size) {
-    auto mem = GlobalMem::Alloc(size, GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixed(size);
     auto lock = mem.Lock();
     std::memcpy(lock.Pointer(), data, size);
     return mem;
@@ -31,7 +31,7 @@ TEST(GlobalMemStreamTest, CreateFromGlobalMem_Destruction) {
 
     // Movable flag is used so that GlobalFlags won't raise exception, and the test can run 
     // gracefully.
-    auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Movable);
+    auto mem = GlobalMem::AllocMovable(10);
     auto handle = mem.Handle();
     {
         auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem));
@@ -43,7 +43,7 @@ TEST(GlobalMemStreamTest, CreateFromGlobalMem_Destruction) {
 
 TEST(GlobalMemStreamTest, CreateFromGlobalMem_ReadOnly) {
 
-    auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixedFromString(L"Read");
     auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem), StreamAccessMode::Read);
 
     ASSERT_TRUE(stream.CanRead());
@@ -62,7 +62,7 @@ TEST(GlobalMemStreamTest, CreateFromGlobalMem_ReadOnly) {
 
 TEST(GlobalMemStreamTest, CreateFromGlobalMem_WriteOnly) {
 
-    auto mem = GlobalMem::FromString(L"Write", GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixedFromString(L"Write");
     auto handle = mem.Handle();
     auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem), StreamAccessMode::Write);
 
@@ -84,7 +84,7 @@ TEST(GlobalMemStreamTest, CreateFromGlobalMem_WriteOnly) {
 
 TEST(GlobalMemStreamTest, CreateFromGlobalMem_ReadWrite) {
 
-    auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixed(10);
     auto stream = MemoryStream::CreateFromGlobalMem(std::move(mem));
 
     ASSERT_TRUE(stream.CanRead());
@@ -109,7 +109,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_Precondition) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_Destruction) {
 
-    const auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Movable);
+    const auto mem = GlobalMem::AllocMovable(10);
     auto handle = mem.Handle();
     {
         auto stream = MemoryStream::CreateOverGlobalMem(mem);
@@ -121,7 +121,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_Destruction) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Const_ReadOnly) {
 
-    const auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
+    const auto mem = GlobalMem::AllocFixedFromString(L"Read");
     auto stream = MemoryStream::CreateOverGlobalMem(mem);
 
     ASSERT_TRUE(stream.CanRead());
@@ -146,7 +146,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_Precondition) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_Destruction) {
 
-    auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Movable);
+    auto mem = GlobalMem::AllocMovable(10);
     auto handle = mem.Handle();
     {
         auto stream = MemoryStream::CreateOverGlobalMem(mem);
@@ -158,7 +158,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_Destruction) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadOnly) {
 
-    auto mem = GlobalMem::FromString(L"Read", GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixedFromString(L"Read");
     auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::Read);
 
     ASSERT_TRUE(stream.CanRead());
@@ -177,7 +177,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadOnly) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_WriteOnly) {
 
-    auto mem = GlobalMem::FromString(L"Write", GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixedFromString(L"Write");
     auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::Write);
 
     ASSERT_FALSE(stream.CanRead());
@@ -198,7 +198,7 @@ TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_WriteOnly) {
 
 TEST(GlobalMemStreamTest, CreateOverGlobalMem_Mutable_ReadWrite) {
 
-    auto mem = GlobalMem::Alloc(10, GlobalMemFlags::Fixed);
+    auto mem = GlobalMem::AllocFixed(10);
     auto stream = MemoryStream::CreateOverGlobalMem(mem, StreamAccessMode::ReadWrite);
 
     ASSERT_TRUE(stream.CanRead());

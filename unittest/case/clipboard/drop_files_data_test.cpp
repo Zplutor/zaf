@@ -66,7 +66,7 @@ TEST(DropFilesDataTest, SaveToMediumWithUnsupportedArguments) {
 
 TEST(DropFilesDataTest, LoadFromMediumWithUnsupportedArguments) {
 
-    auto global_mem = GlobalMem::Alloc(10, GlobalMemFlags::Movable);
+    auto global_mem = GlobalMem::AllocMovable(10);
     auto medium = Medium::FromGlobalMem(std::move(global_mem));
 
     DropFilesData data;

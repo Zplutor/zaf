@@ -41,7 +41,7 @@ Medium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) cons
 
 Medium StyledTextData::WriteToStyledTextFormat() const {
 
-    auto global_mem = GlobalMem::Alloc(1, GlobalMemFlags::Movable);
+    auto global_mem = GlobalMem::AllocMovable(1);
     {
         auto stream = MemoryStream::CreateOverGlobalMem(global_mem);
         XMLSerialize(styled_text_, stream, { .code_page = CodePage::UTF8 });

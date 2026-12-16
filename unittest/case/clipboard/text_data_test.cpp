@@ -36,7 +36,7 @@ TEST(TextDataTest, ReadFromMedium) {
     constexpr const wchar_t* TestString = L"ReadFromMedium";
 
     auto buffer_size = (std::wcslen(TestString) + 1) * sizeof(wchar_t);
-    auto global_mem = GlobalMem::Alloc(buffer_size, GlobalMemFlags::Movable);
+    auto global_mem = GlobalMem::AllocMovable(buffer_size);
     {
         auto lock = global_mem.Lock();
         std::memcpy(lock.Pointer(), TestString, buffer_size);

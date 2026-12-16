@@ -41,7 +41,7 @@ TEST(ClipboardTest, GetTextFail) {
         OpenClipboard(nullptr);
         EmptyClipboard();
 
-        auto memory = zaf::GlobalMem::FromString(L"test", zaf::GlobalMemFlags::Movable);
+        auto memory = zaf::GlobalMem::AllocMovableFromString(L"test");
         HANDLE data = SetClipboardData(CF_PRIVATEFIRST + 1, memory.Detach());
         ASSERT_NE(data, nullptr);
 

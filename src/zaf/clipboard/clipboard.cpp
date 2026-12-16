@@ -54,7 +54,7 @@ void Clipboard::SetText(std::wstring_view text) {
     }
 
     {
-        auto memory = GlobalMem::FromString(text, GlobalMemFlags::Movable);
+        auto memory = GlobalMem::AllocMovableFromString(text);
 
         auto data_handle = SetClipboardData(CF_UNICODETEXT, memory.Handle());
         if (!data_handle) {

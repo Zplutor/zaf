@@ -5,7 +5,7 @@
 namespace zaf::clipboard {
 
 Medium Medium::FromString(std::wstring_view string) {
-    return FromGlobalMem(GlobalMem::FromString(string, GlobalMemFlags::Movable));
+    return FromGlobalMem(GlobalMem::AllocMovableFromString(string));
 }
 
 
@@ -87,7 +87,7 @@ std::wstring Medium::ToString() const {
 
     std::wstring result;
     VisitGlobalMem([&result](const GlobalMem& global_mem) {
-        result = global_mem.ToString();
+        result = global_mem.InterpretAsString();
     });
     return result;
 }

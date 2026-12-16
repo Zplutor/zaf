@@ -42,7 +42,7 @@ Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const
     paths_buffer += L'\0';
 
     auto total_buffer_size = sizeof(DROPFILES) + paths_buffer.size() * sizeof(wchar_t);
-    auto global_mem = GlobalMem::Alloc(total_buffer_size, GlobalMemFlags::Movable);
+    auto global_mem = GlobalMem::AllocMovable(total_buffer_size);
     {
         auto lock = global_mem.Lock();
 

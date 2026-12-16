@@ -63,7 +63,7 @@ STGMEDIUM CreateGlobalMemSTGMEDIUM() {
 
     STGMEDIUM result{};
     result.tymed = TYMED_HGLOBAL;
-    auto global_mem = GlobalMem::Alloc(10, GlobalMemFlags::Movable);
+    auto global_mem = GlobalMem::AllocMovable(10);
     result.hGlobal = global_mem.Detach();
     return result;
 }

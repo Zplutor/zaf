@@ -18,19 +18,14 @@ GlobalMem flags control how the memory will be allocated.
 enum class GlobalMemFlags {
 
     /**
-    Allocates fixed memory.
+    No flags are specified.
     */
-    Fixed = GMEM_FIXED,
+    None = 0,
 
     /**
-    Allocates movable memory.
+    Do not initialize the memory contents to zero.
     */
-    Movable = GMEM_MOVEABLE,
-
-    /**
-    Initializes memory contents to zero.
-    */
-    ZeroInit = GMEM_ZEROINIT,
+    NoZeroInit = 1,
 };
 
 ZAF_ENABLE_FLAGS_ENUM(GlobalMemFlags);
@@ -95,7 +90,7 @@ An encapsulation class for the `HGLOBAL`.
 class GlobalMem : NonCopyable {
 public:
     /**
-    Creates a GlobalMem instance by allocating memory of the specified size.
+    Creates an instance by allocating a fixed memory with the specified size.
 
     @param size
         The size of the memory to allocate, in bytes. It can be zero.
@@ -104,41 +99,93 @@ public:
         The flags that control how the memory is allocated.
 
     @return
-        The new GlobalMem instance. The size of instance may be larger than the requested size.
+        A fixed memory instance. The actual size of the instance may be larger than the requested
+        size.
 
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
 
     @details
-        If the size is zero and the flags include GlobalMemFlags::Movable, the returned GlobalMem 
-        is a discarded instance. A discarded GlobalMem has zero size, cannot be locked, and should 
-        be re-allocated to a new size for further use.
+        The allocated memory is zero initialized by default. Use `zaf::GlobalMemFlags::NoZeroInit`
+        flag to disable zero initialization.
 
-        This method calls `GlobalAlloc()` to create the `HGLOBAL`.
+    @see zaf::GlobalMem::AllocMovable
     */
-    static GlobalMem Alloc(std::size_t size, GlobalMemFlags flags);
+    static GlobalMem AllocFixed(std::size_t size, GlobalMemFlags flags = GlobalMemFlags::None);
 
     /**
-    Creates a GlobalMem instance by copying the content from the specified string.
+    Creates an instance by allocating a movable memory with the specified size.
 
-    @param string
-        The string which will be copied to the new GlobalMem instance.
+    @param size
+        The size of the memory to allocate, in bytes. It can be zero.
 
     @param flags
         The flags that control how the memory is allocated.
 
     @return
-        The new GlobalMem instance that contains the specified string. The string is 
-        null-terminated.
+        A movable memory instance. The actual size of the instance may be larger than the requested
+        size.
 
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
 
     @details
-        This method calls `GlobalAlloc()` to create the `HGLOBAL`, and then copies the string into
-        it.
+        The allocated memory is zero initialized by default. Use `zaf::GlobalMemFlags::NoZeroInit`
+        flag to disable zero initialization.
+
+        If the size is zero, the returned GlobalMem is a discarded instance. A discarded GlobalMem
+        has zero size, cannot be locked, and should be re-allocated to a new size for further use.
+
+    @see zaf::GlobalMem::AllocFixed
     */
-    static GlobalMem FromString(std::wstring_view string, GlobalMemFlags flags);
+    static GlobalMem AllocMovable(std::size_t size, GlobalMemFlags flags = GlobalMemFlags::None);
+
+    /**
+    Creates an instance by allocating a fixed memory and copying the specified string into
+    it.
+
+    @param string
+        The string from which the content will be copied.
+
+    @return
+        A fixed memory instance that contains the specified string. The string is null-terminated.
+        The memory size may be larger than the size of the string.
+
+    @throw zaf::Win32Error
+        Thrown if the memory allocation fails.
+
+    @details
+        This method copies the content before the first null-terminator in the specified string to 
+        the allocated memory. If there is no null-terminator found, the entire string will be 
+        copied.
+
+    @see zaf::GlobalMem::AllocFixed
+    @see zaf::GlobalMem::AllocMovableFromString
+    */
+    static GlobalMem AllocFixedFromString(std::wstring_view string);
+
+    /**
+    Creates an instance by allocating a movable memory and copying the specified string into it.
+
+    @param string
+        The string from which the content will be copied.
+
+    @return
+        A movable memory instance that contains the specified string. The string is 
+        null-terminated. The memory size may be larger than the size of the string.
+
+    @throw zaf::Win32Error
+        Thrown if the memory allocation fails.
+
+    @details
+        This method copies the content before the first null-terminator in the specified string to 
+        the allocated memory. If there is no null-terminator found, the entire string will be 
+        copied.
+
+    @see zaf::GlobalMem::AllocFixedFromString
+    @see zaf::GlobalMem::AllocMovable
+    */
+    static GlobalMem AllocMovableFromString(std::wstring_view string);
 
 public:
     /**
@@ -159,7 +206,7 @@ public:
 
     @details
         After constructing the instance, the ownership of the `HGLOBAL` is transferred to the 
-        instance, users should not free the `HGLOBAL` manually.
+        instance, it should not be freed manually.
     */
     explicit GlobalMem(HGLOBAL handle);
 
@@ -191,15 +238,29 @@ public:
     std::size_t Size() const;
 
     /**
-    Re-allocates the GlobalMem to a new size.
+    Re-allocates the memory to a new size.
 
     @param new_size
         The new size to re-allocate.
 
+    @param flags
+        The flags that control how the memory is re-allocated.
+
     @throw zaf::Win32Error
         Thrown if fails to re-allocate.
+
+    @details
+        The original memory content will be preserved after reallocation. If the new size is 
+        smaller, the content will be truncated. If the new size is larger, the additional memory 
+        will be zero initialized by default. Use `zaf::GlobalMemFlags::NoZeroInit` flag to disable
+        zero initialization.
+
+        For a fixed GlobalMem, the reallocation must be in place, which means the starting address 
+        of the memory will not changed. So the reallocation may fail if the starting address cannot
+        be retained, regardless of whether the new size is smaller or larger than the original 
+        size.
     */
-    void ReAlloc(std::size_t new_size);
+    void ReAlloc(std::size_t new_size, GlobalMemFlags flags = GlobalMemFlags::None);
 
     /**
     Resets the managed `HGLOBAL` to a new one.
@@ -276,19 +337,25 @@ public:
     GlobalMemLock<LPCVOID> Lock() const;
 
     /**
-    Converts the content in the GlobalMem to a string.
+    Interprets the content in the memory as a null-terminated string and converts it to a string.
 
     @return
-        The string that is converted from the GlobalMem.
+        The string that is converted from the content in the memory.
+
+    @throw std::bad_alloc
 
     @throw zaf::Win32Error
-        Thrown if fails to lock the GlobalMem.
+        Thrown if fails to access the memory.
 
-    @note
-        This method interprets the memory pointer as a null-terminated string, users must ensure 
-        the content is valid before calling this method.
+    @throw zaf::InvalidDataError
+        Thrown if the content in the memory is not a valid null-terminated string.
+
+    @details
+        This method finds the first null-terminator in the memory and converts the content before 
+        it to a string. If there is no null-terminator found, the content will be considered as an
+        invalid string.
     */
-    std::wstring ToString() const;
+    std::wstring InterpretAsString() const;
 
 private:
     LPVOID InnerLock() const;
