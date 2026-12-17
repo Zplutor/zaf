@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/stream.h>
 
 namespace zaf::internal {
 class ApplicationPrivate;

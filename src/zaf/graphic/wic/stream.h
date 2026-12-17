@@ -4,7 +4,7 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/base/windows/com/com_error.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/stream.h>
 
 namespace zaf::wic {
 

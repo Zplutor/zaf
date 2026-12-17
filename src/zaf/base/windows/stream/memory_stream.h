@@ -5,8 +5,8 @@
     Defines the `zaf::MemoryStream` wrapper class.
 */
 
-#include <zaf/io/stream/i_memory_stream.h>
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/i_memory_stream.h>
+#include <zaf/base/windows/stream/stream.h>
 
 namespace zaf {
 

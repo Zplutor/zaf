@@ -1,4 +1,4 @@
-#include <zaf/internal/stream/global_mem_stream.h>
+#include <zaf/base/windows/stream/internal/global_mem_stream.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/win32_error.h>
 

@@ -1,4 +1,4 @@
-#include <zaf/internal/stream/memory_stream_view.h>
+#include <zaf/base/windows/stream/internal/memory_stream_view.h>
 
 namespace zaf::internal {
 

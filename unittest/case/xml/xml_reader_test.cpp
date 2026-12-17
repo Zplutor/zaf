@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <zaf/base/windows/com/com_error.h>
-#include <zaf/io/stream/memory_stream.h>
+#include <zaf/base/windows/stream/memory_stream.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
 

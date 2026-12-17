@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string_view>
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/stream.h>
 
 namespace zaf {
 

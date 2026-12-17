@@ -3,7 +3,7 @@
 #include <zaf/base/container/utility/map.h>
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/base/string/case_conversion.h>
-#include <zaf/io/stream/memory_stream.h>
+#include <zaf/base/windows/stream/memory_stream.h>
 
 namespace zaf::internal {
 namespace {

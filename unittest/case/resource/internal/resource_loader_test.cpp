@@ -2,7 +2,7 @@
 #include <fstream>
 #include <boost/algorithm/hex.hpp>
 #include <boost/uuid/detail/md5.hpp>
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/stream.h>
 #include <zaf/resource/internal/resource_loader.h>
 
 using namespace zaf;
@@ -132,7 +132,7 @@ TEST(ResourceLoaderTest, LoadNoneImage) {
 
     ResourceLoader loader;
     auto stream = loader.Load(L"", L"resource_loader_test/text.txt", 192.f);
-    ASSERT_TRUE(stream);
+    ASSERT_NE(stream.Ptr(), nullptr);
 }
 
 

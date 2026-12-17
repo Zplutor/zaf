@@ -2,7 +2,7 @@
 #include <zaf/graphic/font.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
-#include <zaf/io/stream/memory_stream.h>
+#include <zaf/base/windows/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;

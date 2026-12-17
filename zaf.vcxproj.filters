@@ -154,13 +154,10 @@
     <Filter Include="zaf\xml">
       <UniqueIdentifier>{7463fc41-0786-4209-b899-04f9dea24769}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zaf\io">
-      <UniqueIdentifier>{08ffeb0c-9056-4ffb-bf38-e053a490dd21}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="zaf\io\stream">
+    <Filter Include="zaf\base\windows\stream">
       <UniqueIdentifier>{b1266628-6787-4aae-852f-76c8ec6ef878}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zaf\internal\stream">
+    <Filter Include="zaf\base\windows\stream\internal">
       <UniqueIdentifier>{6df488a8-8dd8-4ae1-8fd8-a7430c8c8be2}</UniqueIdentifier>
     </Filter>
     <Filter Include="zaf\internal\object">
@@ -973,26 +970,26 @@
     <ClCompile Include="src\zaf\xml\xml_reader.cpp">
       <Filter>zaf\xml</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\byte_array_stream.cpp">
-      <Filter>zaf\internal\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\internal\byte_array_stream.cpp">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\memory_stream_view.cpp">
-      <Filter>zaf\internal\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\internal\memory_stream_view.cpp">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\external_memory_stream.cpp">
-      <Filter>zaf\internal\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\internal\external_memory_stream.cpp">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\global_mem_stream.cpp">
-      <Filter>zaf\internal\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\internal\global_mem_stream.cpp">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\internal\stream\memory_stream_base.cpp">
-      <Filter>zaf\internal\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\internal\memory_stream_base.cpp">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\io\stream\memory_stream.cpp">
-      <Filter>zaf\io\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\memory_stream.cpp">
+      <Filter>zaf\base\windows\stream</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\io\stream\stream.cpp">
-      <Filter>zaf\io\stream</Filter>
+    <ClCompile Include="src\zaf\base\windows\stream\stream.cpp">
+      <Filter>zaf\base\windows\stream</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\control\event\style_update_info.cpp">
       <Filter>zaf\control\event</Filter>
@@ -2575,26 +2572,26 @@
     <ClInclude Include="src\zaf\xml\xml_input_options.h">
       <Filter>zaf\xml</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\byte_array_stream.h">
-      <Filter>zaf\internal\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\internal\byte_array_stream.h">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\io\stream\i_memory_stream.h">
-      <Filter>zaf\io\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\i_memory_stream.h">
+      <Filter>zaf\base\windows\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\io\stream\memory_stream.h">
-      <Filter>zaf\io\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\memory_stream.h">
+      <Filter>zaf\base\windows\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\memory_stream_base.h">
-      <Filter>zaf\internal\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\internal\memory_stream_base.h">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\external_memory_stream.h">
-      <Filter>zaf\internal\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\internal\external_memory_stream.h">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\io\stream\stream.h">
-      <Filter>zaf\io\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\stream.h">
+      <Filter>zaf\base\windows\stream</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\global_mem_stream.h">
-      <Filter>zaf\internal\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\internal\global_mem_stream.h">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\event\style_update_info.h">
       <Filter>zaf\control\event</Filter>
@@ -3349,8 +3346,8 @@
     <ClInclude Include="src\zaf\base\windows\com\com_library.h">
       <Filter>zaf\base\windows\com</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\internal\stream\memory_stream_view.h">
-      <Filter>zaf\internal\stream</Filter>
+    <ClInclude Include="src\zaf\base\windows\stream\internal\memory_stream_view.h">
+      <Filter>zaf\base\windows\stream\internal</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

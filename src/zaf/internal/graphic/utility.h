@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zaf/io/stream/stream.h>
+#include <zaf/base/windows/stream/stream.h>
 #include <zaf/graphic/wic/bitmap_decoder.h>
 
 namespace zaf::internal {

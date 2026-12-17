@@ -1,4 +1,4 @@
-#include <zaf/internal/stream/byte_array_stream.h>
+#include <zaf/base/windows/stream/internal/byte_array_stream.h>
 
 namespace zaf::internal {
 

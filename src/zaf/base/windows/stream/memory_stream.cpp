@@ -1,9 +1,9 @@
-#include <zaf/io/stream/memory_stream.h>
+#include <zaf/base/windows/stream/memory_stream.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/com_error.h>
-#include <zaf/internal/stream/byte_array_stream.h>
-#include <zaf/internal/stream/external_memory_stream.h>
-#include <zaf/internal/stream/global_mem_stream.h>
+#include <zaf/base/windows/stream/internal/byte_array_stream.h>
+#include <zaf/base/windows/stream/internal/external_memory_stream.h>
+#include <zaf/base/windows/stream/internal/global_mem_stream.h>
 
 namespace zaf {
 
