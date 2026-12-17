@@ -57,7 +57,7 @@
     <ClCompile Include="src\zaf\base\base64.cpp" />
     <ClCompile Include="src\zaf\base\byte_array.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com_error.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\com_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\win32_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\global_mem.cpp" />

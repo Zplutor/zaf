@@ -370,8 +370,8 @@
     <ClCompile Include="src\zaf\resource\internal\uri_parsing.cpp">
       <Filter>zaf\resource\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com_error.cpp">
-      <Filter>zaf\base\windows</Filter>
+    <ClCompile Include="src\zaf\base\windows\com\com_error.cpp">
+      <Filter>zaf\base\windows\com</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\control\linear_box.cpp">
       <Filter>zaf\control</Filter>
