@@ -241,8 +241,6 @@ LPVOID GlobalMem::InnerLock() const {
 
 std::wstring GlobalMem::InterpretAsString() const {
 
-    ZAF_EXPECT(handle_);
-
     // Lock the memory first, so that a discarded memory can be detected and a corresponding error
     // can be thrown before other errors.
     auto lock = Lock();

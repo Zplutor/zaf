@@ -294,13 +294,6 @@ TEST(GlobalMemTest, Constructor_Precondition) {
 }
 
 
-TEST(GlobalMemTest, Size_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.Size(), PreconditionError);
-}
-
-
 TEST(GlobalMemTest, Constructor_ValidHandle) {
 
     HGLOBAL handle = GlobalAlloc(GMEM_MOVEABLE, 10);
@@ -311,6 +304,109 @@ TEST(GlobalMemTest, Constructor_ValidHandle) {
     }
     auto flags = GlobalFlags(handle);
     ASSERT_EQ(flags, GMEM_INVALID_HANDLE);
+}
+
+
+TEST(GlobalMemTest, MoveConstructor) {
+
+    auto source = GlobalMem::AllocMovableFromString(L"move");
+    auto handle = source.Handle();
+
+    GlobalMem destination{ std::move(source) };
+
+    ASSERT_FALSE(source);
+    ASSERT_EQ(source.Handle(), nullptr);
+    ASSERT_TRUE(destination);
+    ASSERT_EQ(destination.Handle(), handle);
+    ASSERT_EQ(destination.InterpretAsString(), L"move");
+}
+
+
+TEST(GlobalMemTest, MoveConstructor_Null) {
+
+    GlobalMem source;
+    GlobalMem destination{ std::move(source) };
+
+    ASSERT_FALSE(source);
+    ASSERT_FALSE(destination);
+}
+
+
+TEST(GlobalMemTest, MoveAssignment) {
+
+    auto source = GlobalMem::AllocMovableFromString(L"move");
+    auto source_handle = source.Handle();
+
+    auto destination = GlobalMem::AllocMovable(8);
+    auto destination_handle = destination.Handle();
+
+    destination = std::move(source);
+
+    ASSERT_FALSE(source);
+    ASSERT_EQ(source.Handle(), nullptr);
+    ASSERT_TRUE(destination);
+    ASSERT_EQ(destination.Handle(), source_handle);
+    ASSERT_EQ(destination.InterpretAsString(), L"move");
+    ASSERT_EQ(GlobalFlags(destination_handle), GMEM_INVALID_HANDLE);
+}
+
+
+TEST(GlobalMemTest, MoveAssignment_FromNull) {
+
+    auto destination = GlobalMem::AllocMovableFromString(L"old");
+    auto destination_handle = destination.Handle();
+
+    GlobalMem source;
+    destination = std::move(source);
+
+    ASSERT_FALSE(source);
+    ASSERT_FALSE(destination);
+    ASSERT_EQ(GlobalFlags(destination_handle), GMEM_INVALID_HANDLE);
+}
+
+
+TEST(GlobalMemTest, MoveAssignment_ToNull) {
+
+    GlobalMem destination;
+    auto source = GlobalMem::AllocMovableFromString(L"move");
+    auto source_handle = source.Handle();
+
+    destination = std::move(source);
+
+    ASSERT_FALSE(source);
+    ASSERT_EQ(destination.Handle(), source_handle);
+    ASSERT_EQ(destination.InterpretAsString(), L"move");
+}
+
+
+TEST(GlobalMemTest, MoveAssignment_NullToNull) {
+
+    GlobalMem source;
+    GlobalMem destination;
+    destination = std::move(source);
+
+    ASSERT_FALSE(source);
+    ASSERT_FALSE(destination);
+}
+
+
+TEST(GlobalMemTest, MoveAssignment_Self) {
+
+    auto mem = GlobalMem::AllocMovableFromString(L"move");
+    auto handle = mem.Handle();
+
+    mem = std::move(mem);
+
+    ASSERT_TRUE(mem);
+    ASSERT_EQ(mem.Handle(), handle);
+    ASSERT_EQ(mem.InterpretAsString(), L"move");
+}
+
+
+TEST(GlobalMemTest, Size_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.Size(), PreconditionError);
 }
 
 
