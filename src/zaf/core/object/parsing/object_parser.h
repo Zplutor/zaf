@@ -44,7 +44,7 @@ public:
     @param object
         The object to which the parsed result will be set.
 
-    @throw zaf::Error
+    @throw zaf::ParseError
         Thrown if there are malformed values in the XAML node that cannot be parsed or cannot be 
         set to the object.
 

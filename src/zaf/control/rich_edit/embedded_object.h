@@ -52,7 +52,7 @@ public:
         Returns character index of the object. Returns std::nullopt if the object is not in a rich
         edit.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Thrown on failure.
     */
     std::optional<std::size_t> GetCharIndex() const;
@@ -64,7 +64,7 @@ public:
         Returns position of the object in screen. Returns std::nullopt if the object is not in a
         rich edit.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Thrown on failure.
     */
     std::optional<Point> GetPositionInScreen() const;

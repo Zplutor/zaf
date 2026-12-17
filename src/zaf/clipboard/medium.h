@@ -48,11 +48,16 @@ public:
     /**
     Gets string from global memory.
 
-    @throw zaf::Error
+    @throw std::bad_alloc
+
+    @throw zaf::PreconditionError
+        Medium type is not global memory.
+
+    @throw zaf::Win32Error
         Fails to get string from global memory.
 
-    @throw std::logic_error
-        Medium type is not global memory.
+    @throw zaf::InvalidDataError
+        The content in global memory is not a valid string.
     */
     std::wstring ToString() const;
 

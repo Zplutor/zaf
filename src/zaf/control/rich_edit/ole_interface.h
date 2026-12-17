@@ -36,7 +36,7 @@ public:
     @return 
         Information of the OLE object at specified index.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         object_index is invalid, or other errors.
     */
     ObjectInfo GetObjectInfoAt(std::size_t object_index) const;
@@ -50,7 +50,7 @@ public:
     @return
         The OLE object at specified index.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         object_index is invalid, or other errors.
     */
     COMPtr<IOleObject> GetObjectAt(std::size_t object_index) const;
@@ -65,7 +65,7 @@ public:
         Returns a pointer to EmbeddedObject. Returns nullptr if the OLE object is not an 
         EmbeddedObject.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         object_index is invalid, or other errors.
     */
     std::shared_ptr<EmbeddedObject> GetEmbeddedObjectAt(std::size_t object_index) const;

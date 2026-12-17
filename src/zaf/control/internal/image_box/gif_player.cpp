@@ -30,7 +30,7 @@ void GifPlayer::GetImageSize(Size& pixel_size, std::pair<float, float>& resoluti
         resolution.first = static_cast<float>(origin_resolution.first);
         resolution.second = static_cast<float>(origin_resolution.second);
     }
-    catch (const Error&) {
+    catch (...) {
 
     }
 }
@@ -44,7 +44,7 @@ std::optional<d2d::RenderBitmap> GifPlayer::GetRenderBitmap(d2d::Renderer& rende
         }
         return std::nullopt;
     }
-    catch (const Error&) {
+    catch (...) {
         return std::nullopt;
     }
 }

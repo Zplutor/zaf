@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <zaf/base/error/error.h>
+#include <zaf/base/error/error_extension.h>
 #include <zaf/base/string/encoding_conversion.h>
 
 TEST(EncodingConversionTest, ToUTF8String) {
@@ -28,7 +28,7 @@ TEST(EncodingConversionTest, ToUTF8StringInvalidChars) {
     //Conversion will fail with FailOnInvalidChars flag.
     ASSERT_THROW(
         zaf::ToUTF8String(wide_string, zaf::ToUTF8Flags::FailOnInvalidChars),
-        zaf::Error);
+        zaf::ErrorExtension);
 }
 */
 
@@ -64,5 +64,5 @@ TEST(EncodingConversionTest, FromUTF8StringInvalidChars) {
     //Conversion will fail with FailOnInvalidChars flag.
     ASSERT_THROW(
         zaf::FromUTF8String(invalid_string, zaf::FromUTF8Flags::FailOnInvalidChars),
-        zaf::Error);
+        zaf::ErrorExtension);
 }

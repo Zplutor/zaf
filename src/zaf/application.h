@@ -92,10 +92,10 @@ public:
     @pre 
         The application runtime hasn't been initialized.
 
-    @throw PreconditionError
+    @throw zaf::PreconditionError
         Thrown if the precondition is violated.
 
-    @throw Error
+    @throw zaf::COMError
         Thrown if there are errors during initialization.
 
     @details

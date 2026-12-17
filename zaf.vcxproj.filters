@@ -1714,7 +1714,7 @@
     <ClInclude Include="src\zaf\base\windows\com\com_error.h">
       <Filter>zaf\base\windows\com</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\error\error.h">
+    <ClInclude Include="src\zaf\base\error\error_extension.h">
       <Filter>zaf\base\error</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\error\system_error_base.h">

@@ -30,7 +30,7 @@ Converts a wide string to an UTF-8 encoded string.
 @return
     An UTF-8 encoded string after conversion.
 
-@throw zaf::Error
+@throw zaf::Win32Error
     Conversion fails.
 */
 std::string ToUTF8String(
@@ -62,7 +62,7 @@ Converts an UTF-8 encoded string to a wide string.
 @return
     A wide string after conversion.
 
-@throw zaf::Error
+@throw zaf::ErrorExtension
     Conversion fails.
 */
 std::wstring FromUTF8String(

@@ -6,13 +6,13 @@
 */
 
 #include <stdexcept>
-#include <zaf/base/error/error.h>
+#include <zaf/base/error/error_extension.h>
 
 namespace zaf {
 
 /**
-A pre-defined base class that inherits from both `std::runtime_error` and `zaf::Error`, providing a 
-convenient way to define concrete exception classes related to runtime errors.
+A pre-defined base class that inherits from both `std::runtime_error` and `zaf::ErrorExtension`, 
+providing a convenient way to define concrete exception classes related to runtime errors.
 
 @details
     To define a concrete runtime error exception class, users can follow the code shown below:
@@ -28,7 +28,7 @@ convenient way to define concrete exception classes related to runtime errors.
     `zaf::RuntimeErrorBase` is designed for inheritance purposes only, and it is not allow to be
     instantiated directly.
 */
-class RuntimeErrorBase : public std::runtime_error, public Error {
+class RuntimeErrorBase : public std::runtime_error, public ErrorExtension {
 public:
     /**
     Constructs an instance without any error information.
@@ -71,7 +71,7 @@ public:
     */
     explicit RuntimeErrorBase(const SourceLocation& location) noexcept : 
         runtime_error(nullptr), 
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -89,7 +89,7 @@ public:
     */
     RuntimeErrorBase(const std::string& message, const SourceLocation& location) :
         runtime_error(message),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -107,7 +107,7 @@ public:
     */
     RuntimeErrorBase(const char* message, const SourceLocation& location) :
         runtime_error(message),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 

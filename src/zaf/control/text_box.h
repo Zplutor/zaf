@@ -143,9 +143,6 @@ public:
 
     @param selection_option
         The option that controls the behavior when setting the selection range.
-
-    @throw zaf::Error
-        Thrown if the operation fails.
     */
     void SetSelectionRange(
         const Range& range,
@@ -169,9 +166,6 @@ public:
 
     @param selection_option
         The option that controls the behavior when setting the selection range.
-
-    @throw zaf::Error
-        Thrown if the operation fails.
 
     @details
         This method uses WordExtractor() to determine the word range.
@@ -210,9 +204,6 @@ public:
 
     @return
         The nearest text index found.
-
-    @throw zaf::Error
-        Thrown if the operation fails.
     */
     std::size_t FindIndexAtPosition(const Point& position) const;
 
@@ -225,9 +216,6 @@ public:
 
     @return
         Returns true if the position is inside the text string; otherwise returns false.
-
-    @throw af::Error
-        Thrown if the operation fails.
     */
     bool IsPositionInsideText(const Point& position) const;
 

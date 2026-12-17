@@ -5,8 +5,8 @@
 
 using namespace zaf;
 
-//Base error classes are not allowed to be instantiated.
-static_assert(!std::is_constructible_v<Error>);
+//Basic error classes are not allowed to be instantiated.
+static_assert(!std::is_constructible_v<ErrorExtension>);
 static_assert(!std::is_constructible_v<LogicErrorBase>);
 static_assert(!std::is_constructible_v<RuntimeErrorBase>);
 static_assert(!std::is_constructible_v<SystemErrorBase>);

@@ -342,7 +342,7 @@ public:
     @return
         The OLE interface.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Any error when getting the OLE interface.
     */
     rich_edit::OLEInterface GetOLEInterface() const;

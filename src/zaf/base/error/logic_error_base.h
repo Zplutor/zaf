@@ -6,13 +6,13 @@
 */
 
 #include <stdexcept>
-#include <zaf/base/error/error.h>
+#include <zaf/base/error/error_extension.h>
 
 namespace zaf {
 
 /**
-A pre-defined base class that inherits from both `std::logic_error` and `zaf::Error`, providing a 
-convenient way to define concrete exception classes related to logic errors.
+A pre-defined base class that inherits from both `std::logic_error` and `zaf::ErrorExtension`,
+providing a convenient way to define concrete exception classes related to logic errors.
 
 @details
     To define a concrete logic error exception class, users can follow the code shown below:
@@ -28,7 +28,7 @@ convenient way to define concrete exception classes related to logic errors.
     `zaf::LogicErrorBase` is designed for inheritance purposes only, and it is not allow to be 
     instantiated directly.
 */
-class LogicErrorBase : public std::logic_error, public Error {
+class LogicErrorBase : public std::logic_error, public ErrorExtension {
 public:
     /**
     Constructs an instance without any error information.
@@ -71,7 +71,7 @@ public:
     */
     explicit LogicErrorBase(const SourceLocation& location) noexcept : 
         logic_error(nullptr), 
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -89,7 +89,7 @@ public:
     */
     LogicErrorBase(const std::string& message, const SourceLocation& location) :
         logic_error(message), 
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -107,7 +107,7 @@ public:
     */
     LogicErrorBase(const char* message, const SourceLocation& location) :
         logic_error(message),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 

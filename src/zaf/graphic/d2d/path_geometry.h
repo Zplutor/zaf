@@ -34,7 +34,7 @@ public:
     /**
     Gets the number of figures.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Thrown if the operation fails.
     */
     std::size_t GetFigureCount() const;
@@ -42,7 +42,7 @@ public:
     /**
     Gets the number of segments.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Thrown if the operation fails.
     */
     std::size_t GetSegmentCount() const;
@@ -51,7 +51,7 @@ public:
     Retrieves the geometry sink that is used to populate the path geometry with figures and 
     segments.
 
-    @throw zaf::Error
+    @throw zaf::COMError
         Thrown if the operation fails.
     */
     GeometrySink Open();

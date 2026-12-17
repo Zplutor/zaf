@@ -6,13 +6,13 @@
 */
 
 #include <system_error>
-#include <zaf/base/error/error.h>
+#include <zaf/base/error/error_extension.h>
 
 namespace zaf {
 
 /**
-A pre-defined base class that inherits from both `std::system_error` and `zaf::Error`, providing a
-convenient way to define concrete exception classes related to system errors.
+A pre-defined base class that inherits from both `std::system_error` and `zaf::ErrorExtension`, 
+providing a convenient way to define concrete exception classes related to system errors.
 
 @details
     To define a concrete system error exception class, users can follow the code shown below:
@@ -41,7 +41,7 @@ convenient way to define concrete exception classes related to system errors.
     `std::runtime_error` in catch statements to catch exceptions inherit from either 
     `zaf::RuntimeErrorBase` or `zaf::SystemErrorBase`. 
 */
-class SystemErrorBase : public std::system_error, public Error {
+class SystemErrorBase : public std::system_error, public ErrorExtension {
 public:
     /**
     Constructs an instance with the specified error value and error category.
@@ -106,7 +106,7 @@ public:
         const SourceLocation& location) 
         :
         system_error(error_value, category),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -137,7 +137,7 @@ public:
         const SourceLocation& location)
         :
         system_error(error_value, category, message),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -186,7 +186,7 @@ public:
     */
     SystemErrorBase(const std::error_code& error_code, const SourceLocation& location) :
         system_error(error_code),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 
@@ -212,7 +212,7 @@ public:
         const SourceLocation& location)
         :
         system_error(error_code, message),
-        Error(location) {
+        ErrorExtension(location) {
 
     }
 

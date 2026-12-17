@@ -23,7 +23,7 @@ protected:
     @param control
         The control to which the parsed result will be set.
 
-    @throw zaf::Error
+    @throw zaf::ParseError
         Thrown if there are content nodes that cannot be parsed to a control.
 
     @remark

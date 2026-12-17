@@ -336,7 +336,7 @@ void RichEdit::PaintEmbeddedObjects(Canvas& canvas, const zaf::Rect& dirty_rect)
             );
         }
     }
-    catch (const zaf::Error&) {
+    catch (...) {
 
     }
 }

@@ -71,7 +71,7 @@ void ColorEditor::ChangeColorByEdit() {
 
         NotifyValueChanged(new_color);
     }
-    catch (const Error&) {
+    catch (...) {
         SetColorToEdit(color_square_->Color());
     }
 }

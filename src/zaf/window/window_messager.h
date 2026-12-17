@@ -46,7 +46,7 @@ public:
     @param lparam
         Additional message-specific information.
 
-    @throw zaf::Error
+    @throw zaf::Win32Error
         Thrown if posting the message fails.
     */
     void Post(UINT message_id, WPARAM wparam, LPARAM lparam);
@@ -57,7 +57,7 @@ public:
     @param mouse_message
         The mouse message containing information used to populate the WM_SETCURSOR message.
 
-    @throw zaf::Error
+    @throw zaf::Win32Error
         Thrown if the operation fails.
     */
     void PostWMSETCURSOR(const MouseMessage& mouse_message);

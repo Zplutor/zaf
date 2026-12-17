@@ -65,7 +65,7 @@ void ParsableValueEditor::ChangeValue() {
 
         NotifyValueChanged(new_value);
     }
-    catch (const Error&) {
+    catch (...) {
         rich_edit_->SetText(value_->ToString());
     }
 }
