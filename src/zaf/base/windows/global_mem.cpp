@@ -142,6 +142,8 @@ GlobalMem& GlobalMem::operator=(GlobalMem&& other) noexcept {
 
 std::size_t GlobalMem::Size() const {
 
+    ZAF_EXPECT(handle_);
+
     //It's curious that GlobalSize won't set last error to zero for discarded memory.
     SetLastError(0);
 
@@ -155,6 +157,8 @@ std::size_t GlobalMem::Size() const {
 
 
 void GlobalMem::ReAlloc(std::size_t new_size, GlobalMemFlags flags) {
+
+    ZAF_EXPECT(handle_);
 
     UINT system_flags{};
     if (!HasFlag(flags, GlobalMemFlags::NoZeroInit)) {
@@ -200,7 +204,9 @@ GlobalMem::operator bool() const noexcept {
 
 
 bool GlobalMem::IsDiscarded() const {
-    
+
+    ZAF_EXPECT(handle_);
+
     UINT flags = GlobalFlags(handle_);
     if (flags == GMEM_INVALID_HANDLE) {
         ZAF_THROW_WIN32_ERROR(GetLastError());
@@ -210,11 +216,15 @@ bool GlobalMem::IsDiscarded() const {
 
 
 GlobalMemLock<LPVOID> GlobalMem::Lock() {
+
+    ZAF_EXPECT(handle_);
     return GlobalMemLock<LPVOID>{ handle_, InnerLock() };
 }
 
 
 GlobalMemLock<LPCVOID> GlobalMem::Lock() const {
+
+    ZAF_EXPECT(handle_);
     return GlobalMemLock<LPCVOID>{ handle_, InnerLock() };
 }
 
@@ -230,6 +240,8 @@ LPVOID GlobalMem::InnerLock() const {
 
 
 std::wstring GlobalMem::InterpretAsString() const {
+
+    ZAF_EXPECT(handle_);
 
     // Lock the memory first, so that a discarded memory can be detected and a corresponding error
     // can be thrown before other errors.

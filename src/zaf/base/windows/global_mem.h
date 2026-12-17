@@ -102,6 +102,9 @@ public:
         A fixed memory instance. The actual size of the instance may be larger than the requested
         size.
 
+    @post
+        The returned instance is not null.
+
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
 
@@ -125,6 +128,9 @@ public:
     @return
         A movable memory instance. The actual size of the instance may be larger than the requested
         size.
+
+    @post
+        The returned instance is not null.
 
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
@@ -151,6 +157,9 @@ public:
         A fixed memory instance that contains the specified string. The string is null-terminated.
         The memory size may be larger than the size of the string.
 
+    @post
+        The returned instance is not null.
+
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
 
@@ -173,6 +182,9 @@ public:
     @return
         A movable memory instance that contains the specified string. The string is 
         null-terminated. The memory size may be larger than the size of the string.
+
+    @post
+        The returned instance is not null.
 
     @throw zaf::Win32Error
         Thrown if the memory allocation fails.
@@ -217,20 +229,31 @@ public:
 
     /**
     Constructs an instance by moving from another instance.
+
+    @param other
+        The other instance from which to move. It will be reset to null after moving.
     */
     GlobalMem(GlobalMem&& other) noexcept;
 
     /**
     Assigns the current instance by moving from another instance.
+
+    @param other
+        The other instance from which to move. It will be reset to null after moving.
     */
     GlobalMem& operator=(GlobalMem&& other) noexcept;
 
     /**
-    Gets the size of the GlobalMem.
+    Gets the size of the memory.
+
+    @pre
+        The instance is not null.
 
     @return
-        The actual size of the GlobalMem. It may be larger than the requested allocation size. The 
-        size of a discarded instance is zero.
+        The actual size of the memory. It may be larger than the requested allocation size. The 
+        size of a discarded memory is zero.
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to get the size.
@@ -245,6 +268,11 @@ public:
 
     @param flags
         The flags that control how the memory is re-allocated.
+
+    @pre
+        The instance is not null.
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to re-allocate.
@@ -278,7 +306,7 @@ public:
 
     @return
         The managed `HGLOBAL`. The ownership of the `HGLOBAL` is transferred to the caller, callers
-        should free the `HGLOBAL` manually.
+        must free the `HGLOBAL` manually.
     */
     [[nodiscard]]
     HGLOBAL Detach() noexcept;
@@ -292,7 +320,7 @@ public:
     HGLOBAL Handle() const noexcept;
 
     /**
-    The bool conversion operator that indicates whether the managed `HGLOBAL` is not null.
+    The bool conversion operator that indicates whether the instance is not null.
 
     @return
         True if the managed `HGLOBAL` is not null; otherwise, false.
@@ -300,10 +328,15 @@ public:
     explicit operator bool() const noexcept;
     
     /**
-    Indicates whether the GlobalMem is discarded.
+    Indicates whether the memory is discarded.
+
+    @pre 
+        The instance is not null.
 
     @return 
-        True if the GlobalMem is discarded; otherwise false.
+        True if the memory is discarded; otherwise false.
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to check.
@@ -311,27 +344,35 @@ public:
     bool IsDiscarded() const;
 
     /**
-    Locks the GlobalMem to gain read-write access to the memory.
+    Locks the memory to gain read-write access to its content.
+
+    @pre
+        The instance is not null.
 
     @return 
-        The `zaf::GlobalMemLock<LPVOID>` instance. Call its `Pointer()` method to obtain the 
-        pointer to the memory buffer.
+        The lock instance. Call its `Pointer()` method to obtain the pointer to the memory buffer.
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
-        Thrown if fails to lock. A discard GlobalMem cannot be locked.
+        Thrown if fails to lock. A discarded memory cannot be locked.
     */
     [[nodiscard]]
     GlobalMemLock<LPVOID> Lock();
 
     /**
-    Locks the GlobalMem to gain read-only access to the memory.
+    Locks the memory to gain read-only access to its content.
+
+    @pre
+        The instance is not null.
 
     @return 
-        The `zaf::GlobalMemLock<LPCVOID>` instance. Call its `Pointer()` method to obtain the 
-        pointer to the memory buffer.
+        The lock instance. Call its `Pointer()` method to obtain the pointer to the memory buffer.
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
-        Thrown if fails to lock. A discard GlobalMem cannot be locked.
+        Thrown if fails to lock. A discarded memory cannot be locked.
     */
     [[nodiscard]]
     GlobalMemLock<LPCVOID> Lock() const;
@@ -339,10 +380,15 @@ public:
     /**
     Interprets the content in the memory as a null-terminated string and converts it to a string.
 
+    @pre
+        The instance is not null.
+
     @return
         The string that is converted from the content in the memory.
 
     @throw std::bad_alloc
+
+    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to access the memory.

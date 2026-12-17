@@ -294,6 +294,13 @@ TEST(GlobalMemTest, Constructor_Precondition) {
 }
 
 
+TEST(GlobalMemTest, Size_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.Size(), PreconditionError);
+}
+
+
 TEST(GlobalMemTest, Constructor_ValidHandle) {
 
     HGLOBAL handle = GlobalAlloc(GMEM_MOVEABLE, 10);
@@ -304,6 +311,13 @@ TEST(GlobalMemTest, Constructor_ValidHandle) {
     }
     auto flags = GlobalFlags(handle);
     ASSERT_EQ(flags, GMEM_INVALID_HANDLE);
+}
+
+
+TEST(GlobalMemTest, ReAlloc_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.ReAlloc(1), PreconditionError);
 }
 
 
@@ -388,6 +402,23 @@ TEST(GlobalMemTest, ReAlloc_NoZeroInit) {
 }
 
 
+TEST(GlobalMemTest, IsDiscarded_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.IsDiscarded(), PreconditionError);
+}
+
+
+TEST(GlobalMemTest, Lock_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.Lock().Pointer(), PreconditionError);
+
+    const GlobalMem const_mem;
+    ASSERT_THROW(const_mem.Lock().Pointer(), PreconditionError);
+}
+
+
 TEST(GlobalMemTest, Lock_LockCount) {
 
     auto memory = zaf::GlobalMem::AllocMovable(10);
@@ -409,6 +440,13 @@ TEST(GlobalMemTest, Lock_LockCount) {
 
     flags = GlobalFlags(memory.Handle());
     ASSERT_EQ(flags & GMEM_LOCKCOUNT, 0);
+}
+
+
+TEST(GlobalMemTest, InterpretAsString_Precondition) {
+
+    GlobalMem mem;
+    ASSERT_THROW(mem.InterpretAsString(), PreconditionError);
 }
 
 
