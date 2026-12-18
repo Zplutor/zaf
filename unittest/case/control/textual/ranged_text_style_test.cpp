@@ -5,7 +5,7 @@
 #include <zaf/core/object/creation.h>
 #include <zaf/xml/xml_error.h>
 #include <zaf/xml/xml_reader.h>
-#include <zaf/base/windows/stream/memory_stream.h>
+#include <zaf/base/windows/com/stream/memory_stream.h>
 #include <zaf/xml/xml_writer.h>
 
 using namespace zaf;

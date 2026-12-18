@@ -1,4 +1,4 @@
-#include <zaf/base/windows/stream/internal/external_memory_stream.h>
+#include <zaf/base/windows/com/stream/internal/external_memory_stream.h>
 #include <zaf/base/error/precondition_error.h>
 
 namespace zaf::internal {

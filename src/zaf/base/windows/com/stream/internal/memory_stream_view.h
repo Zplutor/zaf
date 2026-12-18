@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zaf/base/windows/stream/internal/memory_stream_base.h>
+#include <zaf/base/windows/com/stream/internal/memory_stream_base.h>
 
 namespace zaf::internal {
 

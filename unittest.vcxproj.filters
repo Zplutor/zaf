@@ -112,7 +112,7 @@
     <Filter Include="case\xml">
       <UniqueIdentifier>{cc46a91c-6dab-4585-9fa8-b1b8d208ed5b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="case\base\windows\stream">
+    <Filter Include="case\base\windows\com\stream">
       <UniqueIdentifier>{e19dc5ac-99fc-4888-b76e-181ce3775fb9}</UniqueIdentifier>
     </Filter>
     <Filter Include="case\control\style">
@@ -565,11 +565,11 @@
     <ClCompile Include="unittest\case\xml\xml_reader_test.cpp">
       <Filter>case\xml</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\windows\stream\byte_array_stream_test.cpp">
-      <Filter>case\base\windows\stream</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\stream\byte_array_stream_test.cpp">
+      <Filter>case\base\windows\com\stream</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\windows\stream\external_memory_stream_test.cpp">
-      <Filter>case\base\windows\stream</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\stream\external_memory_stream_test.cpp">
+      <Filter>case\base\windows\com\stream</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\core\object\reflective_type_test.cpp">
       <Filter>case\core\object</Filter>
@@ -583,8 +583,8 @@
     <ClCompile Include="unittest\case\core\object\boxing\boxing_traits_test.cpp">
       <Filter>case\core\object\boxing</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\base\windows\stream\global_mem_stream_test.cpp">
-      <Filter>case\base\windows\stream</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\stream\global_mem_stream_test.cpp">
+      <Filter>case\base\windows\com\stream</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\control\control_style_test.cpp">
       <Filter>case\control</Filter>

@@ -4,7 +4,7 @@
 #include <zaf/base/code_page.h>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/base/non_copyable.h>
-#include <zaf/base/windows/stream/stream.h>
+#include <zaf/base/windows/com/stream/stream.h>
 #include <zaf/xml/xml_output_options.h>
 
 namespace zaf {

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <zaf/base/non_copyable.h>
-#include <zaf/base/windows/stream/i_memory_stream.h>
-#include <zaf/base/windows/stream/stream.h>
+#include <zaf/base/windows/com/stream/i_memory_stream.h>
+#include <zaf/base/windows/com/stream/stream.h>
 
 namespace zaf::internal {
 

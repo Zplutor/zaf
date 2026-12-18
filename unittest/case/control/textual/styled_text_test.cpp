@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <zaf/base/windows/stream/memory_stream.h>
+#include <zaf/base/windows/com/stream/memory_stream.h>
 #include <zaf/control/textual/styled_text.h>
 #include <zaf/core/object/creation.h>
 #include <zaf/xml/xml_error.h>

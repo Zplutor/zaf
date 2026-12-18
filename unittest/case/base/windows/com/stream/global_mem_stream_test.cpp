@@ -3,7 +3,7 @@
 #include <cstring>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
-#include <zaf/base/windows/stream/memory_stream.h>
+#include <zaf/base/windows/com/stream/memory_stream.h>
 
 using namespace zaf;
 

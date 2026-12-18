@@ -1,5 +1,5 @@
-#include <zaf/base/windows/stream/internal/memory_stream_base.h>
-#include <zaf/base/windows/stream/internal/memory_stream_view.h>
+#include <zaf/base/windows/com/stream/internal/memory_stream_base.h>
+#include <zaf/base/windows/com/stream/internal/memory_stream_view.h>
 
 namespace zaf::internal {
 
