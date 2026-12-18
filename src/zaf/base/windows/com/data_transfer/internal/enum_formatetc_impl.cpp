@@ -1,6 +1,6 @@
-#include <zaf/clipboard/internal/enum_formatetc_impl.h>
+#include <zaf/base/windows/com/data_transfer/internal/enum_formatetc_impl.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 
 EnumFORMATETCImpl::EnumFORMATETCImpl(std::shared_ptr<FormatItemList> format_items) :
     format_items_(std::move(format_items)) {

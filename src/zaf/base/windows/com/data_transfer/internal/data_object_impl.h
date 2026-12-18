@@ -1,9 +1,9 @@
 #pragma once
 
 #include <oleidl.h>
-#include <zaf/clipboard/internal/format_item.h>
+#include <zaf/base/windows/com/data_transfer/internal/format_item.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 
 class DataObjectImpl : public IDataObject {
 public:

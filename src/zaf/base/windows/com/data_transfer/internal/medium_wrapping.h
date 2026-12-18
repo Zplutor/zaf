@@ -2,7 +2,7 @@
 
 #include <ObjIdl.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 
 STGMEDIUM ShallowCopySTGMEDIUM(const STGMEDIUM& medium);
 

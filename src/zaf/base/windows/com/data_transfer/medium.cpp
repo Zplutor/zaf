@@ -1,6 +1,6 @@
 #include <zaf/base/windows/com/data_transfer/medium.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/clipboard/internal/medium_wrapping.h>
+#include <zaf/base/windows/com/data_transfer/internal/medium_wrapping.h>
 
 namespace zaf {
 
@@ -17,7 +17,7 @@ Medium Medium::FromGlobalMem(GlobalMem global_mem) {
 }
 
 
-Medium::Medium(const STGMEDIUM& inner) : inner_(clipboard::internal::WrapSTGMEDIUM(inner)) {
+Medium::Medium(const STGMEDIUM& inner) : inner_(internal::WrapSTGMEDIUM(inner)) {
 
 }
 
@@ -27,14 +27,14 @@ Medium::~Medium() {
 }
 
 
-Medium::Medium(const Medium& other) : inner_(clipboard::internal::ShallowCopySTGMEDIUM(other.inner_)) {
+Medium::Medium(const Medium& other) : inner_(internal::ShallowCopySTGMEDIUM(other.inner_)) {
 
 }
 
 
 Medium& Medium::operator=(const Medium& other) {
     if (this != &other) {
-        Reset(clipboard::internal::ShallowCopySTGMEDIUM(other.inner_));
+        Reset(internal::ShallowCopySTGMEDIUM(other.inner_));
     }
     return *this;
 }
@@ -55,7 +55,7 @@ Medium& Medium::operator=(Medium&& other) {
 
 void Medium::Reset(const STGMEDIUM& new_inner) {
     ReleaseStgMedium(&inner_);
-    inner_ = clipboard::internal::WrapSTGMEDIUM(new_inner);
+    inner_ = internal::WrapSTGMEDIUM(new_inner);
 }
 
 

@@ -1,11 +1,10 @@
 #include <gtest/gtest.h>
 #include <zaf/base/as.h>
 #include <zaf/base/windows/global_mem.h>
-#include <zaf/clipboard/internal/medium_wrapper.h>
+#include <zaf/base/windows/com/data_transfer/internal/medium_wrapper.h>
 #include <zaf/base/windows/com/data_transfer/medium.h>
 
 using namespace zaf;
-using namespace zaf::clipboard;
 
 namespace {
 
@@ -105,7 +104,7 @@ TEST(MediumTest, ConstructWithSTDMEDIUM) {
         Medium medium{ inner };
         ASSERT_EQ(medium.Type(), MediumType::GlobalMem);
         ASSERT_NE(medium.Inner().pUnkForRelease, nullptr);
-        auto wrapper = As<zaf::clipboard::internal::MediumWrapper>(medium.Inner().pUnkForRelease);
+        auto wrapper = As<zaf::internal::MediumWrapper>(medium.Inner().pUnkForRelease);
         ASSERT_NE(wrapper, nullptr);
     }
 

@@ -4,7 +4,7 @@
 #include <zaf/base/windows/com/data_transfer/data_descriptor.h>
 #include <zaf/base/windows/com/data_transfer/medium.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 
 class FormatItem {
 public:

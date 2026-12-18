@@ -115,6 +115,9 @@
     <Filter Include="case\base\windows\com\stream">
       <UniqueIdentifier>{e19dc5ac-99fc-4888-b76e-181ce3775fb9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="case\base\windows\com\data_transfer">
+      <UniqueIdentifier>{d7a41c83-2e56-4b09-8c14-6f3e9a0b5d72}</UniqueIdentifier>
+    </Filter>
     <Filter Include="case\control\style">
       <UniqueIdentifier>{28d12b99-c3b4-452a-a183-47a5fedaa28e}</UniqueIdentifier>
     </Filter>
@@ -415,11 +418,11 @@
     <ClCompile Include="unittest\case\base\windows\global_mem_test.cpp">
       <Filter>case\base\windows</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\medium_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\medium_test.cpp">
+      <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\format_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\format_test.cpp">
+      <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\clipboard\text_data_test.cpp">
       <Filter>case\clipboard</Filter>
@@ -436,8 +439,8 @@
     <ClCompile Include="unittest\case\control\rich_edit\internal\ole_helper_test.cpp">
       <Filter>case\control\rich_edit\internal</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\data_object_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\data_object_test.cpp">
+      <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\range_test.cpp">
       <Filter>case\base</Filter>

@@ -1,8 +1,8 @@
-#include <zaf/clipboard/internal/medium_wrapping.h>
+#include <zaf/base/windows/com/data_transfer/internal/medium_wrapping.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/clipboard/internal/medium_wrapper.h>
+#include <zaf/base/windows/com/data_transfer/internal/medium_wrapper.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 namespace {
 
 bool DoesSTGMEDIUMNeedWrapping(const STGMEDIUM& medium) {

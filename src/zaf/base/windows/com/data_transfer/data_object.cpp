@@ -2,7 +2,7 @@
 #include <zaf/base/as.h>
 #include <zaf/clipboard/clipboard.h>
 #include <zaf/base/windows/com/data_transfer/data_descriptor.h>
-#include <zaf/clipboard/internal/data_object_impl.h>
+#include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
 #include <zaf/clipboard/drop_files_data.h>
 #include <zaf/clipboard/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
@@ -10,7 +10,7 @@
 namespace zaf {
 
 DataObject DataObject::Create() {
-    return DataObject::FromPtr(MakeCOMPtr<clipboard::internal::DataObjectImpl>());
+    return DataObject::FromPtr(MakeCOMPtr<internal::DataObjectImpl>());
 }
 
 

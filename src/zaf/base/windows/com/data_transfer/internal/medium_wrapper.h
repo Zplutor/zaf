@@ -3,7 +3,7 @@
 #include <ObjIdl.h>
 #include <zaf/base/non_copyable.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 
 class MediumWrapper : public IUnknown, NonCopyableNonMovable {
 public:

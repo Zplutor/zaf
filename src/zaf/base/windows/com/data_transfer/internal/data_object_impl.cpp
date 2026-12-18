@@ -1,8 +1,8 @@
-#include <zaf/clipboard/internal/data_object_impl.h>
-#include <zaf/clipboard/internal/enum_formatetc_impl.h>
-#include <zaf/clipboard/internal/medium_wrapping.h>
+#include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
+#include <zaf/base/windows/com/data_transfer/internal/enum_formatetc_impl.h>
+#include <zaf/base/windows/com/data_transfer/internal/medium_wrapping.h>
 
-namespace zaf::clipboard::internal {
+namespace zaf::internal {
 namespace {
 
 Medium DeepCopyMedium(const FORMATETC& format, const STGMEDIUM& medium) {
