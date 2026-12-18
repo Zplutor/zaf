@@ -18,7 +18,7 @@ void SaveStyledTextToClipboard(textual::StyledText styled_text) {
     auto data_object = DataObject::Create();
 
     //Unicode text format.
-    data_object.SetData(DataDescriptor::FromFormatType(FormatType::Text), clipboard_data);
+    data_object.SetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), clipboard_data);
 
     //StyledText format.
     data_object.SetData(
@@ -56,7 +56,7 @@ bool LoadStyledTextFromClipboard(
                 continue;
             }
         }
-        else if (descriptor->FormatType() == FormatType::Text) {
+        else if (descriptor->FormatType() == ClipboardFormat::Text) {
             try {
                 TextData text_data;
                 data_object.GetData(*descriptor, text_data);

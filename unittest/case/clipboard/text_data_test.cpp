@@ -9,7 +9,7 @@ TEST(TextDataTest, WriteToMedium) {
 
     TextData text_data{ L"TextDataTest" };
 
-    auto format = DataDescriptor::FromFormatType(FormatType::Text, MediumType::GlobalMem);
+    auto format = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
     auto medium = text_data.WriteToMedium(format);
     ASSERT_EQ(medium.Type(), MediumType::GlobalMem);
     
@@ -26,7 +26,7 @@ TEST(TextDataTest, SaveToMediumUnsupportedFormat) {
 
     TextData text_data{ L"TextDataTest" };
     
-    auto format = DataDescriptor::FromFormatType(static_cast<FormatType>(0));
+    auto format = DataDescriptor::FromFormatType(ClipboardFormat::Indeterminate);
     ASSERT_THROW(text_data.WriteToMedium(format), InvalidOperationError);
 }
 
@@ -45,7 +45,7 @@ TEST(TextDataTest, ReadFromMedium) {
     auto medium = Medium::FromGlobalMem(std::move(global_mem));
 
     TextData text_data;
-    text_data.ReadFromMedium(medium, DataDescriptor::FromFormatType(FormatType::Text));
+    text_data.ReadFromMedium(medium, DataDescriptor::FromFormatType(ClipboardFormat::Text));
 
     ASSERT_EQ(text_data.Text(), TestString);
 }
@@ -55,6 +55,6 @@ TEST(TextDataTest, LoadFromMediumUnsupportedFormat) {
 
     TextData text_data;
     ASSERT_THROW(
-        text_data.ReadFromMedium({}, DataDescriptor::FromFormatType(FormatType::Indeterminate)),
+        text_data.ReadFromMedium({}, DataDescriptor::FromFormatType(ClipboardFormat::Indeterminate)),
         InvalidOperationError);
 }

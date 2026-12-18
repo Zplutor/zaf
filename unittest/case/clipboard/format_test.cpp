@@ -1,18 +1,19 @@
 #include <gtest/gtest.h>
 #include <zaf/clipboard/data_descriptor.h>
 
+using namespace zaf;
 using namespace zaf::clipboard;
 
 TEST(FormatTest, Equal) {
 
     {
-        auto format1 = DataDescriptor::FromFormatType(FormatType::Text, MediumType::GlobalMem);
-        auto format2 = DataDescriptor::FromFormatType(FormatType::Text, MediumType::GlobalMem);
+        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
+        auto format2 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
         ASSERT_TRUE(format1 == format2);
     }
 
     {
-        auto format1 = DataDescriptor::FromFormatType(FormatType::Text, MediumType::GlobalMem);
+        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
         FORMATETC format2{};
         format2.cfFormat = CF_UNICODETEXT;
         format2.tymed = TYMED_HGLOBAL;
@@ -26,7 +27,7 @@ TEST(FormatTest, Equal) {
 
 TEST(FormatTest, NotEqual) {
 
-    auto format1 = DataDescriptor::FromFormatType(FormatType::Text, MediumType::GlobalMem);
+    auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
 
     {
         FORMATETC format2 = format1.Inner();

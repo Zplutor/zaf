@@ -85,7 +85,7 @@ HRESULT OLECallbackImpl::QueryAcceptData(
 
     auto data_object = clipboard::DataObject::FromPtr(RetainCOMPtr(lpdataobj));
 
-    auto expected_format_type = static_cast<clipboard::FormatType>(*lpcfFormat);
+    auto expected_format_type = static_cast<ClipboardFormat>(*lpcfFormat);
 
     OperationResult operation_result{ OperationResult::Pending };
     if (fReally) {

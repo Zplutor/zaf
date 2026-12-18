@@ -10,7 +10,6 @@
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/clipboard/clipboard_data.h>
 #include <zaf/clipboard/data_descriptor_enumerator.h>
-#include <zaf/clipboard/format_type.h>
 
 namespace zaf::clipboard {
 

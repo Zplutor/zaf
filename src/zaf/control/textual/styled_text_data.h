@@ -15,7 +15,7 @@ A class reads and writes StyledText data in the clipboard.
 */
 class StyledTextData : public clipboard::ClipboardData {
 public:
-    static clipboard::FormatType FormatType();
+    static ClipboardFormat FormatType();
 
 public:
     StyledTextData() = default;

@@ -12,12 +12,12 @@ TEST(DropFilesDataTest, MediumTransfer) {
     
         DropFilesData source_data{ paths };
         auto medium = source_data.WriteToMedium(
-            DataDescriptor::FromFormatType(FormatType::DropFiles));
+            DataDescriptor::FromFormatType(ClipboardFormat::DropFiles));
 
         DropFilesData destination_data;
         destination_data.ReadFromMedium(
             medium, 
-            DataDescriptor::FromFormatType(FormatType::DropFiles));
+            DataDescriptor::FromFormatType(ClipboardFormat::DropFiles));
 
         return destination_data.GetFilePaths() == paths;
     };
@@ -36,7 +36,7 @@ TEST(DropFilesDataTest, SaveToMediumWithInvalidValue) {
     {
         DropFilesData data;
         ASSERT_THROW(
-            data.WriteToMedium(DataDescriptor::FromFormatType(FormatType::DropFiles)),
+            data.WriteToMedium(DataDescriptor::FromFormatType(ClipboardFormat::DropFiles)),
             InvalidDataError);
     }
 
@@ -44,7 +44,7 @@ TEST(DropFilesDataTest, SaveToMediumWithInvalidValue) {
     {
         DropFilesData data{ { L"Windows\\notepad.exe" }};
         ASSERT_THROW(data.WriteToMedium(
-            DataDescriptor::FromFormatType(FormatType::DropFiles)), 
+            DataDescriptor::FromFormatType(ClipboardFormat::DropFiles)), 
             InvalidDataError);
     }
 }
@@ -55,11 +55,11 @@ TEST(DropFilesDataTest, SaveToMediumWithUnsupportedArguments) {
     DropFilesData data{ { L"C:\\Windows\\Notepad.exe" } };
 
     ASSERT_THROW(data.WriteToMedium(
-        DataDescriptor::FromFormatType(FormatType::Text)),
+        DataDescriptor::FromFormatType(ClipboardFormat::Text)),
         InvalidOperationError);
 
     ASSERT_THROW(
-        data.WriteToMedium(DataDescriptor::FromFormatType(FormatType::DropFiles, MediumType::File)), 
+        data.WriteToMedium(DataDescriptor::FromFormatType(ClipboardFormat::DropFiles, MediumType::File)), 
         InvalidOperationError);
 }
 
@@ -71,10 +71,10 @@ TEST(DropFilesDataTest, LoadFromMediumWithUnsupportedArguments) {
 
     DropFilesData data;
     ASSERT_THROW(
-        data.ReadFromMedium(medium, DataDescriptor::FromFormatType(FormatType::Text)),
+        data.ReadFromMedium(medium, DataDescriptor::FromFormatType(ClipboardFormat::Text)),
         InvalidOperationError);
 
     ASSERT_THROW(
-        data.ReadFromMedium({}, DataDescriptor::FromFormatType(FormatType::DropFiles)),
+        data.ReadFromMedium({}, DataDescriptor::FromFormatType(ClipboardFormat::DropFiles)),
         InvalidOperationError);
 }

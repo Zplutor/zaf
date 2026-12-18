@@ -8,7 +8,6 @@
 #include <optional>
 #include <string_view>
 #include <zaf/clipboard/data_object.h>
-#include <zaf/clipboard/format_type.h>
 #include <zaf/core/object/object_type.h>
 
 namespace zaf::clipboard {

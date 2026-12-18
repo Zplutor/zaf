@@ -11,7 +11,7 @@ TextData::TextData(std::wstring text) : text_(std::move(text)) {
 
 Medium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
-    if (data_descriptor.FormatType() != FormatType::Text) {
+    if (data_descriptor.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -29,7 +29,7 @@ Medium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
 void TextData::ReadFromMedium(const Medium& medium, const DataDescriptor& data_descriptor) {
 
-    if (data_descriptor.FormatType() != FormatType::Text) {
+    if (data_descriptor.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

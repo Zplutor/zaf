@@ -13,7 +13,7 @@ DropFilesData::DropFilesData(std::vector<std::filesystem::path> file_paths) :
 
 Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
-    if (data_descriptor.FormatType() != FormatType::DropFiles) {
+    if (data_descriptor.FormatType() != ClipboardFormat::DropFiles) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -61,7 +61,7 @@ Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const
 
 void DropFilesData::ReadFromMedium(const Medium& medium, const DataDescriptor& data_descriptor) {
 
-    if (data_descriptor.FormatType() != FormatType::DropFiles) {
+    if (data_descriptor.FormatType() != ClipboardFormat::DropFiles) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

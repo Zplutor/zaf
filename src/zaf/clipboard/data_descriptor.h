@@ -7,7 +7,7 @@
 
 #include <objidl.h>
 #include <zaf/clipboard/data_aspect.h>
-#include <zaf/clipboard/format_type.h>
+#include <zaf/base/windows/clipboard/clipboard_format.h>
 #include <zaf/clipboard/medium_type.h>
 
 namespace zaf::clipboard {
@@ -32,7 +32,7 @@ public:
         The DataDescriptor with the specified format type, with its medium types set to 
         MediumType::GlobalMem.
     */
-    static DataDescriptor FromFormatType(clipboard::FormatType format_type) noexcept;
+    static DataDescriptor FromFormatType(ClipboardFormat format_type) noexcept;
 
     /**
     Creates a DataDescriptor with the specified format type and the specified medium types.
@@ -48,7 +48,7 @@ public:
         The DataDescriptor with the specified format type and medium types.
     */
     static DataDescriptor FromFormatType(
-        clipboard::FormatType format_type,
+        ClipboardFormat format_type,
         clipboard::MediumType medium_types) noexcept;
 
 public:
@@ -62,11 +62,11 @@ public:
     */
     explicit DataDescriptor(const FORMATETC& inner) noexcept;
 
-    clipboard::FormatType FormatType() const noexcept {
-        return static_cast<clipboard::FormatType>(inner_.cfFormat);
+    ClipboardFormat FormatType() const noexcept {
+        return ClipboardFormat{ inner_.cfFormat };
     }
 
-    void SetFormatType(clipboard::FormatType format_type) noexcept {
+    void SetFormatType(ClipboardFormat format_type) noexcept {
         inner_.cfFormat = static_cast<CLIPFORMAT>(format_type);
     }
 

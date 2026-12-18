@@ -226,6 +226,9 @@
     <Filter Include="zaf\graphic\internal">
       <UniqueIdentifier>{91286bba-edd5-4f62-8306-c441a40848c4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="zaf\base\windows\clipboard">
+      <UniqueIdentifier>{68627aab-a9fa-4983-bcd3-c878746ade8a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\zaf\application.cpp">
@@ -955,9 +958,6 @@
     <ClCompile Include="src\zaf\control\textual\styled_text_data.cpp">
       <Filter>zaf\control\textual</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\format_type.cpp">
-      <Filter>zaf\clipboard</Filter>
-    </ClCompile>
     <ClCompile Include="src\zaf\xml\xml_writer.cpp">
       <Filter>zaf\xml</Filter>
     </ClCompile>
@@ -1449,6 +1449,9 @@
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp">
       <Filter>zaf\base\windows\com</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp">
+      <Filter>zaf\base\windows\clipboard</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2264,9 +2267,6 @@
       <Filter>zaf\clipboard</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\data_descriptor.h">
-      <Filter>zaf\clipboard</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\format_type.h">
       <Filter>zaf\clipboard</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\data_object.h">
@@ -3348,6 +3348,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\stream\internal\memory_stream_view.h">
       <Filter>zaf\base\windows\com\stream\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\clipboard\clipboard_format.h">
+      <Filter>zaf\base\windows\clipboard</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

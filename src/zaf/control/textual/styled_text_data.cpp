@@ -6,8 +6,8 @@ using namespace zaf::clipboard;
 
 namespace zaf::textual {
 
-clipboard::FormatType StyledTextData::FormatType() {
-    static clipboard::FormatType format_type = MakeSharedFormatType(L"zaf.StyledText");
+ClipboardFormat StyledTextData::FormatType() {
+    static ClipboardFormat format_type = ClipboardFormat::RegisterFormat(L"zaf.StyledText");
     return format_type;
 }
 
@@ -28,7 +28,7 @@ Medium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) cons
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.FormatType() == FormatType::Text) {
+    if (data_descriptor.FormatType() == ClipboardFormat::Text) {
         return Medium::FromString(styled_text_.Text());
     }
     else if (data_descriptor.FormatType() == FormatType()) {
@@ -71,7 +71,7 @@ StyledText StyledTextData::ReadStyledText(
     const Medium& medium,
     const DataDescriptor& data_descriptor) {
 
-    if (data_descriptor.FormatType() == clipboard::FormatType::Text) {
+    if (data_descriptor.FormatType() == ClipboardFormat::Text) {
         return StyledText{ medium.ToString() };
     }
     else if (data_descriptor.FormatType() == FormatType()) {

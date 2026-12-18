@@ -56,6 +56,7 @@
     <ClCompile Include="src\zaf\application.cpp" />
     <ClCompile Include="src\zaf\base\base64.cpp" />
     <ClCompile Include="src\zaf\base\byte_array.cpp" />
+    <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
@@ -71,7 +72,6 @@
     <ClCompile Include="src\zaf\clipboard\drop_files_data.cpp" />
     <ClCompile Include="src\zaf\clipboard\data_descriptor.cpp" />
     <ClCompile Include="src\zaf\clipboard\data_descriptor_enumerator.cpp" />
-    <ClCompile Include="src\zaf\clipboard\format_type.cpp" />
     <ClCompile Include="src\zaf\clipboard\internal\enum_formatetc_impl.cpp" />
     <ClCompile Include="src\zaf\clipboard\internal\data_object_impl.cpp" />
     <ClCompile Include="src\zaf\clipboard\internal\medium_wrapping.cpp" />
@@ -478,6 +478,7 @@
     <ClInclude Include="src\zaf\base\error\invalid_type_error.h" />
     <ClInclude Include="src\zaf\base\error\not_found_error.h" />
     <ClInclude Include="src\zaf\base\error\invalid_operation_error.h" />
+    <ClInclude Include="src\zaf\base\windows\clipboard\clipboard_format.h" />
     <ClInclude Include="src\zaf\base\windows\com\com_library.h" />
     <ClInclude Include="src\zaf\base\windows\nt_error.h" />
     <ClInclude Include="src\zaf\base\error\precondition_error.h" />
@@ -539,7 +540,6 @@
     <ClInclude Include="src\zaf\clipboard\drop_files_data.h" />
     <ClInclude Include="src\zaf\clipboard\data_descriptor.h" />
     <ClInclude Include="src\zaf\clipboard\data_descriptor_enumerator.h" />
-    <ClInclude Include="src\zaf\clipboard\format_type.h" />
     <ClInclude Include="src\zaf\clipboard\internal\format_item.h" />
     <ClInclude Include="src\zaf\clipboard\internal\enum_formatetc_impl.h" />
     <ClInclude Include="src\zaf\clipboard\internal\data_object_impl.h" />

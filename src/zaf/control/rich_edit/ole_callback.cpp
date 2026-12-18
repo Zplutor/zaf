@@ -5,7 +5,7 @@ namespace zaf::rich_edit {
 OperationResult OLECallback::CanInsertClipboardData(
     ClipboardOperation operation,
     const clipboard::DataObject& data_object,
-    clipboard::FormatType format_type) {
+    ClipboardFormat format_type) {
 
     return OperationResult::Pending;
 }
@@ -14,7 +14,7 @@ OperationResult OLECallback::CanInsertClipboardData(
 OperationResult OLECallback::InsertClipboardData(
     ClipboardOperation operation,
     const clipboard::DataObject& data_object,
-    clipboard::FormatType& format_type) {
+    ClipboardFormat& format_type) {
 
     return OperationResult::Pending;
 }

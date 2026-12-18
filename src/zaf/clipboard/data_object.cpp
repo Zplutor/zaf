@@ -65,13 +65,13 @@ void DataObject::SetData(const DataDescriptor& data_descriptor, Medium medium) {
 std::wstring DataObject::GetText() const {
 
     TextData text_data;
-    GetData(DataDescriptor::FromFormatType(FormatType::Text), text_data);
+    GetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), text_data);
     return text_data.Detach();
 }
 
 
 void DataObject::SetText(std::wstring text) {
-    SetData(DataDescriptor::FromFormatType(FormatType::Text), TextData{ std::move(text) });
+    SetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), TextData{ std::move(text) });
 }
 
 }

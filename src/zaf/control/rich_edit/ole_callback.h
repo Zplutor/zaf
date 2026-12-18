@@ -53,7 +53,7 @@ public:
     virtual OperationResult CanInsertClipboardData(
         ClipboardOperation operation,
         const clipboard::DataObject& data_object,
-        clipboard::FormatType format_type);
+        ClipboardFormat format_type);
 
     /**
     Inserts specified clipboard data to the rich edit.
@@ -80,7 +80,7 @@ public:
     virtual OperationResult InsertClipboardData(
         ClipboardOperation operation,
         const clipboard::DataObject& data_object,
-        clipboard::FormatType& format_type);
+        ClipboardFormat& format_type);
 
     /**
     Gets clipboard data for specified text range in rich edit.
