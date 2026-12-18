@@ -5,7 +5,7 @@ namespace zaf::textual {
 
 PastingInfo::PastingInfo(
     std::shared_ptr<TextBox> source,
-    clipboard::DataObject data_object)
+    zaf::DataObject data_object)
     :
     EventInfo(std::move(source)),
     data_object_(std::move(data_object)),

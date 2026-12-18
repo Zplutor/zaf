@@ -2,7 +2,7 @@
 #include <zaf/base/as.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/clipboard/internal/medium_wrapper.h>
-#include <zaf/clipboard/medium.h>
+#include <zaf/base/windows/com/data_transfer/medium.h>
 
 using namespace zaf;
 using namespace zaf::clipboard;

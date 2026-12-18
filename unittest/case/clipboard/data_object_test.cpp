@@ -1,9 +1,10 @@
 #include <gtest/gtest.h>
 #include <zaf/base/as.h>
 #include <zaf/clipboard/clipboard.h>
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 #include <zaf/clipboard/text_data.h>
 
+using namespace zaf;
 using namespace zaf::clipboard;
 
 TEST(DataObjectTest, Create) {

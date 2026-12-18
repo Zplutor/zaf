@@ -21,12 +21,11 @@ public:
     StyledTextData() = default;
     explicit StyledTextData(StyledText styled_text);
 
-    clipboard::Medium WriteToMedium(
-        const clipboard::DataDescriptor& data_descriptor) const override;
+    Medium WriteToMedium(const DataDescriptor& data_descriptor) const override;
 
     void ReadFromMedium(
-        const clipboard::Medium& medium,
-        const clipboard::DataDescriptor& data_descriptor) override;
+        const Medium& medium,
+        const DataDescriptor& data_descriptor) override;
 
     [[nodiscard]]
     StyledText Detach() {
@@ -34,13 +33,13 @@ public:
     }
 
 private:
-    clipboard::Medium WriteToStyledTextFormat() const;
+    Medium WriteToStyledTextFormat() const;
 
     static StyledText ReadStyledText(
-        const clipboard::Medium& medium,
-        const clipboard::DataDescriptor& data_descriptor);
+        const Medium& medium,
+        const DataDescriptor& data_descriptor);
 
-    static StyledText ReadWithStyledTextFormat(const clipboard::Medium& medium);
+    static StyledText ReadWithStyledTextFormat(const Medium& medium);
 
 private:
     StyledText styled_text_;

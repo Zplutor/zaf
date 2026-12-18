@@ -196,6 +196,9 @@
     <Filter Include="zaf\base\windows\com">
       <UniqueIdentifier>{a6c3e8d1-4b27-4f90-9c15-2d8e7a1b6f04}</UniqueIdentifier>
     </Filter>
+    <Filter Include="zaf\base\windows\com\data_transfer">
+      <UniqueIdentifier>{c4e8a1b2-7d35-4f6a-9e18-3b7c2d5a8f01}</UniqueIdentifier>
+    </Filter>
     <Filter Include="zaf\rx\thread">
       <UniqueIdentifier>{917a0620-aacd-4d62-8bb9-4bce337ab382}</UniqueIdentifier>
     </Filter>
@@ -748,8 +751,8 @@
     <ClCompile Include="src\zaf\control\rich_edit\internal\ole_callback_impl.cpp">
       <Filter>zaf\control\rich_edit\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\medium.cpp">
-      <Filter>zaf\clipboard</Filter>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\medium.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\clipboard\internal\medium_wrapping.cpp">
       <Filter>zaf\clipboard\internal</Filter>
@@ -757,8 +760,8 @@
     <ClCompile Include="src\zaf\clipboard\text_data.cpp">
       <Filter>zaf\clipboard</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\data_object.cpp">
-      <Filter>zaf\clipboard</Filter>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_object.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\clipboard\internal\enum_formatetc_impl.cpp">
       <Filter>zaf\clipboard\internal</Filter>
@@ -766,11 +769,11 @@
     <ClCompile Include="src\zaf\clipboard\internal\data_object_impl.cpp">
       <Filter>zaf\clipboard\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\data_descriptor.cpp">
-      <Filter>zaf\clipboard</Filter>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\data_descriptor_enumerator.cpp">
-      <Filter>zaf\clipboard</Filter>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\clipboard\drop_files_data.cpp">
       <Filter>zaf\clipboard</Filter>
@@ -2251,14 +2254,14 @@
     <ClInclude Include="src\zaf\base\windows\global_mem.h">
       <Filter>zaf\base\windows</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\medium.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\internal\medium_wrapping.h">
       <Filter>zaf\clipboard\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\medium_type.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium_type.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\clipboard_data.h">
       <Filter>zaf\clipboard</Filter>
@@ -2266,11 +2269,11 @@
     <ClInclude Include="src\zaf\clipboard\text_data.h">
       <Filter>zaf\clipboard</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\data_descriptor.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\data_object.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_object.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\internal\enum_formatetc_impl.h">
       <Filter>zaf\clipboard\internal</Filter>
@@ -2284,8 +2287,8 @@
     <ClInclude Include="src\zaf\clipboard\internal\medium_wrapper.h">
       <Filter>zaf\clipboard\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\data_descriptor_enumerator.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\drop_files_data.h">
       <Filter>zaf\clipboard</Filter>
@@ -2536,8 +2539,8 @@
     <ClInclude Include="src\zaf\control\textual\styled_text_data.h">
       <Filter>zaf\control\textual</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\data_aspect.h">
-      <Filter>zaf\clipboard</Filter>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_aspect.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\textual\default_text_style.h">
       <Filter>zaf\control\textual</Filter>

@@ -1,6 +1,6 @@
-#include <zaf/clipboard/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 namespace {
 
 bool AreFORMATETCsEqual(const FORMATETC& format1, const FORMATETC& format2) {
@@ -16,13 +16,13 @@ bool AreFORMATETCsEqual(const FORMATETC& format1, const FORMATETC& format2) {
 
 
 DataDescriptor DataDescriptor::FromFormatType(ClipboardFormat format_type) noexcept {
-    return FromFormatType(format_type, clipboard::MediumType::GlobalMem);
+    return FromFormatType(format_type, MediumType::GlobalMem);
 }
 
 
 DataDescriptor DataDescriptor::FromFormatType(
     ClipboardFormat format_type,
-    clipboard::MediumType medium_types) noexcept {
+    MediumType medium_types) noexcept {
 
     DataDescriptor result;
     result.SetFormatType(format_type);

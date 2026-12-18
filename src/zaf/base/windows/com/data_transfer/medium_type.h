@@ -2,13 +2,13 @@
 
 /**
 @file
-    Defines the enum zaf::clipboard::MediumType.
+    Defines the enum zaf::MediumType.
 */
 
 #include <ObjIdl.h>
 #include <zaf/base/flags_enum.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 enum class MediumType {
     Null = TYMED_NULL,

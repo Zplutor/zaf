@@ -2,15 +2,15 @@
 
 /**
 @file
-    Defines the class zaf::clipboard::DataDescriptor.
+    Defines the class zaf::DataDescriptor.
 */
 
 #include <objidl.h>
-#include <zaf/clipboard/data_aspect.h>
+#include <zaf/base/windows/com/data_transfer/data_aspect.h>
 #include <zaf/base/windows/clipboard/clipboard_format.h>
-#include <zaf/clipboard/medium_type.h>
+#include <zaf/base/windows/com/data_transfer/medium_type.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 /**
 An encapsulation class for the FORMATETC structure that describes various attributes of a clipboard
@@ -49,7 +49,7 @@ public:
     */
     static DataDescriptor FromFormatType(
         ClipboardFormat format_type,
-        clipboard::MediumType medium_types) noexcept;
+        MediumType medium_types) noexcept;
 
 public:
     /**
@@ -71,10 +71,10 @@ public:
     }
 
     MediumType MediumTypes() const noexcept {
-        return static_cast<clipboard::MediumType>(inner_.tymed);
+        return static_cast<MediumType>(inner_.tymed);
     }
 
-    void SetMediumTypes(clipboard::MediumType medium_type) noexcept {
+    void SetMediumTypes(MediumType medium_type) noexcept {
         inner_.tymed = static_cast<DWORD>(medium_type);
     }
 

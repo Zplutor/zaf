@@ -1,8 +1,7 @@
 #include <gtest/gtest.h>
-#include <zaf/clipboard/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
 
 using namespace zaf;
-using namespace zaf::clipboard;
 
 TEST(FormatTest, Equal) {
 

@@ -6,9 +6,9 @@
 #include <string_view>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/non_copyable.h>
-#include <zaf/clipboard/medium_type.h>
+#include <zaf/base/windows/com/data_transfer/medium_type.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 class Medium {
 public:

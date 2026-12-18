@@ -2,12 +2,12 @@
 
 /**
 @file
-    Defines the enum zaf::clipboard::DataAspect.
+    Defines the enum zaf::DataAspect.
 */
 
 #include <objidl.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 enum class DataAspect {
     Content = DVASPECT_CONTENT,

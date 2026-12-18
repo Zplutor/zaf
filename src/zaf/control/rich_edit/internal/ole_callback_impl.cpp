@@ -1,6 +1,6 @@
 #include <zaf/control/rich_edit/internal/ole_callback_impl.h>
 #include <zaf/base/as.h>
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 #include <zaf/clipboard/drop_files_data.h>
 
 namespace zaf::rich_edit::internal {
@@ -83,7 +83,7 @@ HRESULT OLECallbackImpl::QueryAcceptData(
         return E_NOTIMPL;
     }
 
-    auto data_object = clipboard::DataObject::FromPtr(RetainCOMPtr(lpdataobj));
+    auto data_object = DataObject::FromPtr(RetainCOMPtr(lpdataobj));
 
     auto expected_format_type = static_cast<ClipboardFormat>(*lpcfFormat);
 
@@ -129,7 +129,7 @@ HRESULT OLECallbackImpl::GetClipboardData(
         return E_NOTIMPL;
     }
 
-    auto data_object = clipboard::DataObject::Create();
+    auto data_object = DataObject::Create();
     auto operation_result = callback->GetClipboardData(
         static_cast<ClipboardOperation>(reco),
         Range::FromCHARRANGE(*lpchrg),

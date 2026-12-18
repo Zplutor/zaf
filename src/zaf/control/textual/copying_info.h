@@ -8,7 +8,7 @@
 #include <optional>
 #include <zaf/core/event/event_info.h>
 #include <zaf/base/range.h>
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 
 namespace zaf {
 
@@ -41,11 +41,11 @@ public:
         return selection_range_;
     }
 
-    const std::optional<clipboard::DataObject>& DataObject() const {
+    const std::optional<zaf::DataObject>& DataObject() const {
         return *data_object_;
     }
 
-    void SetDataObject(clipboard::DataObject data_object) const {
+    void SetDataObject(zaf::DataObject data_object) const {
         *data_object_ = std::move(data_object);
     }
 
@@ -65,7 +65,7 @@ public:
 
 private:
     std::shared_ptr<bool> is_handled_;
-    std::shared_ptr<std::optional<clipboard::DataObject>> data_object_;
+    std::shared_ptr<std::optional<zaf::DataObject>> data_object_;
     Range selection_range_;
 };
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <zaf/core/event/event_info.h>
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 
 namespace zaf {
 
@@ -13,9 +13,9 @@ class PastingInfo : public EventInfo {
 public:
     PastingInfo(
         std::shared_ptr<TextBox> source,
-        clipboard::DataObject data_object);
+        zaf::DataObject data_object);
 
-    const clipboard::DataObject& DataObject() const {
+    const zaf::DataObject& DataObject() const {
         return data_object_;
     }
 
@@ -35,7 +35,7 @@ public:
 
 private:
     std::shared_ptr<bool> is_handled_;
-    clipboard::DataObject data_object_;
+    zaf::DataObject data_object_;
 };
 
 }

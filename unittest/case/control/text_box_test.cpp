@@ -726,7 +726,7 @@ TEST(TextBoxTest, CopingEvent) {
     ASSERT_EQ(clipboard::Clipboard::GetText(), L"");
 
     sub = control->CopyingEvent().Subscribe([](const CopyingInfo& event_info) {
-        auto data_object = clipboard::DataObject::Create();
+        auto data_object = DataObject::Create();
         data_object.SetText(L"text from copying event");
         event_info.SetDataObject(std::move(data_object));
         event_info.MarkAsHandled();
@@ -767,10 +767,10 @@ TEST(TextBoxTest, Paste) {
     ASSERT_FALSE(control->Paste());
 
     //Can not paste incompatible content.
-    auto data_object = zaf::clipboard::DataObject::Create();
+    auto data_object = zaf::DataObject::Create();
     data_object.SetData(
-        zaf::clipboard::DataDescriptor::FromFormatType(zaf::ClipboardFormat::MakePrivateFormat(101)),
-        zaf::clipboard::Medium::FromString(L""));
+        zaf::DataDescriptor::FromFormatType(zaf::ClipboardFormat::MakePrivateFormat(101)),
+        zaf::Medium::FromString(L""));
     zaf::clipboard::Clipboard::SetDataObject(data_object);
     control->SetIsEditable(true);
     ASSERT_FALSE(control->Paste());

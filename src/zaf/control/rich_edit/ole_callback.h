@@ -1,7 +1,7 @@
 #pragma once
 
 #include <zaf/base/non_copyable.h>
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 #include <zaf/control/rich_edit.h>
 
 namespace zaf::rich_edit {
@@ -52,7 +52,7 @@ public:
     */
     virtual OperationResult CanInsertClipboardData(
         ClipboardOperation operation,
-        const clipboard::DataObject& data_object,
+        const DataObject& data_object,
         ClipboardFormat format_type);
 
     /**
@@ -79,7 +79,7 @@ public:
     */
     virtual OperationResult InsertClipboardData(
         ClipboardOperation operation,
-        const clipboard::DataObject& data_object,
+        const DataObject& data_object,
         ClipboardFormat& format_type);
 
     /**
@@ -104,7 +104,7 @@ public:
     virtual OperationResult GetClipboardData(
         ClipboardOperation operation,
         const Range& text_range,
-        clipboard::DataObject& data_object);
+        DataObject& data_object);
 
 private:
     friend class RichEdit;

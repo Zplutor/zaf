@@ -1,8 +1,8 @@
 #pragma once
 
 #include <vector>
-#include <zaf/clipboard/data_descriptor.h>
-#include <zaf/clipboard/medium.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/medium.h>
 
 namespace zaf::clipboard::internal {
 
@@ -23,8 +23,8 @@ public:
     }
 
 private:
-    clipboard::DataDescriptor format_;
-    clipboard::Medium medium_;
+    zaf::DataDescriptor format_;
+    zaf::Medium medium_;
 };
 
 using FormatItemList = std::vector<FormatItem>;

@@ -5,8 +5,8 @@
     Defines the class zaf::clipboard::ClipboardData.
 */
 
-#include <zaf/clipboard/data_descriptor.h>
-#include <zaf/clipboard/medium.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/medium.h>
 
 namespace zaf::clipboard {
 

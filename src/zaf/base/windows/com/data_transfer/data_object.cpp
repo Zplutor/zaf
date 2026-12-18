@@ -1,16 +1,16 @@
-#include <zaf/clipboard/data_object.h>
+#include <zaf/base/windows/com/data_transfer/data_object.h>
 #include <zaf/base/as.h>
 #include <zaf/clipboard/clipboard.h>
-#include <zaf/clipboard/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
 #include <zaf/clipboard/internal/data_object_impl.h>
 #include <zaf/clipboard/drop_files_data.h>
 #include <zaf/clipboard/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 DataObject DataObject::Create() {
-    return DataObject::FromPtr(MakeCOMPtr<internal::DataObjectImpl>());
+    return DataObject::FromPtr(MakeCOMPtr<clipboard::internal::DataObjectImpl>());
 }
 
 
@@ -24,7 +24,7 @@ DataDescriptorEnumerator DataObject::EnumerateDataDescriptors() const {
 }
 
 
-void DataObject::GetData(const DataDescriptor& data_descriptor, ClipboardData& data) const {
+void DataObject::GetData(const DataDescriptor& data_descriptor, clipboard::ClipboardData& data) const {
 
     auto medium = GetData(data_descriptor);
     data.ReadFromMedium(medium, data_descriptor);
@@ -43,7 +43,7 @@ Medium DataObject::GetData(const DataDescriptor& data_descriptor) const {
 }
 
 
-void DataObject::SetData(const DataDescriptor& data_descriptor, const ClipboardData& data) {
+void DataObject::SetData(const DataDescriptor& data_descriptor, const clipboard::ClipboardData& data) {
     SetData(data_descriptor, data.WriteToMedium(data_descriptor));
 }
 
@@ -64,14 +64,14 @@ void DataObject::SetData(const DataDescriptor& data_descriptor, Medium medium) {
 
 std::wstring DataObject::GetText() const {
 
-    TextData text_data;
+    clipboard::TextData text_data;
     GetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), text_data);
     return text_data.Detach();
 }
 
 
 void DataObject::SetText(std::wstring text) {
-    SetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), TextData{ std::move(text) });
+    SetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), clipboard::TextData{ std::move(text) });
 }
 
 }

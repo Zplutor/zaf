@@ -30,7 +30,7 @@ void SaveStyledTextToClipboard(textual::StyledText styled_text) {
 
 
 bool LoadStyledTextFromClipboard(
-    const clipboard::DataObject& data_object,
+    const DataObject& data_object,
     textual::StyledText& styled_text, 
     bool& is_styled_text) {
 

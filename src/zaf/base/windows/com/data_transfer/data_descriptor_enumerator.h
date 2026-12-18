@@ -2,16 +2,16 @@
 
 /**
 @file
-    Defines the class zaf::clipboard::DataDescriptorEnumerator.
+    Defines the class zaf::DataDescriptorEnumerator.
 */
 
 #include <ObjIdl.h>
 #include <optional>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/com_ptr.h>
-#include <zaf/clipboard/data_descriptor.h>
+#include <zaf/base/windows/com/data_transfer/data_descriptor.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 class DataDescriptorEnumerator {
 public:
