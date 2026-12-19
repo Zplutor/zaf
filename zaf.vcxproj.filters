@@ -751,7 +751,7 @@
     <ClCompile Include="src\zaf\control\rich_edit\internal\ole_callback_impl.cpp">
       <Filter>zaf\control\rich_edit\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\medium.cpp">
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.cpp">
@@ -2254,13 +2254,13 @@
     <ClInclude Include="src\zaf\base\windows\global_mem.h">
       <Filter>zaf\base\windows</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.h">
       <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium_type.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\clipboard_data.h">

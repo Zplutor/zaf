@@ -9,9 +9,9 @@ TEST(TextDataTest, WriteToMedium) {
 
     TextData text_data{ L"TextDataTest" };
 
-    auto format = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
+    auto format = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
     auto medium = text_data.WriteToMedium(format);
-    ASSERT_EQ(medium.Type(), MediumType::GlobalMem);
+    ASSERT_EQ(medium.Type(), StorageMediumType::GlobalMem);
     
     std::wstring text;
     medium.VisitGlobalMem([&text](const GlobalMem& global_mem) {
@@ -42,7 +42,7 @@ TEST(TextDataTest, ReadFromMedium) {
         std::memcpy(lock.Pointer(), TestString, buffer_size);
     }
 
-    auto medium = Medium::FromGlobalMem(std::move(global_mem));
+    auto medium = StorageMedium::FromGlobalMem(std::move(global_mem));
 
     TextData text_data;
     text_data.ReadFromMedium(medium, DataDescriptor::FromFormatType(ClipboardFormat::Text));

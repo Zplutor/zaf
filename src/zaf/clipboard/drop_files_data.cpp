@@ -11,7 +11,7 @@ DropFilesData::DropFilesData(std::vector<std::filesystem::path> file_paths) :
 }
 
 
-Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const {
+StorageMedium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
     if (data_descriptor.FormatType() != ClipboardFormat::DropFiles) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
@@ -21,7 +21,7 @@ Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (!HasFlag(data_descriptor.MediumTypes(), MediumType::GlobalMem)) {
+    if (!HasFlag(data_descriptor.MediumTypes(), StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -55,11 +55,11 @@ Medium DropFilesData::WriteToMedium(const DataDescriptor& data_descriptor) const
         std::memcpy(drop_files_info + 1, paths_buffer.data(), total_buffer_size);
     }
 
-    return Medium::FromGlobalMem(std::move(global_mem));
+    return StorageMedium::FromGlobalMem(std::move(global_mem));
 }
 
 
-void DropFilesData::ReadFromMedium(const Medium& medium, const DataDescriptor& data_descriptor) {
+void DropFilesData::ReadFromMedium(const StorageMedium& medium, const DataDescriptor& data_descriptor) {
 
     if (data_descriptor.FormatType() != ClipboardFormat::DropFiles) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
@@ -69,7 +69,7 @@ void DropFilesData::ReadFromMedium(const Medium& medium, const DataDescriptor& d
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (medium.Type() != MediumType::GlobalMem) {
+    if (medium.Type() != StorageMediumType::GlobalMem) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

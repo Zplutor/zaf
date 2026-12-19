@@ -8,7 +8,7 @@
 #include <objidl.h>
 #include <zaf/base/windows/com/data_transfer/data_aspect.h>
 #include <zaf/base/windows/clipboard/clipboard_format.h>
-#include <zaf/base/windows/com/data_transfer/medium_type.h>
+#include <zaf/base/windows/com/data_transfer/storage_medium_type.h>
 
 namespace zaf {
 
@@ -30,7 +30,7 @@ public:
 
     @return
         The DataDescriptor with the specified format type, with its medium types set to 
-        MediumType::GlobalMem.
+        StorageMediumType::GlobalMem.
     */
     static DataDescriptor FromFormatType(ClipboardFormat format_type) noexcept;
 
@@ -49,7 +49,7 @@ public:
     */
     static DataDescriptor FromFormatType(
         ClipboardFormat format_type,
-        MediumType medium_types) noexcept;
+        StorageMediumType medium_types) noexcept;
 
 public:
     /**
@@ -70,11 +70,11 @@ public:
         inner_.cfFormat = static_cast<CLIPFORMAT>(format_type);
     }
 
-    MediumType MediumTypes() const noexcept {
-        return static_cast<MediumType>(inner_.tymed);
+    StorageMediumType MediumTypes() const noexcept {
+        return static_cast<StorageMediumType>(inner_.tymed);
     }
 
-    void SetMediumTypes(MediumType medium_type) noexcept {
+    void SetMediumTypes(StorageMediumType medium_type) noexcept {
         inner_.tymed = static_cast<DWORD>(medium_type);
     }
 

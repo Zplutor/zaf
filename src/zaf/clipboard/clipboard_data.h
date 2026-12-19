@@ -6,7 +6,7 @@
 */
 
 #include <zaf/base/windows/com/data_transfer/data_descriptor.h>
-#include <zaf/base/windows/com/data_transfer/medium.h>
+#include <zaf/base/windows/com/data_transfer/storage_medium.h>
 
 namespace zaf::clipboard {
 
@@ -59,7 +59,7 @@ public:
            according to other attributes. If the content is invalid, for example, if the content 
            is empty, throw zaf::InvalidDataError.
     */
-    virtual Medium WriteToMedium(const DataDescriptor& data_descriptor) const = 0;
+    virtual StorageMedium WriteToMedium(const DataDescriptor& data_descriptor) const = 0;
 
     /**
     Reads data from the specified medium according to the specified data descriptor.
@@ -100,7 +100,7 @@ public:
            attributes. If the content in medium is invalid, for example, if the content is empty, 
            throw zaf::InvalidDataError.
     */
-    virtual void ReadFromMedium(const Medium& medium, const DataDescriptor& data_descriptor) = 0;
+    virtual void ReadFromMedium(const StorageMedium& medium, const DataDescriptor& data_descriptor) = 0;
 };
 
 }

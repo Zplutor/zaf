@@ -75,7 +75,7 @@
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\medium.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium.cpp" />
     <ClCompile Include="src\zaf\clipboard\text_data.cpp" />
     <ClCompile Include="src\zaf\control\arrow_direction.cpp" />
     <ClCompile Include="src\zaf\control\button.cpp" />
@@ -545,8 +545,8 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapper.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\medium_type.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.h" />
     <ClInclude Include="src\zaf\clipboard\text_data.h" />
     <ClInclude Include="src\zaf\config.h" />
     <ClInclude Include="src\zaf\control\anchor.h" />

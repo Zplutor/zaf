@@ -31,7 +31,7 @@ void DataObject::GetData(const DataDescriptor& data_descriptor, clipboard::Clipb
 }
 
 
-Medium DataObject::GetData(const DataDescriptor& data_descriptor) const {
+StorageMedium DataObject::GetData(const DataDescriptor& data_descriptor) const {
 
     auto descriptor_inner = data_descriptor.Inner();
 
@@ -39,7 +39,7 @@ Medium DataObject::GetData(const DataDescriptor& data_descriptor) const {
     HRESULT hresult = Ptr()->GetData(&descriptor_inner, &medium_inner);
     ZAF_THROW_IF_COM_ERROR(hresult);
 
-    return Medium{ medium_inner };
+    return StorageMedium{ medium_inner };
 }
 
 
@@ -48,7 +48,7 @@ void DataObject::SetData(const DataDescriptor& data_descriptor, const clipboard:
 }
 
 
-void DataObject::SetData(const DataDescriptor& data_descriptor, Medium medium) {
+void DataObject::SetData(const DataDescriptor& data_descriptor, StorageMedium medium) {
 
     auto descriptor_inner = data_descriptor.Inner();
     auto medium_inner = medium.Inner();

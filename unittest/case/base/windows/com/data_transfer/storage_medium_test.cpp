@@ -2,7 +2,7 @@
 #include <zaf/base/as.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/windows/com/data_transfer/internal/medium_wrapper.h>
-#include <zaf/base/windows/com/data_transfer/medium.h>
+#include <zaf/base/windows/com/data_transfer/storage_medium.h>
 
 using namespace zaf;
 
@@ -71,7 +71,7 @@ STGMEDIUM CreateGlobalMemSTGMEDIUM() {
 
 //Make sure that the memory of lpszFileName field of STGMEDIUM is managed by 
 //CoTaskMemAlloc()/CoTaskMemFree()
-TEST(MediumTest, STGMEDIUM_ReleaseFile) {
+TEST(StorageMediumTest, STGMEDIUM_ReleaseFile) {
 
     constexpr const wchar_t* TestString = L"ReleaseFile";
 
@@ -89,20 +89,20 @@ TEST(MediumTest, STGMEDIUM_ReleaseFile) {
 }
 
 
-TEST(MediumTest, DefaultConstruct) {
+TEST(StorageMediumTest, DefaultConstruct) {
 
-    Medium medium;
-    ASSERT_EQ(medium.Type(), MediumType::Null);
+    StorageMedium medium;
+    ASSERT_EQ(medium.Type(), StorageMediumType::Null);
 }
 
 
-TEST(MediumTest, ConstructWithSTDMEDIUM) {
+TEST(StorageMediumTest, ConstructWithSTDMEDIUM) {
     
     //Global memory without releaser.
     {
         auto inner = CreateGlobalMemSTGMEDIUM();
-        Medium medium{ inner };
-        ASSERT_EQ(medium.Type(), MediumType::GlobalMem);
+        StorageMedium medium{ inner };
+        ASSERT_EQ(medium.Type(), StorageMediumType::GlobalMem);
         ASSERT_NE(medium.Inner().pUnkForRelease, nullptr);
         auto wrapper = As<zaf::internal::MediumWrapper>(medium.Inner().pUnkForRelease);
         ASSERT_NE(wrapper, nullptr);
@@ -113,8 +113,8 @@ TEST(MediumTest, ConstructWithSTDMEDIUM) {
         auto inner = CreateGlobalMemSTGMEDIUM();
         inner.pUnkForRelease = new Releaser();
 
-        Medium medium{ inner };
-        ASSERT_EQ(medium.Type(), MediumType::GlobalMem);
+        StorageMedium medium{ inner };
+        ASSERT_EQ(medium.Type(), StorageMediumType::GlobalMem);
         ASSERT_NE(medium.Inner().pUnkForRelease, nullptr);
 
         auto releaser = As<Releaser>(medium.Inner().pUnkForRelease);
@@ -124,14 +124,14 @@ TEST(MediumTest, ConstructWithSTDMEDIUM) {
 }
 
 
-TEST(MediumTest, Destruct) {
+TEST(StorageMediumTest, Destruct) {
 
     //Destruct without releaser
     {
         auto inner = CreateGlobalMemSTGMEDIUM();
         auto global_handle = inner.hGlobal;
         {
-            Medium medium{ inner };
+            StorageMedium medium{ inner };
         }
         auto free_result = GlobalFree(global_handle);
         //Failure is expected. The result is equal to the passed in handle if failed.
@@ -146,7 +146,7 @@ TEST(MediumTest, Destruct) {
         auto inner = CreateGlobalMemSTGMEDIUM();
         inner.pUnkForRelease = releaser;
         {
-            Medium medium{ inner };
+            StorageMedium medium{ inner };
         }
         ASSERT_EQ(*is_deleted, true);
     }

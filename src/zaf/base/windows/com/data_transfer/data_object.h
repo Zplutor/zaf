@@ -38,10 +38,10 @@ public:
     DataDescriptorEnumerator EnumerateDataDescriptors() const;
 
     void GetData(const DataDescriptor& data_descriptor, clipboard::ClipboardData& data) const;
-    Medium GetData(const DataDescriptor& data_descriptor) const;
+    StorageMedium GetData(const DataDescriptor& data_descriptor) const;
 
     void SetData(const DataDescriptor& data_descriptor, const clipboard::ClipboardData& data);
-    void SetData(const DataDescriptor& data_descriptor, Medium medium);
+    void SetData(const DataDescriptor& data_descriptor, StorageMedium medium);
 
     std::wstring GetText() const;
     void SetText(std::wstring text);

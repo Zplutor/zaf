@@ -2,7 +2,7 @@
 
 /**
 @file
-    Defines the enum zaf::MediumType.
+    Defines the enum zaf::StorageMediumType.
 */
 
 #include <ObjIdl.h>
@@ -10,12 +10,12 @@
 
 namespace zaf {
 
-enum class MediumType {
+enum class StorageMediumType {
     Null = TYMED_NULL,
     GlobalMem = TYMED_HGLOBAL,
     File = TYMED_FILE,
 };
 
-ZAF_ENABLE_FLAGS_ENUM(MediumType);
+ZAF_ENABLE_FLAGS_ENUM(StorageMediumType);
 
 }

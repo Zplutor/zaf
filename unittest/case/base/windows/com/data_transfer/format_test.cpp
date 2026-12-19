@@ -6,13 +6,13 @@ using namespace zaf;
 TEST(FormatTest, Equal) {
 
     {
-        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
-        auto format2 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
+        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
+        auto format2 = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
         ASSERT_TRUE(format1 == format2);
     }
 
     {
-        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
+        auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
         FORMATETC format2{};
         format2.cfFormat = CF_UNICODETEXT;
         format2.tymed = TYMED_HGLOBAL;
@@ -26,7 +26,7 @@ TEST(FormatTest, Equal) {
 
 TEST(FormatTest, NotEqual) {
 
-    auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, MediumType::GlobalMem);
+    auto format1 = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
 
     {
         FORMATETC format2 = format1.Inner();

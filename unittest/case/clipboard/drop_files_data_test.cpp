@@ -59,7 +59,7 @@ TEST(DropFilesDataTest, SaveToMediumWithUnsupportedArguments) {
         InvalidOperationError);
 
     ASSERT_THROW(
-        data.WriteToMedium(DataDescriptor::FromFormatType(ClipboardFormat::DropFiles, MediumType::File)), 
+        data.WriteToMedium(DataDescriptor::FromFormatType(ClipboardFormat::DropFiles, StorageMediumType::File)), 
         InvalidOperationError);
 }
 
@@ -67,7 +67,7 @@ TEST(DropFilesDataTest, SaveToMediumWithUnsupportedArguments) {
 TEST(DropFilesDataTest, LoadFromMediumWithUnsupportedArguments) {
 
     auto global_mem = GlobalMem::AllocMovable(10);
-    auto medium = Medium::FromGlobalMem(std::move(global_mem));
+    auto medium = StorageMedium::FromGlobalMem(std::move(global_mem));
 
     DropFilesData data;
     ASSERT_THROW(

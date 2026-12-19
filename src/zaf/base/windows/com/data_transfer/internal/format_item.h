@@ -2,13 +2,13 @@
 
 #include <vector>
 #include <zaf/base/windows/com/data_transfer/data_descriptor.h>
-#include <zaf/base/windows/com/data_transfer/medium.h>
+#include <zaf/base/windows/com/data_transfer/storage_medium.h>
 
 namespace zaf::internal {
 
 class FormatItem {
 public:
-    FormatItem(const DataDescriptor& format, Medium medium) :
+    FormatItem(const DataDescriptor& format, StorageMedium medium) :
         format_(format),
         medium_(std::move(medium)) {
 
@@ -18,13 +18,13 @@ public:
         return format_;
     }
 
-    const Medium& Medium() const {
+    const StorageMedium& StorageMedium() const {
         return medium_;
     }
 
 private:
     zaf::DataDescriptor format_;
-    zaf::Medium medium_;
+    zaf::StorageMedium medium_;
 };
 
 using FormatItemList = std::vector<FormatItem>;

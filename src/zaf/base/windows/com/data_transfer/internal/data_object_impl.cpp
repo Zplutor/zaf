@@ -5,7 +5,7 @@
 namespace zaf::internal {
 namespace {
 
-Medium DeepCopyMedium(const FORMATETC& format, const STGMEDIUM& medium) {
+StorageMedium DeepCopyMedium(const FORMATETC& format, const STGMEDIUM& medium) {
 
     auto new_medium = ShallowCopySTGMEDIUM(medium);
     switch (new_medium.tymed) {
@@ -33,7 +33,7 @@ Medium DeepCopyMedium(const FORMATETC& format, const STGMEDIUM& medium) {
         default:
             break;
     }
-    return Medium{ new_medium };
+    return StorageMedium{ new_medium };
 }
 
 }
@@ -80,7 +80,7 @@ HRESULT DataObjectImpl::GetData(FORMATETC* pformatetcIn, STGMEDIUM* pmedium) {
 
         if (each_item.DataDescriptor() == *pformatetcIn) {
 
-            auto medium = each_item.Medium();
+            auto medium = each_item.StorageMedium();
             *pmedium = medium.Detach();
             return S_OK;
         }
@@ -109,7 +109,7 @@ HRESULT DataObjectImpl::SetData(FORMATETC* pformatetc, STGMEDIUM* pmedium, BOOL 
 
     DataDescriptor format{ *pformatetc };
     if (fRelease) {
-        format_items_->emplace_back(format, Medium{ *pmedium });
+        format_items_->emplace_back(format, StorageMedium{ *pmedium });
     }
     else {
         format_items_->emplace_back(format, DeepCopyMedium(*pformatetc, *pmedium));

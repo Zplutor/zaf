@@ -18,9 +18,9 @@ StyledTextData::StyledTextData(StyledText styled_text) :
 }
 
 
-Medium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
+StorageMedium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
-    if (!HasFlag(data_descriptor.MediumTypes(), MediumType::GlobalMem)) {
+    if (!HasFlag(data_descriptor.MediumTypes(), StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -29,7 +29,7 @@ Medium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) cons
     }
 
     if (data_descriptor.FormatType() == ClipboardFormat::Text) {
-        return Medium::FromString(styled_text_.Text());
+        return StorageMedium::FromString(styled_text_.Text());
     }
     else if (data_descriptor.FormatType() == FormatType()) {
         return WriteToStyledTextFormat();
@@ -39,7 +39,7 @@ Medium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) cons
 }
 
 
-Medium StyledTextData::WriteToStyledTextFormat() const {
+StorageMedium StyledTextData::WriteToStyledTextFormat() const {
 
     auto global_mem = GlobalMem::AllocMovable(1);
     {
@@ -47,15 +47,15 @@ Medium StyledTextData::WriteToStyledTextFormat() const {
         XMLSerialize(styled_text_, stream, { .code_page = CodePage::UTF8 });
     }
 
-    return Medium::FromGlobalMem(std::move(global_mem));
+    return StorageMedium::FromGlobalMem(std::move(global_mem));
 }
 
 
 void StyledTextData::ReadFromMedium(
-    const Medium& medium,
+    const StorageMedium& medium,
     const DataDescriptor& data_descriptor) {
 
-    if (medium.Type() != MediumType::GlobalMem) {
+    if (medium.Type() != StorageMediumType::GlobalMem) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -68,7 +68,7 @@ void StyledTextData::ReadFromMedium(
 
 
 StyledText StyledTextData::ReadStyledText(
-    const Medium& medium,
+    const StorageMedium& medium,
     const DataDescriptor& data_descriptor) {
 
     if (data_descriptor.FormatType() == ClipboardFormat::Text) {
@@ -82,7 +82,7 @@ StyledText StyledTextData::ReadStyledText(
 }
 
 
-StyledText StyledTextData::ReadWithStyledTextFormat(const Medium& medium) {
+StyledText StyledTextData::ReadWithStyledTextFormat(const StorageMedium& medium) {
 
     StyledText result;
     medium.VisitGlobalMem([&result](const GlobalMem& global_mem) {

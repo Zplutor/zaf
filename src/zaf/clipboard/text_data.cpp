@@ -9,7 +9,7 @@ TextData::TextData(std::wstring text) : text_(std::move(text)) {
 }
 
 
-Medium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
+StorageMedium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
     if (data_descriptor.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
@@ -19,15 +19,15 @@ Medium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (!HasFlag(data_descriptor.MediumTypes(), MediumType::GlobalMem)) {
+    if (!HasFlag(data_descriptor.MediumTypes(), StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    return Medium::FromGlobalMem(GlobalMem::AllocMovableFromString(text_));
+    return StorageMedium::FromGlobalMem(GlobalMem::AllocMovableFromString(text_));
 }
 
 
-void TextData::ReadFromMedium(const Medium& medium, const DataDescriptor& data_descriptor) {
+void TextData::ReadFromMedium(const StorageMedium& medium, const DataDescriptor& data_descriptor) {
 
     if (data_descriptor.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
@@ -37,7 +37,7 @@ void TextData::ReadFromMedium(const Medium& medium, const DataDescriptor& data_d
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (medium.Type() != MediumType::GlobalMem) {
+    if (medium.Type() != StorageMediumType::GlobalMem) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
