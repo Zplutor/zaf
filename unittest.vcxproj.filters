@@ -418,6 +418,9 @@
     <ClCompile Include="unittest\case\base\windows\global_mem_test.cpp">
       <Filter>case\base\windows</Filter>
     </ClCompile>
+    <ClCompile Include="unittest\case\base\windows\global_mem_view_test.cpp">
+      <Filter>case\base\windows</Filter>
+    </ClCompile>
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\storage_medium_test.cpp">
       <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>

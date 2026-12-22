@@ -13,11 +13,9 @@ TEST(TextDataTest, WriteToMedium) {
     auto medium = text_data.WriteToMedium(format);
     ASSERT_EQ(medium.Type(), StorageMediumType::GlobalMem);
     
-    std::wstring text;
-    medium.VisitGlobalMem([&text](const GlobalMem& global_mem) {
-        auto lock = global_mem.Lock();
-        text = reinterpret_cast<const wchar_t*>(lock.Pointer());
-    });
+    auto global_mem = medium.AsGlobalMem();
+    auto lock = global_mem->Lock();
+    std::wstring text = reinterpret_cast<const wchar_t*>(lock.Pointer());
     ASSERT_EQ(text, text_data.Text());
 }
 

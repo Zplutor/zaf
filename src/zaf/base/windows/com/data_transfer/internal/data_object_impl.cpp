@@ -80,7 +80,7 @@ HRESULT DataObjectImpl::GetData(FORMATETC* pformatetcIn, STGMEDIUM* pmedium) {
 
         if (each_item.DataDescriptor() == *pformatetcIn) {
 
-            auto medium = each_item.StorageMedium();
+            auto medium = DeepCopyMedium(*pformatetcIn, each_item.StorageMedium().Inner());
             *pmedium = medium.Detach();
             return S_OK;
         }

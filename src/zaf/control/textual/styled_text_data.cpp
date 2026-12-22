@@ -1,5 +1,6 @@
 #include <zaf/control/textual/styled_text_data.h>
 #include <zaf/base/error/invalid_operation_error.h>
+#include <zaf/base/windows/global_mem.h>
 #include <zaf/xml/xml_serialization.h>
 
 using namespace zaf::clipboard;
@@ -29,7 +30,8 @@ StorageMedium StyledTextData::WriteToMedium(const DataDescriptor& data_descripto
     }
 
     if (data_descriptor.FormatType() == ClipboardFormat::Text) {
-        return StorageMedium::FromString(styled_text_.Text());
+        return StorageMedium::FromGlobalMem(
+            GlobalMem::AllocMovableFromString(styled_text_.Text()));
     }
     else if (data_descriptor.FormatType() == FormatType()) {
         return WriteToStyledTextFormat();
@@ -72,7 +74,9 @@ StyledText StyledTextData::ReadStyledText(
     const DataDescriptor& data_descriptor) {
 
     if (data_descriptor.FormatType() == ClipboardFormat::Text) {
-        return StyledText{ medium.ToString() };
+        auto global_mem = medium.AsGlobalMem();
+        auto text = global_mem->InterpretAsString();
+        return StyledText{ std::move(text) };
     }
     else if (data_descriptor.FormatType() == FormatType()) {
         return ReadWithStyledTextFormat(medium);
@@ -85,10 +89,9 @@ StyledText StyledTextData::ReadStyledText(
 StyledText StyledTextData::ReadWithStyledTextFormat(const StorageMedium& medium) {
 
     StyledText result;
-    medium.VisitGlobalMem([&result](const GlobalMem& global_mem) {
-        auto stream = MemoryStream::CreateOverGlobalMem(global_mem);
-        XMLDeserialize(result, stream, { .code_page = CodePage::UTF8 });
-    });
+    auto global_mem = medium.AsGlobalMem();
+    auto stream = MemoryStream::CreateOverGlobalMem(*global_mem);
+    XMLDeserialize(result, stream, { .code_page = CodePage::UTF8 });
 
     return result;
 }

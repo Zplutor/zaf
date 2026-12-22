@@ -41,10 +41,9 @@ void TextData::ReadFromMedium(const StorageMedium& medium, const DataDescriptor&
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    medium.VisitGlobalMem([this](const GlobalMem& global_mem) {
-        auto lock = global_mem.Lock();
-        text_ = reinterpret_cast<const wchar_t*>(lock.Pointer());
-    });
+    auto global_mem = medium.AsGlobalMem();
+    auto lock = global_mem->Lock();
+    text_ = reinterpret_cast<const wchar_t*>(lock.Pointer());
 }
 
 }

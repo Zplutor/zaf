@@ -62,6 +62,7 @@
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\win32_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\global_mem.cpp" />
+    <ClCompile Include="src\zaf\base\windows\global_mem_view.cpp" />
     <ClCompile Include="src\zaf\base\log.cpp" />
     <ClCompile Include="src\zaf\base\range.cpp" />
     <ClCompile Include="src\zaf\base\windows\registry\registry_key.cpp" />
@@ -490,6 +491,7 @@
     <ClInclude Include="src\zaf\core\event\event_info.h" />
     <ClInclude Include="src\zaf\core\event\routed_event_info.h" />
     <ClInclude Include="src\zaf\base\windows\global_mem.h" />
+    <ClInclude Include="src\zaf\base\windows\global_mem_view.h" />
     <ClInclude Include="src\zaf\base\hash.h" />
     <ClInclude Include="src\zaf\base\non_copyable.h" />
     <ClInclude Include="src\zaf\base\range.h" />

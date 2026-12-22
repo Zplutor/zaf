@@ -75,25 +75,23 @@ void DropFilesData::ReadFromMedium(const StorageMedium& medium, const DataDescri
 
     paths_.clear();
 
-    medium.VisitGlobalMem([this](const GlobalMem& global_mem) {
-        
-        auto lock = global_mem.Lock();
-        auto drop_files_info = reinterpret_cast<HDROP>(const_cast<LPVOID>(lock.Pointer()));
+    auto global_mem = medium.AsGlobalMem();
+    auto lock = global_mem->Lock();
+    auto drop_files_info = reinterpret_cast<HDROP>(const_cast<LPVOID>(lock.Pointer()));
 
-        UINT file_count = DragQueryFile(drop_files_info, -1, nullptr, 0);
-        for (UINT index = 0; index < file_count; ++index) {
+    UINT file_count = DragQueryFile(drop_files_info, -1, nullptr, 0);
+    for (UINT index = 0; index < file_count; ++index) {
 
-            auto path_length = DragQueryFile(drop_files_info, index, nullptr, 0);
-            //The returned value doesn't include the null terminator.
-            auto buffer_length = path_length + 1;
+        auto path_length = DragQueryFile(drop_files_info, index, nullptr, 0);
+        //The returned value doesn't include the null terminator.
+        auto buffer_length = path_length + 1;
 
-            std::wstring path(buffer_length, '\0');
-            path_length = DragQueryFile(drop_files_info, index, &path[0], buffer_length);
-            path.resize(path_length);
+        std::wstring path(buffer_length, '\0');
+        path_length = DragQueryFile(drop_files_info, index, &path[0], buffer_length);
+        path.resize(path_length);
 
-            paths_.push_back(std::move(path));
-        }
-    });
+        paths_.push_back(std::move(path));
+    }
 }
 
 }

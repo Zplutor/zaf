@@ -781,6 +781,9 @@
     <ClCompile Include="src\zaf\base\windows\global_mem.cpp">
       <Filter>zaf\base\windows</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\global_mem_view.cpp">
+      <Filter>zaf\base\windows</Filter>
+    </ClCompile>
     <ClCompile Include="src\zaf\clipboard\clipboard.cpp">
       <Filter>zaf\clipboard</Filter>
     </ClCompile>
@@ -2252,6 +2255,9 @@
       <Filter>zaf\control\rich_edit\internal</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\global_mem.h">
+      <Filter>zaf\base\windows</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\global_mem_view.h">
       <Filter>zaf\base\windows</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium.h">

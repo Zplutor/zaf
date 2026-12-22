@@ -1,15 +1,13 @@
 #include <zaf/base/windows/com/data_transfer/storage_medium.h>
+#include <zaf/base/error/invalid_data_error.h>
 #include <zaf/base/error/precondition_error.h>
-#include <zaf/base/windows/com/data_transfer/internal/medium_wrapping.h>
 
 namespace zaf {
 
-StorageMedium StorageMedium::FromString(std::wstring_view string) {
-    return FromGlobalMem(GlobalMem::AllocMovableFromString(string));
-}
-
-
 StorageMedium StorageMedium::FromGlobalMem(GlobalMem global_mem) {
+
+    ZAF_EXPECT(global_mem);
+
     STGMEDIUM inner{};
     inner.tymed = TYMED_HGLOBAL;
     inner.hGlobal = global_mem.Detach();
@@ -17,7 +15,7 @@ StorageMedium StorageMedium::FromGlobalMem(GlobalMem global_mem) {
 }
 
 
-StorageMedium::StorageMedium(const STGMEDIUM& inner) : inner_(internal::WrapSTGMEDIUM(inner)) {
+StorageMedium::StorageMedium(const STGMEDIUM& inner) noexcept : inner_(inner) {
 
 }
 
@@ -27,25 +25,12 @@ StorageMedium::~StorageMedium() {
 }
 
 
-StorageMedium::StorageMedium(const StorageMedium& other) : inner_(internal::ShallowCopySTGMEDIUM(other.inner_)) {
+StorageMedium::StorageMedium(StorageMedium&& other) noexcept : inner_(other.Detach()) {
 
 }
 
 
-StorageMedium& StorageMedium::operator=(const StorageMedium& other) {
-    if (this != &other) {
-        Reset(internal::ShallowCopySTGMEDIUM(other.inner_));
-    }
-    return *this;
-}
-
-
-StorageMedium::StorageMedium(StorageMedium&& other) : inner_(other.Detach()) {
-
-}
-
-
-StorageMedium& StorageMedium::operator=(StorageMedium&& other) {
+StorageMedium& StorageMedium::operator=(StorageMedium&& other) noexcept {
     if (this != &other) {
         Reset(other.Detach());
     }
@@ -53,43 +38,38 @@ StorageMedium& StorageMedium::operator=(StorageMedium&& other) {
 }
 
 
-void StorageMedium::Reset(const STGMEDIUM& new_inner) {
+void StorageMedium::Reset(const STGMEDIUM& new_inner) noexcept {
     ReleaseStgMedium(&inner_);
-    inner_ = internal::WrapSTGMEDIUM(new_inner);
+    inner_ = new_inner;
 }
 
 
-STGMEDIUM StorageMedium::Detach() {
-
+STGMEDIUM StorageMedium::Detach() noexcept {
     auto result = inner_;
     inner_ = {};
     return result;
 }
 
 
-void StorageMedium::VisitGlobalMem(const std::function<void(const GlobalMem&)>& visitor) const {
-
-    ZAF_EXPECT(Type() == StorageMediumType::GlobalMem);
-
-    GlobalMem global_mem{ inner_.hGlobal };
-    try {
-        visitor(global_mem);
-        auto handle = global_mem.Detach();
-    }
-    catch (...) {
-        auto handle = global_mem.Detach();
-        throw;
-    }
+const STGMEDIUM& StorageMedium::Inner() const noexcept {
+    return inner_;
 }
 
 
-std::wstring StorageMedium::ToString() const {
+StorageMediumType StorageMedium::Type() const noexcept {
+    return static_cast<StorageMediumType>(inner_.tymed);
+}
 
-    std::wstring result;
-    VisitGlobalMem([&result](const GlobalMem& global_mem) {
-        result = global_mem.InterpretAsString();
-    });
-    return result;
+
+GlobalMemView StorageMedium::AsGlobalMem() const noexcept {
+
+    if (Type() == StorageMediumType::GlobalMem) {
+        // Prevent an ill-formed STGMEDIUM that has TYMED_HGLOBAL but hGlobal is null.
+        if (inner_.hGlobal) {
+            return GlobalMemView{ inner_.hGlobal };
+        }
+    }
+    return {};
 }
 
 }
