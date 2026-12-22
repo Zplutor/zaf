@@ -59,6 +59,7 @@
     <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_error.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.cpp" />
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\win32_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\global_mem.cpp" />

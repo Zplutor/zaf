@@ -1459,6 +1459,9 @@
     <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp">
       <Filter>zaf\base\windows\clipboard</Filter>
     </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\zaf\application.h">

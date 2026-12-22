@@ -41,15 +41,14 @@ public:
         The format type to be set in the DataDescriptor.
 
     @param medium_types
-        The medium types to be set in the DataDescriptor. It may contains one or more types 
-        combined using bitwise operations.
+        The medium types to be set in the DataDescriptor.
 
     @return
         The DataDescriptor with the specified format type and medium types.
     */
     static DataDescriptor FromFormatType(
         ClipboardFormat format_type,
-        StorageMediumType medium_types) noexcept;
+        StorageMediumTypeSet medium_types) noexcept;
 
 public:
     /**
@@ -70,12 +69,12 @@ public:
         inner_.cfFormat = static_cast<CLIPFORMAT>(format_type);
     }
 
-    StorageMediumType MediumTypes() const noexcept {
-        return static_cast<StorageMediumType>(inner_.tymed);
+    StorageMediumTypeSet MediumTypes() const noexcept {
+        return StorageMediumTypeSet{ inner_.tymed };
     }
 
-    void SetMediumTypes(StorageMediumType medium_type) noexcept {
-        inner_.tymed = static_cast<DWORD>(medium_type);
+    void SetMediumTypes(StorageMediumTypeSet medium_types) noexcept {
+        inner_.tymed = static_cast<DWORD>(medium_types);
     }
 
     DataAspect Aspect() const noexcept {

@@ -1,5 +1,4 @@
 #include <zaf/base/windows/com/data_transfer/storage_medium.h>
-#include <zaf/base/error/invalid_data_error.h>
 #include <zaf/base/error/precondition_error.h>
 
 namespace zaf {

@@ -21,7 +21,7 @@ StyledTextData::StyledTextData(StyledText styled_text) :
 
 StorageMedium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
 
-    if (!HasFlag(data_descriptor.MediumTypes(), StorageMediumType::GlobalMem)) {
+    if (!data_descriptor.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

@@ -9,7 +9,9 @@ TEST(TextDataTest, WriteToMedium) {
 
     TextData text_data{ L"TextDataTest" };
 
-    auto format = DataDescriptor::FromFormatType(ClipboardFormat::Text, StorageMediumType::GlobalMem);
+    auto format = DataDescriptor::FromFormatType(
+        ClipboardFormat::Text, 
+        { StorageMediumType::GlobalMem });
     auto medium = text_data.WriteToMedium(format);
     ASSERT_EQ(medium.Type(), StorageMediumType::GlobalMem);
     

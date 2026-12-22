@@ -16,13 +16,13 @@ bool AreFORMATETCsEqual(const FORMATETC& format1, const FORMATETC& format2) {
 
 
 DataDescriptor DataDescriptor::FromFormatType(ClipboardFormat format_type) noexcept {
-    return FromFormatType(format_type, StorageMediumType::GlobalMem);
+    return FromFormatType(format_type, { StorageMediumType::GlobalMem });
 }
 
 
 DataDescriptor DataDescriptor::FromFormatType(
     ClipboardFormat format_type,
-    StorageMediumType medium_types) noexcept {
+    StorageMediumTypeSet medium_types) noexcept {
 
     DataDescriptor result;
     result.SetFormatType(format_type);

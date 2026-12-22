@@ -19,7 +19,7 @@ StorageMedium TextData::WriteToMedium(const DataDescriptor& data_descriptor) con
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (!HasFlag(data_descriptor.MediumTypes(), StorageMediumType::GlobalMem)) {
+    if (!data_descriptor.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

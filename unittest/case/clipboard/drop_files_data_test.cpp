@@ -59,7 +59,9 @@ TEST(DropFilesDataTest, SaveToMediumWithUnsupportedArguments) {
         InvalidOperationError);
 
     ASSERT_THROW(
-        data.WriteToMedium(DataDescriptor::FromFormatType(ClipboardFormat::DropFiles, StorageMediumType::File)), 
+        data.WriteToMedium(DataDescriptor::FromFormatType(
+            ClipboardFormat::DropFiles, 
+            { StorageMediumType::File })),
         InvalidOperationError);
 }
 
