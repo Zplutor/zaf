@@ -769,7 +769,7 @@ TEST(TextBoxTest, Paste) {
     //Can not paste incompatible content.
     auto data_object = zaf::DataObject::Create();
     data_object.SetData(
-        zaf::DataDescriptor::FromFormatType(zaf::ClipboardFormat::MakePrivateFormat(101)),
+        zaf::FormatEtc{ zaf::ClipboardFormat::MakePrivateFormat(101) },
         zaf::StorageMedium::FromGlobalMem(zaf::GlobalMem::AllocMovableFromString(L"")));
     zaf::clipboard::Clipboard::SetDataObject(data_object);
     control->SetIsEditable(true);

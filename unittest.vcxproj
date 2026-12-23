@@ -428,7 +428,7 @@
     <ClCompile Include="unittest\case\clipboard\clipboard_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\data_object_test.cpp" />
     <ClCompile Include="unittest\case\clipboard\drop_files_data_test.cpp" />
-    <ClCompile Include="unittest\case\base\windows\com\data_transfer\format_test.cpp" />
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\format_etc_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\storage_medium_test.cpp" />
     <ClCompile Include="unittest\case\clipboard\text_data_test.cpp" />
     <ClCompile Include="unittest\case\control\control_binder_test.cpp" />

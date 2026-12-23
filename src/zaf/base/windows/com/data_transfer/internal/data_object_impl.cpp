@@ -78,7 +78,7 @@ HRESULT DataObjectImpl::GetData(FORMATETC* pformatetcIn, STGMEDIUM* pmedium) {
 
     for (const auto& each_item : *format_items_) {
 
-        if (each_item.DataDescriptor() == *pformatetcIn) {
+        if (each_item.FormatEtc().Equals(*pformatetcIn)) {
 
             auto medium = DeepCopyMedium(*pformatetcIn, each_item.StorageMedium().Inner());
             *pmedium = medium.Detach();
@@ -107,7 +107,7 @@ HRESULT DataObjectImpl::GetCanonicalFormatEtc(FORMATETC* pformatectIn, FORMATETC
 
 HRESULT DataObjectImpl::SetData(FORMATETC* pformatetc, STGMEDIUM* pmedium, BOOL fRelease) {
 
-    DataDescriptor format{ *pformatetc };
+    FormatEtc format{ *pformatetc };
     if (fRelease) {
         format_items_->emplace_back(format, StorageMedium{ *pmedium });
     }

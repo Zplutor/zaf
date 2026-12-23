@@ -769,10 +769,10 @@
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.cpp">
       <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor.cpp">
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.cpp">
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\clipboard\drop_files_data.cpp">
@@ -2278,7 +2278,7 @@
     <ClInclude Include="src\zaf\clipboard\text_data.h">
       <Filter>zaf\clipboard</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_object.h">
@@ -2296,7 +2296,7 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapper.h">
       <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\drop_files_data.h">

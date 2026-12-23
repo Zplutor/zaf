@@ -72,8 +72,8 @@
     <ClCompile Include="src\zaf\clipboard\clipboard.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_object.cpp" />
     <ClCompile Include="src\zaf\clipboard\drop_files_data.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.cpp" />
@@ -541,8 +541,8 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_aspect.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_object.h" />
     <ClInclude Include="src\zaf\clipboard\drop_files_data.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_descriptor_enumerator.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\format_item.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.h" />

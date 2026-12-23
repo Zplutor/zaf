@@ -19,8 +19,8 @@ public:
         return std::move(text_);
     }
 
-    StorageMedium WriteToMedium(const DataDescriptor& data_descriptor) const override;
-    void ReadFromMedium(const StorageMedium& medium, const DataDescriptor& data_descriptor) override;
+    StorageMedium WriteToMedium(const FormatEtc& format_etc) const override;
+    void ReadFromMedium(const StorageMedium& medium, const FormatEtc& format_etc) override;
 
 private:
     std::wstring text_;

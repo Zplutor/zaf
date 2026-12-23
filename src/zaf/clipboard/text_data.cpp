@@ -9,17 +9,17 @@ TextData::TextData(std::wstring text) : text_(std::move(text)) {
 }
 
 
-StorageMedium TextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
+StorageMedium TextData::WriteToMedium(const FormatEtc& format_etc) const {
 
-    if (data_descriptor.FormatType() != ClipboardFormat::Text) {
+    if (format_etc.Format() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.Aspect() != DataAspect::Content) {
+    if (format_etc.Aspect() != DataAspect::Content) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (!data_descriptor.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
+    if (!format_etc.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -27,13 +27,13 @@ StorageMedium TextData::WriteToMedium(const DataDescriptor& data_descriptor) con
 }
 
 
-void TextData::ReadFromMedium(const StorageMedium& medium, const DataDescriptor& data_descriptor) {
+void TextData::ReadFromMedium(const StorageMedium& medium, const FormatEtc& format_etc) {
 
-    if (data_descriptor.FormatType() != ClipboardFormat::Text) {
+    if (format_etc.Format() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.Aspect() != DataAspect::Content) {
+    if (format_etc.Aspect() != DataAspect::Content) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

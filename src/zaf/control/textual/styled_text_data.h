@@ -21,11 +21,11 @@ public:
     StyledTextData() = default;
     explicit StyledTextData(StyledText styled_text);
 
-    StorageMedium WriteToMedium(const DataDescriptor& data_descriptor) const override;
+    StorageMedium WriteToMedium(const FormatEtc& format_etc) const override;
 
     void ReadFromMedium(
         const StorageMedium& medium,
-        const DataDescriptor& data_descriptor) override;
+        const FormatEtc& format_etc) override;
 
     [[nodiscard]]
     StyledText Detach() {
@@ -37,7 +37,7 @@ private:
 
     static StyledText ReadStyledText(
         const StorageMedium& medium,
-        const DataDescriptor& data_descriptor);
+        const FormatEtc& format_etc);
 
     static StyledText ReadWithStyledTextFormat(const StorageMedium& medium);
 

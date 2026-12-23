@@ -19,21 +19,21 @@ StyledTextData::StyledTextData(StyledText styled_text) :
 }
 
 
-StorageMedium StyledTextData::WriteToMedium(const DataDescriptor& data_descriptor) const {
+StorageMedium StyledTextData::WriteToMedium(const FormatEtc& format_etc) const {
 
-    if (!data_descriptor.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
+    if (!format_etc.MediumTypes().Contains(StorageMediumType::GlobalMem)) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.Aspect() != DataAspect::Content) {
+    if (format_etc.Aspect() != DataAspect::Content) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.FormatType() == ClipboardFormat::Text) {
+    if (format_etc.Format() == ClipboardFormat::Text) {
         return StorageMedium::FromGlobalMem(
             GlobalMem::AllocMovableFromString(styled_text_.Text()));
     }
-    else if (data_descriptor.FormatType() == FormatType()) {
+    else if (format_etc.Format() == FormatType()) {
         return WriteToStyledTextFormat();
     }
 
@@ -55,30 +55,30 @@ StorageMedium StyledTextData::WriteToStyledTextFormat() const {
 
 void StyledTextData::ReadFromMedium(
     const StorageMedium& medium,
-    const DataDescriptor& data_descriptor) {
+    const FormatEtc& format_etc) {
 
     if (medium.Type() != StorageMediumType::GlobalMem) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (data_descriptor.Aspect() != DataAspect::Content) {
+    if (format_etc.Aspect() != DataAspect::Content) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    styled_text_ = ReadStyledText(medium, data_descriptor);
+    styled_text_ = ReadStyledText(medium, format_etc);
 }
 
 
 StyledText StyledTextData::ReadStyledText(
     const StorageMedium& medium,
-    const DataDescriptor& data_descriptor) {
+    const FormatEtc& format_etc) {
 
-    if (data_descriptor.FormatType() == ClipboardFormat::Text) {
+    if (format_etc.Format() == ClipboardFormat::Text) {
         auto global_mem = medium.AsGlobalMem();
         auto text = global_mem->InterpretAsString();
         return StyledText{ std::move(text) };
     }
-    else if (data_descriptor.FormatType() == FormatType()) {
+    else if (format_etc.Format() == FormatType()) {
         return ReadWithStyledTextFormat(medium);
     }
 

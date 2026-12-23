@@ -9,7 +9,7 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/clipboard/clipboard_data.h>
-#include <zaf/base/windows/com/data_transfer/data_descriptor_enumerator.h>
+#include <zaf/base/windows/com/data_transfer/format_etc_enumerator.h>
 
 namespace zaf {
 
@@ -35,13 +35,13 @@ public:
         return ptr_;
     }
 
-    DataDescriptorEnumerator EnumerateDataDescriptors() const;
+    FormatEtcEnumerator EnumerateFormatEtcs() const;
 
-    void GetData(const DataDescriptor& data_descriptor, clipboard::ClipboardData& data) const;
-    StorageMedium GetData(const DataDescriptor& data_descriptor) const;
+    void GetData(const FormatEtc& format_etc, clipboard::ClipboardData& data) const;
+    StorageMedium GetData(const FormatEtc& format_etc) const;
 
-    void SetData(const DataDescriptor& data_descriptor, const clipboard::ClipboardData& data);
-    void SetData(const DataDescriptor& data_descriptor, StorageMedium medium);
+    void SetData(const FormatEtc& format_etc, const clipboard::ClipboardData& data);
+    void SetData(const FormatEtc& format_etc, StorageMedium medium);
 
     std::wstring GetText() const;
     void SetText(std::wstring text);

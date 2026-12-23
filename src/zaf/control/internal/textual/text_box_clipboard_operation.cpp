@@ -18,11 +18,11 @@ void SaveStyledTextToClipboard(textual::StyledText styled_text) {
     auto data_object = DataObject::Create();
 
     //Unicode text format.
-    data_object.SetData(DataDescriptor::FromFormatType(ClipboardFormat::Text), clipboard_data);
+    data_object.SetData(FormatEtc{ ClipboardFormat::Text }, clipboard_data);
 
     //StyledText format.
     data_object.SetData(
-        DataDescriptor::FromFormatType(StyledTextData::FormatType()),
+        FormatEtc{ StyledTextData::FormatType() },
         clipboard_data);
 
     Clipboard::SetDataObject(data_object);
@@ -34,20 +34,20 @@ bool LoadStyledTextFromClipboard(
     textual::StyledText& styled_text, 
     bool& is_styled_text) {
 
-    auto enumerator = data_object.EnumerateDataDescriptors();
+    auto enumerator = data_object.EnumerateFormatEtcs();
     enumerator.Reset();
 
     do {
 
-        auto descriptor = enumerator.Next();
-        if (!descriptor) {
+        auto format_etc = enumerator.Next();
+        if (!format_etc) {
             break;
         }
 
-        if (descriptor->FormatType() == StyledTextData::FormatType()) {
+        if (format_etc->Format() == StyledTextData::FormatType()) {
             try {
                 StyledTextData styled_text_data;
-                data_object.GetData(*descriptor, styled_text_data);
+                data_object.GetData(*format_etc, styled_text_data);
                 styled_text = styled_text_data.Detach();
                 is_styled_text = true;
                 return true;
@@ -56,10 +56,10 @@ bool LoadStyledTextFromClipboard(
                 continue;
             }
         }
-        else if (descriptor->FormatType() == ClipboardFormat::Text) {
+        else if (format_etc->Format() == ClipboardFormat::Text) {
             try {
                 TextData text_data;
-                data_object.GetData(*descriptor, text_data);
+                data_object.GetData(*format_etc, text_data);
                 styled_text.SetText(text_data.Detach());
                 is_styled_text = false;
                 return true;
