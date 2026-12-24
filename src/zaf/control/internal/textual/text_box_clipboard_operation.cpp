@@ -1,7 +1,7 @@
 #include <zaf/control/internal/textual/text_box_clipboard_operation.h>
 #include <zaf/base/as.h>
 #include <zaf/base/error/invalid_operation_error.h>
-#include <zaf/clipboard/clipboard.h>
+#include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/clipboard/text_data.h>
 #include <zaf/control/textual/styled_text_data.h>
 #include <zaf/core/object/creation.h>

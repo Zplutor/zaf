@@ -1,6 +1,5 @@
 #include <zaf/base/windows/com/data_transfer/data_object.h>
-#include <zaf/base/as.h>
-#include <zaf/clipboard/clipboard.h>
+#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 #include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
 #include <zaf/clipboard/drop_files_data.h>
@@ -14,13 +13,29 @@ DataObject DataObject::Create() {
 }
 
 
+DataObject DataObject::FromPtr(COMPtr<IDataObject> ptr) {
+    ZAF_EXPECT(ptr);
+    return DataObject{ std::move(ptr) };
+}
+
+
+DataObject::DataObject(COMPtr<IDataObject> ptr) noexcept : ptr_(std::move(ptr)) {
+
+}
+
+
+const COMPtr<IDataObject>& DataObject::Ptr() const noexcept {
+    return ptr_;
+}
+
+
 FormatEtcEnumerator DataObject::EnumerateFormatEtcs() const {
 
-    COMPtr<IEnumFORMATETC> enumerator_inner;
-    HRESULT hresult = Ptr()->EnumFormatEtc(DATADIR_GET, enumerator_inner.Reset());
+    COMPtr<IEnumFORMATETC> ptr;
+    HRESULT hresult = Ptr()->EnumFormatEtc(DATADIR_GET, ptr.Reset());
     ZAF_THROW_IF_COM_ERROR(hresult);
 
-    return FormatEtcEnumerator::FromPtr(std::move(enumerator_inner));
+    return FormatEtcEnumerator::FromPtr(std::move(ptr));
 }
 
 
@@ -33,6 +48,7 @@ void DataObject::GetData(const FormatEtc& format_etc, clipboard::ClipboardData& 
 
 StorageMedium DataObject::GetData(const FormatEtc& format_etc) const {
 
+    // GetData() requires a non-const FORMATETC, so we need to create a copy of the FORMATETC.
     auto format_etc_inner = format_etc.Inner();
 
     STGMEDIUM medium_inner{};

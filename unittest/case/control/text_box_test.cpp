@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <zaf/clipboard/clipboard.h>
+#include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/control/text_box.h>
 #include <zaf/control/textual/inline_object.h>
 #include <zaf/control/textual/styled_text.h>
@@ -706,7 +706,7 @@ TEST(TextBoxTest, Copy) {
 
     control->SetSelectionRange(zaf::Range{ 5, 7 });
     ASSERT_TRUE(control->Copy());
-    ASSERT_EQ(zaf::clipboard::Clipboard::GetText(), L"to copy");
+    ASSERT_EQ(zaf::Clipboard::GetText(), L"to copy");
 }
 
 
@@ -720,10 +720,10 @@ TEST(TextBoxTest, CopingEvent) {
         event_info.MarkAsHandled();
     });
 
-    clipboard::Clipboard::SetText(L"");
+    Clipboard::SetText(L"");
     //No data object is provided, copy will fail.
     ASSERT_FALSE(control->Copy());
-    ASSERT_EQ(clipboard::Clipboard::GetText(), L"");
+    ASSERT_EQ(Clipboard::GetText(), L"");
 
     sub = control->CopyingEvent().Subscribe([](const CopyingInfo& event_info) {
         auto data_object = DataObject::Create();
@@ -732,7 +732,7 @@ TEST(TextBoxTest, CopingEvent) {
         event_info.MarkAsHandled();
     });
     ASSERT_TRUE(control->Copy());
-    ASSERT_EQ(clipboard::Clipboard::GetText(), L"text from copying event");
+    ASSERT_EQ(Clipboard::GetText(), L"text from copying event");
 }
 
 
@@ -753,14 +753,14 @@ TEST(TextBoxTest, Cut) {
     control->SetSelectionRange(zaf::Range{ 2, 4 });
     ASSERT_TRUE(control->Cut());
     ASSERT_EQ(control->Text(), L"Teo cut");
-    ASSERT_EQ(zaf::clipboard::Clipboard::GetText(), L"xt t");
+    ASSERT_EQ(zaf::Clipboard::GetText(), L"xt t");
     ASSERT_TRUE(control->CanUndo());
 }
 
 
 TEST(TextBoxTest, Paste) {
 
-    zaf::clipboard::Clipboard::SetText(L"text in clipboard");
+    zaf::Clipboard::SetText(L"text in clipboard");
     auto control = zaf::Create<zaf::TextBox>();
     control->SetIsEditable(false);
     //A not editable text box can not paste.
@@ -771,11 +771,11 @@ TEST(TextBoxTest, Paste) {
     data_object.SetData(
         zaf::FormatEtc{ zaf::ClipboardFormat::MakePrivateFormat(101) },
         zaf::StorageMedium::FromGlobalMem(zaf::GlobalMem::AllocMovableFromString(L"")));
-    zaf::clipboard::Clipboard::SetDataObject(data_object);
+    zaf::Clipboard::SetDataObject(data_object);
     control->SetIsEditable(true);
     ASSERT_FALSE(control->Paste());
 
-    zaf::clipboard::Clipboard::SetText(L"text in clipboard");
+    zaf::Clipboard::SetText(L"text in clipboard");
     control->SetText(L"This is a !");
     control->SetSelectionRange(zaf::Range{ 10, 0 });
     ASSERT_TRUE(control->Paste());
@@ -786,7 +786,7 @@ TEST(TextBoxTest, Paste) {
     //Paste multiple lines to a single line text box.
     control->SetIsMultiline(false);
 
-    zaf::clipboard::Clipboard::SetText(L"line1\r\n line2");
+    zaf::Clipboard::SetText(L"line1\r\n line2");
     control->SetSelectionRange(zaf::Range{ 4, 0 });
     ASSERT_TRUE(control->Paste());
     ASSERT_TRUE(control->CanUndo());
@@ -797,7 +797,7 @@ TEST(TextBoxTest, Paste) {
 
 TEST(TextBoxTest, PastingEvent) {
 
-    clipboard::Clipboard::SetText(L"PastingEvent");
+    Clipboard::SetText(L"PastingEvent");
 
     auto control = Create<TextBox>();
     control->SetIsEditable(true);

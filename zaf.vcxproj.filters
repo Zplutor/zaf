@@ -784,9 +784,6 @@
     <ClCompile Include="src\zaf\base\windows\global_mem_view.cpp">
       <Filter>zaf\base\windows</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\clipboard\clipboard.cpp">
-      <Filter>zaf\clipboard</Filter>
-    </ClCompile>
     <ClCompile Include="src\zaf\control\rich_edit\ole_callback.cpp">
       <Filter>zaf\control\rich_edit</Filter>
     </ClCompile>
@@ -1455,6 +1452,9 @@
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp">
       <Filter>zaf\base\windows\com</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\clipboard\clipboard.cpp">
+      <Filter>zaf\base\windows\clipboard</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp">
       <Filter>zaf\base\windows\clipboard</Filter>
@@ -2300,9 +2300,6 @@
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\clipboard\drop_files_data.h">
-      <Filter>zaf\clipboard</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\clipboard\clipboard.h">
       <Filter>zaf\clipboard</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\rich_edit\ole_callback.h">
@@ -3360,6 +3357,9 @@
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\stream\internal\memory_stream_view.h">
       <Filter>zaf\base\windows\com\stream\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\clipboard\clipboard.h">
+      <Filter>zaf\base\windows\clipboard</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\clipboard\clipboard_format.h">
       <Filter>zaf\base\windows\clipboard</Filter>

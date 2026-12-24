@@ -1,6 +1,6 @@
 #include <zaf/control/internal/textual/text_box_keyboard_input_handler.h>
 #include <zaf/control/internal/textual/text_model.h>
-#include <zaf/clipboard/clipboard.h>
+#include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/control/text_box.h>
 #include <zaf/core/object/creation.h>
 #include <zaf/control/internal/textual/text_box_caret_manager.h>
@@ -329,7 +329,7 @@ bool TextBoxKeyboardInputHandler::PerformCopy() {
             return false;
         }
 
-        clipboard::Clipboard::SetDataObject(*data_object);
+        Clipboard::SetDataObject(*data_object);
         return true;
     }
 

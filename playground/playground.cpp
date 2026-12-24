@@ -4,6 +4,7 @@
 #include <zaf/graphic/dpi.h>
 #include <zaf/control/button.h>
 #include <zaf/window/window.h>
+#include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/rx/scheduler/main_thread_scheduler.h>
 #include <zaf/rx/scheduler/new_thread_scheduler.h>
 #include <zaf/rx/timer.h>
@@ -26,6 +27,20 @@ protected:
 
         auto button = zaf::Create<zaf::Button>();
         button->SetTooltip(L"Pause");
+        Disposables() += button->ClickEvent().Subscribe([this](const zaf::ClickInfo& event_info) {
+
+            zaf::Clipboard::SetDataObject(std::nullopt);
+            zaf::Clipboard::Flush();
+
+            auto data_object = zaf::Clipboard::GetDataObject();
+
+            auto enumerator = data_object.EnumerateFormatEtcs();
+            enumerator.Reset();
+            while (auto format = enumerator.Next()) {
+
+                format->Format();
+            }
+        });
 
         this->RootControl()->SetLayouter(zaf::Create<zaf::VerticalLayouter>());
         this->RootControl()->AddChild(button);

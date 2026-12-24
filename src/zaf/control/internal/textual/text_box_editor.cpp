@@ -1,7 +1,7 @@
 #include <zaf/control/internal/textual/text_box_editor.h>
 #include <cwctype>
 #include <zaf/base/auto_reset.h>
-#include <zaf/clipboard/clipboard.h>
+#include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/control/event/ime_event_infos.h>
 #include <zaf/control/internal/textual/text_model.h>
 #include <zaf/control/internal/textual/text_box_clipboard_operation.h>
@@ -304,7 +304,7 @@ bool TextBoxEditor::PerformPaste() {
         return false;
     }
 
-    auto data_object = clipboard::Clipboard::GetDataObject();
+    auto data_object = Clipboard::GetDataObject();
 
     textual::PastingInfo event_info{
         As<TextBox>(owner_.shared_from_this()),
