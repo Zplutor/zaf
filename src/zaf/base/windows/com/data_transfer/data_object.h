@@ -8,7 +8,7 @@
 #include <ObjIdl.h>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/base/windows/com/data_transfer/format_etc_enumerator.h>
-#include <zaf/clipboard/clipboard_data.h>
+#include <zaf/base/windows/com/data_transfer/clipboard_data.h>
 
 namespace zaf {
 

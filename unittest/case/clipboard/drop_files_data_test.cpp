@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <zaf/base/error/invalid_data_error.h>
 #include <zaf/base/error/invalid_operation_error.h>
-#include <zaf/clipboard/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
 
 using namespace zaf;
 using namespace zaf::clipboard;

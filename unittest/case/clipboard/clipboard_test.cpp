@@ -4,8 +4,8 @@
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/windows/clipboard/clipboard.h>
-#include <zaf/clipboard/drop_files_data.h>
-#include <zaf/clipboard/text_data.h>
+#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/core/object/creation.h>
 #include <zaf/core/object/boxing/string.h>
 #include <zaf/window/window.h>

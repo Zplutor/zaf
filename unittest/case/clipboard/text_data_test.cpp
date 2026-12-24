@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <zaf/base/error/invalid_operation_error.h>
-#include <zaf/clipboard/text_data.h>
+#include <zaf/base/windows/com/data_transfer/text_data.h>
 
 using namespace zaf;
 using namespace zaf::clipboard;

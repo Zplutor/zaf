@@ -2,8 +2,8 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 #include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
-#include <zaf/clipboard/drop_files_data.h>
-#include <zaf/clipboard/text_data.h>
+#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
 
 namespace zaf {
