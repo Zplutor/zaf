@@ -70,9 +70,9 @@ public:
     */
     void SetData(const FormatEtc& format_etc, StorageMedium medium);
 
-    void GetData(const FormatEtc& format_etc, clipboard::ClipboardData& data) const;
+    void GetData(const FormatEtc& format_etc, ClipboardData& data) const;
 
-    void SetData(const FormatEtc& format_etc, const clipboard::ClipboardData& data);
+    void SetData(const FormatEtc& format_etc, const ClipboardData& data);
 
     std::wstring GetText() const;
     void SetText(std::wstring text);

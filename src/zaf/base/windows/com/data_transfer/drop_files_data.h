@@ -4,7 +4,7 @@
 #include <vector>
 #include <zaf/base/windows/com/data_transfer/clipboard_data.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 class DropFilesData : public ClipboardData {
 public:

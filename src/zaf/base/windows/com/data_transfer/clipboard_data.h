@@ -2,13 +2,13 @@
 
 /**
 @file
-    Defines the class zaf::clipboard::ClipboardData.
+    Defines the class zaf::ClipboardData.
 */
 
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 #include <zaf/base/windows/com/data_transfer/storage_medium.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 /**
 A base class representing a kind of data in the clipboard, providing an unified interface to read

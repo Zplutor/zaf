@@ -11,7 +11,6 @@
 #include <zaf/window/window.h>
 
 using namespace zaf;
-using namespace zaf::clipboard;
 
 static_assert(!std::is_default_constructible_v<Clipboard>);
 

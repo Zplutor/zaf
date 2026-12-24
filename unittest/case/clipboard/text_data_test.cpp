@@ -3,7 +3,6 @@
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 
 using namespace zaf;
-using namespace zaf::clipboard;
 
 TEST(TextDataTest, WriteToMedium) {
 

@@ -3,8 +3,6 @@
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/xml/xml_serialization.h>
 
-using namespace zaf::clipboard;
-
 namespace zaf::textual {
 
 ClipboardFormat StyledTextData::FormatType() {

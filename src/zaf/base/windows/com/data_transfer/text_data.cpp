@@ -2,7 +2,7 @@
 #include <zaf/base/error/invalid_operation_error.h>
 #include <zaf/base/windows/global_mem.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 TextData::TextData(std::wstring text) : text_(std::move(text)) {
 

@@ -13,7 +13,7 @@ namespace zaf::textual {
 /**
 A class reads and writes StyledText data in the clipboard.
 */
-class StyledTextData : public clipboard::ClipboardData {
+class StyledTextData : public ClipboardData {
 public:
     static ClipboardFormat FormatType();
 

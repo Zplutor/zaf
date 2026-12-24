@@ -3,7 +3,7 @@
 #include <zaf/base/error/invalid_data_error.h>
 #include <zaf/base/error/invalid_operation_error.h>
 
-namespace zaf::clipboard {
+namespace zaf {
 
 DropFilesData::DropFilesData(std::vector<std::filesystem::path> file_paths) : 
     paths_(std::move(file_paths)) {

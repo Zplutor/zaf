@@ -6,7 +6,6 @@
 #include <zaf/control/textual/styled_text_data.h>
 #include <zaf/core/object/creation.h>
 
-using namespace zaf::clipboard;
 using namespace zaf::textual;
 
 namespace zaf::internal {

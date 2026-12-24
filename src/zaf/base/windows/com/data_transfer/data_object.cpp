@@ -39,7 +39,7 @@ FormatEtcEnumerator DataObject::EnumerateFormatEtcs() const {
 }
 
 
-void DataObject::GetData(const FormatEtc& format_etc, clipboard::ClipboardData& data) const {
+void DataObject::GetData(const FormatEtc& format_etc, ClipboardData& data) const {
 
     auto medium = GetData(format_etc);
     data.ReadFromMedium(medium, format_etc);
@@ -59,7 +59,7 @@ StorageMedium DataObject::GetData(const FormatEtc& format_etc) const {
 }
 
 
-void DataObject::SetData(const FormatEtc& format_etc, const clipboard::ClipboardData& data) {
+void DataObject::SetData(const FormatEtc& format_etc, const ClipboardData& data) {
     SetData(format_etc, data.WriteToMedium(format_etc));
 }
 
@@ -80,14 +80,14 @@ void DataObject::SetData(const FormatEtc& format_etc, StorageMedium medium) {
 
 std::wstring DataObject::GetText() const {
 
-    clipboard::TextData text_data;
+    TextData text_data;
     GetData(FormatEtc{ ClipboardFormat::Text }, text_data);
     return text_data.Detach();
 }
 
 
 void DataObject::SetText(std::wstring text) {
-    SetData(FormatEtc{ ClipboardFormat::Text }, clipboard::TextData{ std::move(text) });
+    SetData(FormatEtc{ ClipboardFormat::Text }, TextData{ std::move(text) });
 }
 
 }
