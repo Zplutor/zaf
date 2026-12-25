@@ -71,7 +71,7 @@
     <ClCompile Include="src\zaf\base\windows\registry\registry_value.cpp" />
     <ClCompile Include="src\zaf\base\string\encoding_conversion.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_object.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\drop_files_data.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\file_list_data.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.cpp" />
@@ -537,10 +537,10 @@
     <ClInclude Include="src\zaf\base\string\trim.h" />
     <ClInclude Include="src\zaf\base\type_traits\optional.h" />
     <ClInclude Include="src\zaf\base\windows\unique_hicon.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\clipboard_data.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\transferable_data.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_aspect.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_object.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\drop_files_data.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\file_list_data.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\format_item.h" />

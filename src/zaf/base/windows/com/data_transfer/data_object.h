@@ -8,7 +8,7 @@
 #include <ObjIdl.h>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/base/windows/com/data_transfer/format_etc_enumerator.h>
-#include <zaf/base/windows/com/data_transfer/clipboard_data.h>
+#include <zaf/base/windows/com/data_transfer/transferable_data.h>
 
 namespace zaf {
 
@@ -70,9 +70,9 @@ public:
     */
     void SetData(const FormatEtc& format_etc, StorageMedium medium);
 
-    void GetData(const FormatEtc& format_etc, ClipboardData& data) const;
+    void GetData(const FormatEtc& format_etc, TransferableData& data) const;
 
-    void SetData(const FormatEtc& format_etc, const ClipboardData& data);
+    void SetData(const FormatEtc& format_etc, const TransferableData& data);
 
     std::wstring GetText() const;
     void SetText(std::wstring text);

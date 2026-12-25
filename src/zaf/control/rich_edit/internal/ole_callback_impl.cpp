@@ -1,7 +1,7 @@
 #include <zaf/control/rich_edit/internal/ole_callback_impl.h>
 #include <zaf/base/as.h>
 #include <zaf/base/windows/com/data_transfer/data_object.h>
-#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/file_list_data.h>
 
 namespace zaf::rich_edit::internal {
 

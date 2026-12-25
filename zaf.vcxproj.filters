@@ -775,7 +775,7 @@
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\drop_files_data.cpp">
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\file_list_data.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\global_mem.cpp">
@@ -2272,7 +2272,7 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\clipboard_data.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\transferable_data.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\text_data.h">
@@ -2299,7 +2299,7 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\drop_files_data.h">
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\file_list_data.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\control\rich_edit\ole_callback.h">

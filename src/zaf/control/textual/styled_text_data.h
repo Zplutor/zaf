@@ -5,7 +5,7 @@
     Defines the class zaf::textual::StyledTextData;
 */
 
-#include <zaf/base/windows/com/data_transfer/clipboard_data.h>
+#include <zaf/base/windows/com/data_transfer/transferable_data.h>
 #include <zaf/control/textual/styled_text.h>
 
 namespace zaf::textual {
@@ -13,7 +13,7 @@ namespace zaf::textual {
 /**
 A class reads and writes StyledText data in the clipboard.
 */
-class StyledTextData : public ClipboardData {
+class StyledTextData : public TransferableData {
 public:
     static ClipboardFormat FormatType();
 

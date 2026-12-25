@@ -2,7 +2,7 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 #include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
-#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/file_list_data.h>
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
 
@@ -39,7 +39,7 @@ FormatEtcEnumerator DataObject::EnumerateFormatEtcs() const {
 }
 
 
-void DataObject::GetData(const FormatEtc& format_etc, ClipboardData& data) const {
+void DataObject::GetData(const FormatEtc& format_etc, TransferableData& data) const {
 
     auto medium = GetData(format_etc);
     data.ReadFromMedium(medium, format_etc);
@@ -59,7 +59,7 @@ StorageMedium DataObject::GetData(const FormatEtc& format_etc) const {
 }
 
 
-void DataObject::SetData(const FormatEtc& format_etc, const ClipboardData& data) {
+void DataObject::SetData(const FormatEtc& format_etc, const TransferableData& data) {
     SetData(format_etc, data.WriteToMedium(format_etc));
 }
 
@@ -82,7 +82,7 @@ std::wstring DataObject::GetText() const {
 
     TextData text_data;
     GetData(FormatEtc{ ClipboardFormat::Text }, text_data);
-    return text_data.Detach();
+    return std::move(text_data.Text());
 }
 
 

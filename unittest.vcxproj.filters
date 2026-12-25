@@ -76,7 +76,7 @@
     <Filter Include="case\core\event">
       <UniqueIdentifier>{2fe45b27-03ba-4754-8874-4abfe4107a6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="case\clipboard">
+    <Filter Include="case\base\windows\clipboard">
       <UniqueIdentifier>{d66be29a-5421-4bd5-b37e-e1ed4bc3dfdc}</UniqueIdentifier>
     </Filter>
     <Filter Include="case\control\rich_edit">
@@ -427,14 +427,14 @@
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\format_etc_test.cpp">
       <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\text_data_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\text_data_test.cpp">
+      <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\drop_files_data_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\file_list_data_test.cpp">
+      <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="unittest\case\clipboard\clipboard_test.cpp">
-      <Filter>case\clipboard</Filter>
+    <ClCompile Include="unittest\case\base\windows\clipboard\clipboard_test.cpp">
+      <Filter>case\base\windows\clipboard</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\base64_test.cpp">
       <Filter>case\base</Filter>

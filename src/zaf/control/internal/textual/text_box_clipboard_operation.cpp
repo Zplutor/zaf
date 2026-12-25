@@ -59,7 +59,7 @@ bool LoadStyledTextFromClipboard(
             try {
                 TextData text_data;
                 data_object.GetData(*format_etc, text_data);
-                styled_text.SetText(text_data.Detach());
+                styled_text.SetText(std::move(text_data.Text()));
                 is_styled_text = false;
                 return true;
             }

@@ -1,19 +1,29 @@
-#include <zaf/base/windows/com/data_transfer/drop_files_data.h>
+#include <zaf/base/windows/com/data_transfer/file_list_data.h>
 #include <ShlObj.h>
 #include <zaf/base/error/invalid_data_error.h>
 #include <zaf/base/error/invalid_operation_error.h>
 
 namespace zaf {
 
-DropFilesData::DropFilesData(std::vector<std::filesystem::path> file_paths) : 
+FileListData::FileListData(std::vector<std::filesystem::path> file_paths) noexcept : 
     paths_(std::move(file_paths)) {
 
 }
 
 
-StorageMedium DropFilesData::WriteToMedium(const FormatEtc& format_etc) const {
+const std::vector<std::filesystem::path>& FileListData::FilePaths() const noexcept {
+    return paths_;
+}
 
-    if (format_etc.Format() != ClipboardFormat::DropFiles) {
+
+std::vector<std::filesystem::path>& FileListData::FilePaths() noexcept {
+    return paths_;
+}
+
+
+StorageMedium FileListData::WriteToMedium(const FormatEtc& format_etc) const {
+
+    if (format_etc.Format() != ClipboardFormat::FileDrop) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -59,9 +69,11 @@ StorageMedium DropFilesData::WriteToMedium(const FormatEtc& format_etc) const {
 }
 
 
-void DropFilesData::ReadFromMedium(const StorageMedium& medium, const FormatEtc& format_etc) {
+void FileListData::ReadFromMedium(
+    const StorageMedium& storage_medium, 
+    const FormatEtc& format_etc) {
 
-    if (format_etc.Format() != ClipboardFormat::DropFiles) {
+    if (format_etc.Format() != ClipboardFormat::FileDrop) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -69,13 +81,13 @@ void DropFilesData::ReadFromMedium(const StorageMedium& medium, const FormatEtc&
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (medium.Type() != StorageMediumType::GlobalMem) {
+    if (storage_medium.Type() != StorageMediumType::GlobalMem) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
     paths_.clear();
 
-    auto global_mem = medium.AsGlobalMem();
+    auto global_mem = storage_medium.AsGlobalMem();
     auto lock = global_mem->Lock();
     auto drop_files_info = reinterpret_cast<HDROP>(const_cast<LPVOID>(lock.Pointer()));
 

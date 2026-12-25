@@ -63,9 +63,9 @@ public:
     static const ClipboardFormat Text;
 
     /**
-    Represents the drop files clipboard format, equivalent to `CF_HDROP`.
+    Represents the file drop clipboard format, equivalent to `CF_HDROP`.
     */
-    static const ClipboardFormat DropFiles;
+    static const ClipboardFormat FileDrop;
 
 public:
     /**
@@ -114,6 +114,6 @@ private:
 
 inline constexpr ClipboardFormat ClipboardFormat::Indeterminate{};
 inline constexpr ClipboardFormat ClipboardFormat::Text{ CF_UNICODETEXT };
-inline constexpr ClipboardFormat ClipboardFormat::DropFiles{ CF_HDROP };
+inline constexpr ClipboardFormat ClipboardFormat::FileDrop{ CF_HDROP };
 
 }
