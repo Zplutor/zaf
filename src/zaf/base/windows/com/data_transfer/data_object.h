@@ -68,13 +68,50 @@ public:
     @throw zaf::COMError
         Thrown if the data cannot be set.
     */
-    void SetData(const FormatEtc& format_etc, StorageMedium medium);
+    void SetData(const FormatEtc& format_etc, StorageMedium storage_medium);
 
     void GetData(const FormatEtc& format_etc, TransferableData& data) const;
-
     void SetData(const FormatEtc& format_etc, const TransferableData& data);
 
+    /**
+    Retrieves text from the data object.
+
+    @return
+        Text in the data object.
+
+    @throw std::bad_alloc
+
+    @throw zaf::COMError
+        Thrown if the text cannot be retrieved.
+
+    @throw zaf::Win32Error
+        Thrown if fails to read the text from the global memory.
+
+    @throw zaf::InvalidDataError
+        Thrown if the text data is invalid.
+
+    @details
+        This method is a convenience method that retrieves text from the data object in the 
+        `zaf::ClipboardFormat::Text` format.
+    */
     std::wstring GetText() const;
+
+    /**
+    Sets the specified text to the data object.
+
+    @param text
+        The text to set.
+
+    @throw zaf::COMError
+        Thrown if the text cannot be set.
+
+    @throw zaf::Win32Error
+        Thrown if fails to write the text to the global memory.
+
+    @details
+        This method is a convenience method that sets the specified text to the data object in the
+        `zaf::ClipboardFormat::Text` format.
+    */
     void SetText(std::wstring text);
 
 protected:

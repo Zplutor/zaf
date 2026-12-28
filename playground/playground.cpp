@@ -38,7 +38,7 @@ protected:
             enumerator.Reset();
             while (auto format = enumerator.Next()) {
 
-                format->Format();
+                format->FormatType();
             }
         });
 

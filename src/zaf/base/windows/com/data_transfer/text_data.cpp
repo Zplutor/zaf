@@ -22,7 +22,7 @@ std::wstring& TextData::Text() noexcept {
 
 StorageMedium TextData::WriteToMedium(const FormatEtc& format_etc) const {
 
-    if (format_etc.Format() != ClipboardFormat::Text) {
+    if (format_etc.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -41,7 +41,7 @@ StorageMedium TextData::WriteToMedium(const FormatEtc& format_etc) const {
 
 void TextData::ReadFromMedium(const StorageMedium& storage_medium, const FormatEtc& format_etc) {
 
-    if (format_etc.Format() != ClipboardFormat::Text) {
+    if (format_etc.FormatType() != ClipboardFormat::Text) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

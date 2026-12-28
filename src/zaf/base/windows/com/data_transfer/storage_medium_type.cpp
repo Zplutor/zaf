@@ -31,6 +31,11 @@ bool StorageMediumTypeSet::Contains(StorageMediumType type) const noexcept {
 }
 
 
+bool StorageMediumTypeSet::Intersects(StorageMediumTypeSet other) const noexcept {
+    return (value_ & other.value_) != 0;
+}
+
+
 StorageMediumTypeSet::operator DWORD() const noexcept {
     return value_;
 }

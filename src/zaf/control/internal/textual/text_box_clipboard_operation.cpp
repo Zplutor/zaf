@@ -43,7 +43,7 @@ bool LoadStyledTextFromClipboard(
             break;
         }
 
-        if (format_etc->Format() == StyledTextData::FormatType()) {
+        if (format_etc->FormatType() == StyledTextData::FormatType()) {
             try {
                 StyledTextData styled_text_data;
                 data_object.GetData(*format_etc, styled_text_data);
@@ -55,7 +55,7 @@ bool LoadStyledTextFromClipboard(
                 continue;
             }
         }
-        else if (format_etc->Format() == ClipboardFormat::Text) {
+        else if (format_etc->FormatType() == ClipboardFormat::Text) {
             try {
                 TextData text_data;
                 data_object.GetData(*format_etc, text_data);

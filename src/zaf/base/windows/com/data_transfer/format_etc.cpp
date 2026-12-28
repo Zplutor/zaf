@@ -1,19 +1,6 @@
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 
 namespace zaf {
-namespace {
-
-bool AreFORMATETCsEqual(const FORMATETC& format1, const FORMATETC& format2) {
-    return
-        (format1.cfFormat == format2.cfFormat) &&
-        (format1.tymed == format2.tymed) &&
-        (format1.dwAspect == format2.dwAspect) &&
-        (format1.lindex == format2.lindex) &&
-        (format1.ptd == format2.ptd);
-}
-
-}
-
 
 FormatEtc::FormatEtc() noexcept {
 
@@ -34,7 +21,7 @@ FormatEtc::FormatEtc(ClipboardFormat format) noexcept :
 FormatEtc::FormatEtc(ClipboardFormat format, StorageMediumType medium_type) noexcept : 
     FormatEtc() {
 
-    SetFormat(format);
+    SetFormatType(format);
     SetMediumTypes({ medium_type });
 }
 
@@ -44,23 +31,13 @@ FormatEtc::FormatEtc(const FORMATETC& inner) noexcept : inner_(inner) {
 }
 
 
-ClipboardFormat FormatEtc::Format() const noexcept {
+ClipboardFormat FormatEtc::FormatType() const noexcept {
     return ClipboardFormat{ inner_.cfFormat };
 }
 
 
-void FormatEtc::SetFormat(ClipboardFormat format) noexcept {
+void FormatEtc::SetFormatType(ClipboardFormat format) noexcept {
     inner_.cfFormat = static_cast<CLIPFORMAT>(format);
-}
-
-
-StorageMediumTypeSet FormatEtc::MediumTypes() const noexcept {
-    return StorageMediumTypeSet{ inner_.tymed };
-}
-
-
-void FormatEtc::SetMediumTypes(StorageMediumTypeSet medium_types) noexcept {
-    inner_.tymed = static_cast<DWORD>(medium_types);
 }
 
 
@@ -84,40 +61,46 @@ void FormatEtc::SetAspectIndex(int index) noexcept {
 }
 
 
+StorageMediumTypeSet FormatEtc::MediumTypes() const noexcept {
+    return StorageMediumTypeSet{ inner_.tymed };
+}
+
+
+void FormatEtc::SetMediumTypes(StorageMediumTypeSet medium_types) noexcept {
+    inner_.tymed = static_cast<DWORD>(medium_types);
+}
+
+
 const FORMATETC& FormatEtc::Inner() const noexcept {
     return inner_;
 }
 
 
-bool FormatEtc::Equals(const FORMATETC& format_etc) const noexcept {
-    return AreFORMATETCsEqual(inner_, format_etc);
+bool FormatEtc::HasSameFormatAs(const FormatEtc& other) const noexcept {
+    return HasSameFormatAs(other.Inner());
 }
 
 
-bool operator==(const FormatEtc& format1, const FormatEtc& format2) noexcept {
-    return AreFORMATETCsEqual(format1.inner_, format2.inner_);
+bool FormatEtc::HasSameFormatAs(const FORMATETC& other) const noexcept {
+    return
+        (static_cast<CLIPFORMAT>(FormatType()) == other.cfFormat) &&
+        (static_cast<DWORD>(Aspect()) == other.dwAspect) &&
+        (AspectIndex() == other.lindex);
 }
 
 
-std::strong_ordering operator<=>(const FormatEtc& format1, const FormatEtc& format2) noexcept {
+bool FormatEtc::IsCompatibleWith(const FormatEtc& other) const noexcept {
+    return IsCompatibleWith(other.Inner());
+}
 
-    const auto& inner1 = format1.inner_;
-    auto tie1 = std::tie(
-        inner1.cfFormat, 
-        inner1.tymed,
-        inner1.dwAspect,
-        inner1.lindex,
-        inner1.ptd);
 
-    const auto& inner2 = format2.inner_;
-    auto tie2 = std::tie(
-        inner2.cfFormat,
-        inner2.tymed,
-        inner2.dwAspect,
-        inner2.lindex,
-        inner2.ptd);
+bool FormatEtc::IsCompatibleWith(const FORMATETC& other) const noexcept {
 
-    return tie1 <=> tie2;
+    if (!HasSameFormatAs(other)) {
+        return false;
+    }
+
+    return MediumTypes().Intersects(StorageMediumTypeSet{ other.tymed });
 }
 
 }

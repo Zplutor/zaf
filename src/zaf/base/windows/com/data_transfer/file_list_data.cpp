@@ -23,7 +23,7 @@ std::vector<std::filesystem::path>& FileListData::FilePaths() noexcept {
 
 StorageMedium FileListData::WriteToMedium(const FormatEtc& format_etc) const {
 
-    if (format_etc.Format() != ClipboardFormat::FileDrop) {
+    if (format_etc.FormatType() != ClipboardFormat::FileDrop) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
@@ -73,7 +73,7 @@ void FileListData::ReadFromMedium(
     const StorageMedium& storage_medium, 
     const FormatEtc& format_etc) {
 
-    if (format_etc.Format() != ClipboardFormat::FileDrop) {
+    if (format_etc.FormatType() != ClipboardFormat::FileDrop) {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 

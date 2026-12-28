@@ -2,7 +2,6 @@
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
 #include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
-#include <zaf/base/windows/com/data_transfer/file_list_data.h>
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
 
@@ -39,13 +38,6 @@ FormatEtcEnumerator DataObject::EnumerateFormatEtcs() const {
 }
 
 
-void DataObject::GetData(const FormatEtc& format_etc, TransferableData& data) const {
-
-    auto medium = GetData(format_etc);
-    data.ReadFromMedium(medium, format_etc);
-}
-
-
 StorageMedium DataObject::GetData(const FormatEtc& format_etc) const {
 
     // GetData() requires a non-const FORMATETC, so we need to create a copy of the FORMATETC.
@@ -59,35 +51,46 @@ StorageMedium DataObject::GetData(const FormatEtc& format_etc) const {
 }
 
 
-void DataObject::SetData(const FormatEtc& format_etc, const TransferableData& data) {
-    SetData(format_etc, data.WriteToMedium(format_etc));
-}
-
-
-void DataObject::SetData(const FormatEtc& format_etc, StorageMedium medium) {
+void DataObject::SetData(const FormatEtc& format_etc, StorageMedium storage_medium) {
 
     auto format_etc_inner = format_etc.Inner();
-    auto medium_inner = medium.Inner();
+    auto medium_inner = storage_medium.Inner();
 
     //fRelease is set to TRUE to transfer the ownership of the medium to the data object.
     HRESULT hresult = Ptr()->SetData(&format_etc_inner, &medium_inner, TRUE);
     ZAF_THROW_IF_COM_ERROR(hresult);
 
     //Detach the medium as its ownership has been transfered.
-    auto detached = medium.Detach();
+    auto detached = storage_medium.Detach();
+}
+
+
+void DataObject::GetData(const FormatEtc& format_etc, TransferableData& data) const {
+    auto medium = GetData(format_etc);
+    data.ReadFromMedium(medium, format_etc);
+}
+
+
+void DataObject::SetData(const FormatEtc& format_etc, const TransferableData& data) {
+    auto medium = data.WriteToMedium(format_etc);
+    SetData(format_etc, std::move(medium));
 }
 
 
 std::wstring DataObject::GetText() const {
 
+    FormatEtc format_etc{ ClipboardFormat::Text };
     TextData text_data;
-    GetData(FormatEtc{ ClipboardFormat::Text }, text_data);
+    GetData(format_etc, text_data);
     return std::move(text_data.Text());
 }
 
 
 void DataObject::SetText(std::wstring text) {
-    SetData(FormatEtc{ ClipboardFormat::Text }, TextData{ std::move(text) });
+
+    FormatEtc format_etc{ ClipboardFormat::Text };
+    TextData text_data{ std::move(text) };
+    SetData(format_etc, text_data);
 }
 
 }

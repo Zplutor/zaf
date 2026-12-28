@@ -78,7 +78,7 @@ HRESULT DataObjectImpl::GetData(FORMATETC* pformatetcIn, STGMEDIUM* pmedium) {
 
     for (const auto& each_item : *format_items_) {
 
-        if (each_item.FormatEtc().Equals(*pformatetcIn)) {
+        if (each_item.FormatEtc().IsCompatibleWith(*pformatetcIn)) {
 
             auto medium = DeepCopyMedium(*pformatetcIn, each_item.StorageMedium().Inner());
             *pmedium = medium.Detach();

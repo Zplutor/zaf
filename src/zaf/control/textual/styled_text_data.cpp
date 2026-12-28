@@ -27,11 +27,11 @@ StorageMedium StyledTextData::WriteToMedium(const FormatEtc& format_etc) const {
         throw InvalidOperationError{ ZAF_SOURCE_LOCATION() };
     }
 
-    if (format_etc.Format() == ClipboardFormat::Text) {
+    if (format_etc.FormatType() == ClipboardFormat::Text) {
         return StorageMedium::FromGlobalMem(
             GlobalMem::AllocMovableFromString(styled_text_.Text()));
     }
-    else if (format_etc.Format() == FormatType()) {
+    else if (format_etc.FormatType() == FormatType()) {
         return WriteToStyledTextFormat();
     }
 
@@ -71,12 +71,12 @@ StyledText StyledTextData::ReadStyledText(
     const StorageMedium& medium,
     const FormatEtc& format_etc) {
 
-    if (format_etc.Format() == ClipboardFormat::Text) {
+    if (format_etc.FormatType() == ClipboardFormat::Text) {
         auto global_mem = medium.AsGlobalMem();
         auto text = global_mem->InterpretAsString();
         return StyledText{ std::move(text) };
     }
-    else if (format_etc.Format() == FormatType()) {
+    else if (format_etc.FormatType() == FormatType()) {
         return ReadWithStyledTextFormat(medium);
     }
 

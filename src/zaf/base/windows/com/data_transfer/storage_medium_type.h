@@ -107,6 +107,17 @@ public:
     bool Contains(StorageMediumType type) const noexcept;
 
     /**
+    Checks whether this set of storage medium types intersects with another set.
+
+    @param other
+        The other set of storage medium types to check.
+
+    @return
+        True if the two sets intersect; otherwise, false.
+    */
+    bool Intersects(StorageMediumTypeSet other) const noexcept;
+
+    /**
     Converts the set of storage medium types to a `DWORD` value.
 
     @return
