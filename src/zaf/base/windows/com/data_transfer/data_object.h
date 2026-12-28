@@ -70,7 +70,62 @@ public:
     */
     void SetData(const FormatEtc& format_etc, StorageMedium storage_medium);
 
+    /**
+    Retrieves the data in the specified format from the data object and read its content into the
+    specified `TransferableData` instance.
+
+    @param format_etc
+        The format specifying what data to retrieve.
+
+    @param data
+        The `TransferableData` instance to read the content into.
+
+    @throw zaf::COMError
+        Thrown if the data cannot be retrieved in the specified format.
+
+    @throw zaf::InvalidDataError
+        Thrown if the content of the data is invalid to be read into the `TransferableData` 
+        instance.
+
+    @throw ...
+        Any exception may be thrown by the `TransferableData` implementation when reading the 
+        content.
+
+    @details
+        This method is a convenience method that combines `DataObject::GetData()` and 
+        `TransferableData::ReadFromMedium()`.
+    */
     void GetData(const FormatEtc& format_etc, TransferableData& data) const;
+
+    /**
+    Sets the data represented by the specified `TransferableData` instance to the data object
+    in the specified format.
+    
+    @param format_etc
+        The format of the data to set.
+
+    @param data
+        The `TransferableData` instance to represent the data.
+
+    @throw zaf::InvalidOperationError
+        Thrown if the `TransferableData` instance cannot represent the data in the specified 
+        format.
+
+    @throw zaf::InvalidDataError
+        Thrown if the content in the `TransferableData` instance is invalid to be represented in
+        the specified format.
+
+    @throw zaf::COMError
+        Thrown if the data cannot be set.
+
+    @throw ...
+        Any exception may be thrown by the `TransferableData` implementation when presenting the 
+        data.
+
+    @details
+        This method is a convenience method that combines `TransferableData::WriteToMedium()` and
+        `DataObject::SetData()`.
+    */
     void SetData(const FormatEtc& format_etc, const TransferableData& data);
 
     /**
