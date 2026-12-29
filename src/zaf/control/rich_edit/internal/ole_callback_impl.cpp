@@ -1,7 +1,7 @@
 #include <zaf/control/rich_edit/internal/ole_callback_impl.h>
 #include <zaf/base/as.h>
 #include <zaf/base/windows/com/data_transfer/data_object.h>
-#include <zaf/base/windows/com/data_transfer/file_list_data.h>
+#include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
 
 namespace zaf::rich_edit::internal {
 
@@ -129,7 +129,8 @@ HRESULT OLECallbackImpl::GetClipboardData(
         return E_NOTIMPL;
     }
 
-    auto data_object = DataObject::Create();
+    // Temporary work around. 
+    auto data_object = ImmutableDataObjectBuilder{}.Build();
     auto operation_result = callback->GetClipboardData(
         static_cast<ClipboardOperation>(reco),
         Range::FromCHARRANGE(*lpchrg),

@@ -1,16 +1,10 @@
 #include <zaf/base/windows/com/data_transfer/data_object.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/com/data_transfer/format_etc.h>
-#include <zaf/base/windows/com/data_transfer/internal/data_object_impl.h>
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/base/windows/com/com_error.h>
 
 namespace zaf {
-
-DataObject DataObject::Create() {
-    return DataObject::FromPtr(MakeCOMPtr<internal::DataObjectImpl>());
-}
-
 
 DataObject DataObject::FromPtr(COMPtr<IDataObject> ptr) {
     ZAF_EXPECT(ptr);

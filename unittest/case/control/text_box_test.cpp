@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 #include <zaf/base/windows/clipboard/clipboard.h>
+#include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
+#include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/control/text_box.h>
 #include <zaf/control/textual/inline_object.h>
 #include <zaf/control/textual/styled_text.h>
@@ -726,9 +728,9 @@ TEST(TextBoxTest, CopingEvent) {
     ASSERT_EQ(Clipboard::GetText(), L"");
 
     sub = control->CopyingEvent().Subscribe([](const CopyingInfo& event_info) {
-        auto data_object = DataObject::Create();
-        data_object.SetText(L"text from copying event");
-        event_info.SetDataObject(std::move(data_object));
+        ImmutableDataObjectBuilder builder;
+        builder.AddText(L"text from copying event");
+        event_info.SetDataObject(builder.Build());
         event_info.MarkAsHandled();
     });
     ASSERT_TRUE(control->Copy());
@@ -767,11 +769,11 @@ TEST(TextBoxTest, Paste) {
     ASSERT_FALSE(control->Paste());
 
     //Can not paste incompatible content.
-    auto data_object = zaf::DataObject::Create();
-    data_object.SetData(
+    ImmutableDataObjectBuilder builder;
+    builder.AddData(
         zaf::FormatEtc{ zaf::ClipboardFormat::MakePrivateFormat(101) },
-        zaf::StorageMedium::FromGlobalMem(zaf::GlobalMem::AllocMovableFromString(L"")));
-    zaf::Clipboard::SetDataObject(data_object);
+        std::make_shared<TextData>(std::wstring{}));
+    zaf::Clipboard::SetDataObject(builder.Build());
     control->SetIsEditable(true);
     ASSERT_FALSE(control->Paste());
 

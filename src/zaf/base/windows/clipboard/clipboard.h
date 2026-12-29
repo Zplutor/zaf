@@ -6,7 +6,7 @@
 */
 
 #include <optional>
-#include <string_view>
+#include <string>
 #include <zaf/base/windows/com/data_transfer/data_object.h>
 
 namespace zaf {
@@ -17,7 +17,8 @@ Represents the system clipboard.
 @details
     This class is not allowed to be instantiated, and all of its methods are static. 
 
-    `zaf::COMLibrary::InitializeForOLE()` must be called before using the clipboard facilities.
+    The clipboard facilities are based on the OLE, `zaf::COMLibrary::InitializeForOLE()` must be 
+    called beforing using the clipboard.
 
 @see zaf::COMLibrary::InitializeForOLE()
 */
@@ -79,8 +80,20 @@ public:
     @return
         The text content in the clipboard.
 
+    @throw std::bad_alloc
+
     @throw zaf::COMError
-        Thrown if fails to retrieve text content from the clipboard.
+        Thrown if the text cannot be retrieved.
+
+    @throw zaf::Win32Error
+        Thrown if fails to read the text from the global memory.
+
+    @throw zaf::InvalidDataError
+        Thrown if the text data is invalid.
+
+    @details
+        This method is a convenience method that is equivalent to 
+        `zaf::Clipboard::GetDataObject().GetText()`.
     */
     static std::wstring GetText();
 
@@ -90,13 +103,18 @@ public:
     @param text
         The text content to be set to the clipboard.
 
+    @throw zaf::COMError
+        Thrown if the text cannot be set.
+
     @throw zaf::Win32Error
-        Thrown if fails to set text content to the clipboard.
+        Thrown if fails to write the text to the global memory.
 
     @details
-        The text will be set as a CF_UNICODETEXT format data.
+        This method is a convenience method that is equivalent to create an immutable data object
+        with the specified text using `zaf::ImmutableDataObjectBuilder`, and call
+        `zaf::Clipboard::SetDataObject()` with the data object.
     */
-    static void SetText(std::wstring_view text);
+    static void SetText(std::wstring text);
 
 public:
     /**

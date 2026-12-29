@@ -2,6 +2,7 @@
 #include <zaf/base/as.h>
 #include <zaf/base/error/invalid_operation_error.h>
 #include <zaf/base/windows/clipboard/clipboard.h>
+#include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/control/textual/styled_text_data.h>
 #include <zaf/core/object/creation.h>
@@ -12,19 +13,17 @@ namespace zaf::internal {
 
 void SaveStyledTextToClipboard(textual::StyledText styled_text) {
 
-    StyledTextData clipboard_data{ std::move(styled_text) };
+    auto styled_text_data = std::make_shared<StyledTextData>(std::move(styled_text));
 
-    auto data_object = DataObject::Create();
+    ImmutableDataObjectBuilder builder;
 
     //Unicode text format.
-    data_object.SetData(FormatEtc{ ClipboardFormat::Text }, clipboard_data);
+    builder.AddData(FormatEtc{ ClipboardFormat::Text }, styled_text_data);
 
     //StyledText format.
-    data_object.SetData(
-        FormatEtc{ StyledTextData::FormatType() },
-        clipboard_data);
+    builder.AddData(FormatEtc{ StyledTextData::FormatType() }, styled_text_data);
 
-    Clipboard::SetDataObject(data_object);
+    Clipboard::SetDataObject(builder.Build());
 }
 
 

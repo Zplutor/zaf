@@ -5,6 +5,7 @@
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/windows/clipboard/clipboard.h>
 #include <zaf/base/windows/com/data_transfer/file_list_data.h>
+#include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
 #include <zaf/base/windows/com/data_transfer/text_data.h>
 #include <zaf/core/object/creation.h>
 #include <zaf/core/object/boxing/string.h>
@@ -32,7 +33,7 @@ TEST(ClipboardTest, GetTextFail) {
         auto window_holder = clipboard_window->CreateHandle();
 
         OpenClipboard(clipboard_window->Handle());
-        ASSERT_THROW(Clipboard::GetText(), zaf::Win32Error);
+        ASSERT_THROW(Clipboard::GetText(), zaf::COMError);
         CloseClipboard();
     }
 
@@ -45,7 +46,7 @@ TEST(ClipboardTest, GetTextFail) {
         HANDLE data = SetClipboardData(CF_PRIVATEFIRST + 1, memory.Detach());
         ASSERT_NE(data, nullptr);
 
-        ASSERT_THROW(Clipboard::GetText(), zaf::Win32Error);
+        ASSERT_THROW(Clipboard::GetText(), zaf::COMError);
         CloseClipboard();
     }
 }
@@ -58,7 +59,7 @@ TEST(ClipboardTest, SetTextFail) {
     auto window_holder = clipboard_window->CreateHandle();
 
     OpenClipboard(clipboard_window->Handle());
-    ASSERT_THROW(Clipboard::SetText(L"asdfaa"), zaf::Win32Error);
+    ASSERT_THROW(Clipboard::SetText(L"asdfaa"), zaf::COMError);
     CloseClipboard();
 }
 
@@ -67,14 +68,15 @@ TEST(ClipboardTest, SetDataObject) {
 
     auto text = L"SetDataObject" + std::to_wstring(std::time(nullptr));
 
-    auto data_object = DataObject::Create();
-    data_object.SetText(text);
-    Clipboard::SetDataObject(data_object);
+    ImmutableDataObjectBuilder builder;
+    builder.AddText(text);
+
+    Clipboard::SetDataObject(builder.Build());
 
     auto text_in_clipboard = Clipboard::GetText();
     ASSERT_EQ(text_in_clipboard, text);
 
     //Set a null data object to empty the clipboard.
     Clipboard::SetDataObject({});
-    ASSERT_THROW(Clipboard::GetText(), zaf::Win32Error);
+    ASSERT_THROW(Clipboard::GetText(), zaf::COMError);
 }

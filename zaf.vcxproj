@@ -60,6 +60,9 @@
     <ClCompile Include="src\zaf\base\windows\clipboard\clipboard_format.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_library.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\com_error.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\immutable_data_object_builder.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_format_enumerator.cpp" />
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_object.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.cpp" />
     <ClCompile Include="src\zaf\base\windows\nt_error.cpp" />
     <ClCompile Include="src\zaf\base\windows\win32_error.cpp" />
@@ -74,9 +77,6 @@
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\file_list_data.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.cpp" />
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium.cpp" />
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\text_data.cpp" />
     <ClCompile Include="src\zaf\control\arrow_direction.cpp" />
@@ -483,6 +483,10 @@
     <ClInclude Include="src\zaf\base\windows\clipboard\clipboard.h" />
     <ClInclude Include="src\zaf\base\windows\clipboard\clipboard_format.h" />
     <ClInclude Include="src\zaf\base\windows\com\com_library.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\immutable_data_object_builder.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_format_enumerator.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_object.h" />
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\transferable_data_list.h" />
     <ClInclude Include="src\zaf\base\windows\nt_error.h" />
     <ClInclude Include="src\zaf\base\error\precondition_error.h" />
     <ClInclude Include="src\zaf\base\error\runtime_error_base.h" />
@@ -543,11 +547,6 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\file_list_data.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\format_item.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapper.h" />
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.h" />
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\text_data.h" />

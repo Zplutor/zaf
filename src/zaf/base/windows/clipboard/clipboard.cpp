@@ -1,6 +1,7 @@
 #include <zaf/base/windows/clipboard/clipboard.h>
 #include <strsafe.h>
 #include <zaf/base/windows/com/com_error.h>
+#include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/non_copyable.h>
@@ -56,27 +57,11 @@ std::wstring Clipboard::GetText() {
 }
 
 
-void Clipboard::SetText(std::wstring_view text) {
+void Clipboard::SetText(std::wstring text) {
 
-    ClipboardGuard guard;
-
-    BOOL is_succeeded = EmptyClipboard();
-    if (!is_succeeded) {
-        ZAF_THROW_WIN32_ERROR(GetLastError());
-    }
-
-    {
-        auto memory = GlobalMem::AllocMovableFromString(text);
-
-        auto data_handle = SetClipboardData(CF_UNICODETEXT, memory.Handle());
-        if (!data_handle) {
-            ZAF_THROW_WIN32_ERROR(GetLastError());
-        }
-
-        //According to offical documentation, the memory shouldn't be freed if SetClipboardData() 
-        //succeeded.
-        auto handle = memory.Detach();
-    }
+    ImmutableDataObjectBuilder builder;
+    builder.AddText(std::move(text));
+    SetDataObject(builder.Build());
 }
 
 }

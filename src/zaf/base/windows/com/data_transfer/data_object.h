@@ -6,6 +6,7 @@
 */
 
 #include <ObjIdl.h>
+#include <string>
 #include <zaf/base/windows/com/com_ptr.h>
 #include <zaf/base/windows/com/data_transfer/format_etc_enumerator.h>
 #include <zaf/base/windows/com/data_transfer/transferable_data.h>
@@ -17,14 +18,6 @@ An encapsulation class for the IDataObject interface.
 */
 class DataObject {
 public:
-    /**
-    Creates a DataObject.
-
-    @return
-        The new DataObject.
-    */
-    static DataObject Create();
-
     static DataObject FromPtr(COMPtr<IDataObject> ptr);
 
 public:

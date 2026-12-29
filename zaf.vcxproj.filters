@@ -754,20 +754,11 @@
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.cpp">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\text_data.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\data_object.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
-    </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.cpp">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClCompile>
-    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.cpp">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\format_etc.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
@@ -1461,6 +1452,15 @@
     </ClCompile>
     <ClCompile Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.cpp">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\immutable_data_object_builder.cpp">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_object.cpp">
+      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_format_enumerator.cpp">
+      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2266,9 +2266,6 @@
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapping.h">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\storage_medium_type.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
     </ClInclude>
@@ -2283,18 +2280,6 @@
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\data_object.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\enum_formatetc_impl.h">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\data_object_impl.h">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\format_item.h">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
-    </ClInclude>
-    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\medium_wrapper.h">
-      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\com\data_transfer\format_etc_enumerator.h">
       <Filter>zaf\base\windows\com\data_transfer</Filter>
@@ -3363,6 +3348,18 @@
     </ClInclude>
     <ClInclude Include="src\zaf\base\windows\clipboard\clipboard_format.h">
       <Filter>zaf\base\windows\clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\immutable_data_object_builder.h">
+      <Filter>zaf\base\windows\com\data_transfer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_object.h">
+      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\transferable_data_list.h">
+      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zaf\base\windows\com\data_transfer\internal\immutable_data_format_enumerator.h">
+      <Filter>zaf\base\windows\com\data_transfer\internal</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

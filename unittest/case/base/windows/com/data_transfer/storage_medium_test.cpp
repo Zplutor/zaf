@@ -2,7 +2,6 @@
 #include <zaf/base/as.h>
 #include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
-#include <zaf/base/windows/com/data_transfer/internal/medium_wrapper.h>
 #include <zaf/base/windows/com/data_transfer/storage_medium.h>
 
 using namespace zaf;
