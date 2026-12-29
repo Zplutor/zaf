@@ -1,31 +1,8 @@
 #include <zaf/base/windows/clipboard/clipboard.h>
-#include <strsafe.h>
 #include <zaf/base/windows/com/com_error.h>
 #include <zaf/base/windows/com/data_transfer/immutable_data_object_builder.h>
-#include <zaf/base/windows/win32_error.h>
-#include <zaf/base/windows/global_mem.h>
-#include <zaf/base/non_copyable.h>
 
 namespace zaf {
-namespace {
-
-class ClipboardGuard : NonCopyableNonMovable {
-public:
-    ClipboardGuard() {
-
-        BOOL is_succeeded = OpenClipboard(nullptr);
-        if (!is_succeeded) {
-            ZAF_THROW_WIN32_ERROR(GetLastError());
-        }
-    }
-
-    ~ClipboardGuard() {
-        CloseClipboard();
-    }
-};
-
-}
-
 
 DataObject Clipboard::GetDataObject() {
 
