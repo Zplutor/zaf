@@ -102,28 +102,27 @@ public:
     void GetData(const FormatEtc& format_etc, TransferableData& data) const;
 
     /**
-    Sets the data represented by the specified `TransferableData` instance to the data object
-    in the specified format.
+    Sets the data provided by the specified `TransferableData` instance to the data object in the
+    specified format.
     
     @param format_etc
         The format of the data to set.
 
     @param data
-        The `TransferableData` instance to represent the data.
+        The `TransferableData` instance that provides the data.
 
     @throw zaf::InvalidOperationError
-        Thrown if the `TransferableData` instance cannot represent the data in the specified 
-        format.
+        Thrown if the `TransferableData` instance cannot provide the data in the specified format.
 
     @throw zaf::InvalidDataError
-        Thrown if the content in the `TransferableData` instance is invalid to be represented in
-        the specified format.
+        Thrown if the content in the `TransferableData` instance is invalid for the specified
+        format.
 
     @throw zaf::COMError
         Thrown if the data cannot be set.
 
     @throw ...
-        Any exception may be thrown by the `TransferableData` implementation when presenting the 
+        Any exception may be thrown by the `TransferableData` implementation when providing the 
         data.
 
     @details
