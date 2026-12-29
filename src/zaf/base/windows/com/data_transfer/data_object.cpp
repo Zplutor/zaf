@@ -22,10 +22,20 @@ const COMPtr<IDataObject>& DataObject::Ptr() const noexcept {
 }
 
 
-FormatEtcEnumerator DataObject::EnumerateFormatEtcs() const {
+FormatEtcEnumerator DataObject::EnumerateFormatsForGetting() const {
 
     COMPtr<IEnumFORMATETC> ptr;
     HRESULT hresult = Ptr()->EnumFormatEtc(DATADIR_GET, ptr.Reset());
+    ZAF_THROW_IF_COM_ERROR(hresult);
+
+    return FormatEtcEnumerator::FromPtr(std::move(ptr));
+}
+
+
+FormatEtcEnumerator DataObject::EnumerateFormatsForSetting() const {
+
+    COMPtr<IEnumFORMATETC> ptr;
+    HRESULT hresult = Ptr()->EnumFormatEtc(DATADIR_SET, ptr.Reset());
     ZAF_THROW_IF_COM_ERROR(hresult);
 
     return FormatEtcEnumerator::FromPtr(std::move(ptr));

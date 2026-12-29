@@ -34,7 +34,7 @@ protected:
 
             auto data_object = zaf::Clipboard::GetDataObject();
 
-            auto enumerator = data_object.EnumerateFormatEtcs();
+            auto enumerator = data_object.EnumerateFormatsForGetting();
             enumerator.Reset();
             while (auto format = enumerator.Next()) {
 

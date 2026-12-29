@@ -32,7 +32,7 @@ bool LoadStyledTextFromClipboard(
     textual::StyledText& styled_text, 
     bool& is_styled_text) {
 
-    auto enumerator = data_object.EnumerateFormatEtcs();
+    auto enumerator = data_object.EnumerateFormatsForGetting();
     enumerator.Reset();
 
     do {

@@ -24,15 +24,26 @@ public:
     const COMPtr<IDataObject>& Ptr() const noexcept;
     
     /**
-    Enumerates supported formats in the data object.
+    Enumerates supported formats for getting data in the data object.
 
     @return
-        An enumerator that enumerates supported formats in the data object.
+        An enumerator that enumerates formats for getting data in the data object.
 
     @throw zaf::COMError
         Thrown if the operation fails.
     */
-    FormatEtcEnumerator EnumerateFormatEtcs() const;
+    FormatEtcEnumerator EnumerateFormatsForGetting() const;
+
+    /**
+    Enumerates supported formats for setting data in the data object.
+
+    @return
+        An enumerator that enumerates formats for setting data in the data object.
+
+    @throw zaf::COMError
+        Thrown if the operation fails.
+    */
+    FormatEtcEnumerator EnumerateFormatsForSetting() const;
 
     /**
     Retrieves the data in the specified format from the data object.
