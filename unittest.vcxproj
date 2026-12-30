@@ -430,6 +430,7 @@
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\file_list_data_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\format_etc_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\immutable_data_object_builder_test.cpp" />
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\internal\immutable_data_format_enumerator_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\internal\immutable_data_object_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\storage_medium_test.cpp" />
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\text_data_test.cpp" />

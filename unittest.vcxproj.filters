@@ -451,6 +451,9 @@
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\immutable_data_object_builder_test.cpp">
       <Filter>case\base\windows\com\data_transfer</Filter>
     </ClCompile>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\internal\immutable_data_format_enumerator_test.cpp">
+      <Filter>case\base\windows\com\data_transfer\internal</Filter>
+    </ClCompile>
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\internal\immutable_data_object_test.cpp">
       <Filter>case\base\windows\com\data_transfer\internal</Filter>
     </ClCompile>
