@@ -118,6 +118,9 @@
     <Filter Include="case\base\windows\com\data_transfer">
       <UniqueIdentifier>{d7a41c83-2e56-4b09-8c14-6f3e9a0b5d72}</UniqueIdentifier>
     </Filter>
+    <Filter Include="case\base\windows\com\data_transfer\internal">
+      <UniqueIdentifier>{a8c3e1f4-6b27-4d91-9e5a-2c7f0b8d4a16}</UniqueIdentifier>
+    </Filter>
     <Filter Include="case\control\style">
       <UniqueIdentifier>{28d12b99-c3b4-452a-a183-47a5fedaa28e}</UniqueIdentifier>
     </Filter>
@@ -447,6 +450,9 @@
     </ClCompile>
     <ClCompile Include="unittest\case\base\windows\com\data_transfer\immutable_data_object_builder_test.cpp">
       <Filter>case\base\windows\com\data_transfer</Filter>
+    </ClCompile>
+    <ClCompile Include="unittest\case\base\windows\com\data_transfer\internal\immutable_data_object_test.cpp">
+      <Filter>case\base\windows\com\data_transfer\internal</Filter>
     </ClCompile>
     <ClCompile Include="unittest\case\base\range_test.cpp">
       <Filter>case\base</Filter>
