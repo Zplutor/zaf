@@ -75,8 +75,14 @@ TEST(ClipboardTest, SetDataObject) {
 
     auto text_in_clipboard = Clipboard::GetText();
     ASSERT_EQ(text_in_clipboard, text);
+}
 
-    //Set a null data object to empty the clipboard.
-    Clipboard::SetDataObject({});
+
+TEST(ClipboardTest, Clear) {
+
+    Clipboard::SetText(L"Clear");
+    ASSERT_EQ(Clipboard::GetText(), L"Clear");
+
+    Clipboard::Clear();
     ASSERT_THROW(Clipboard::GetText(), zaf::COMError);
 }

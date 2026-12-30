@@ -29,7 +29,7 @@ protected:
         button->SetTooltip(L"Pause");
         Disposables() += button->ClickEvent().Subscribe([this](const zaf::ClickInfo& event_info) {
 
-            zaf::Clipboard::SetDataObject(std::nullopt);
+            zaf::Clipboard::Clear();
             zaf::Clipboard::Flush();
 
             auto data_object = zaf::Clipboard::GetDataObject();

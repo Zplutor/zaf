@@ -5,7 +5,6 @@
     Defines the `zaf::Clipboard` class.
 */
 
-#include <optional>
 #include <string>
 #include <zaf/base/windows/com/data_transfer/data_object.h>
 
@@ -42,7 +41,7 @@ public:
     Sets the specified data object to the clipboard.
 
     @param data_object
-        The data object to set to the clipboard. If it is `std::nullopt`, the clipboard is emptied.
+        The data object to set to the clipboard.
 
     @throw zaf::COMError
         Thrown if fails to set the data object.
@@ -55,9 +54,21 @@ public:
         available after the application exits, call `Flush()` method to render the content 
         immediately.
 
+    @see zaf::Clipboard::Clear()
     @see zaf::Clipboard::Flush()
     */
-    static void SetDataObject(const std::optional<DataObject>& data_object);
+    static void SetDataObject(const DataObject& data_object);
+
+    /**
+    Clears the content of the clipboard.
+
+    @throw zaf::COMError
+        Thrown if fails to clear the clipboard.
+
+    @details
+        This method uses `OleSetClipboard()` with a null data object to empty the clipboard.
+    */
+    static void Clear();
 
     /**
     Flushes the content in the data object to the clipboard.
@@ -113,14 +124,14 @@ public:
         This method is a convenience method that is equivalent to create an immutable data object
         with the specified text using `zaf::ImmutableDataObjectBuilder`, and call
         `zaf::Clipboard::SetDataObject()` with the data object.
+
+    @see zaf::Clipboard::Flush()
+    @see zaf::Clipboard::SetDataObject()
     */
     static void SetText(std::wstring text);
 
-public:
-    /**
-    Deleted default constructor, forbids instantiation.
-    */
-    Clipboard() = delete;
+private:
+    Clipboard() = default;
 };
 
 }

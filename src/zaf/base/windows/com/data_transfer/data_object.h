@@ -14,7 +14,14 @@
 namespace zaf {
 
 /**
-An encapsulation class for the IDataObject interface.
+Represents a data object that provides data in various formats for data transfer mechenisms, such
+as clipboard and drag-and-drop.
+
+@details
+    This class is a wrapper for the `IDataObject` COM interface. Besides the methods that directly
+    wrap the `IDataObject` methods, it also provides a high-level abstraction for transferring data
+    through the `zaf::TransferableData` class, and some convenience methods that get or set 
+    specific types of data in the data object.
 */
 class DataObject {
 public:
