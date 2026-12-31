@@ -7,7 +7,7 @@ GlobalMemView::GlobalMemView() noexcept {
 }
 
 
-GlobalMemView::GlobalMemView(HGLOBAL handle) : global_mem_(handle) {
+GlobalMemView::GlobalMemView(HGLOBAL handle) noexcept : global_mem_(handle) {
 
 }
 

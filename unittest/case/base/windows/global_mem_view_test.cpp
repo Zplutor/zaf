@@ -1,6 +1,5 @@
 #include <utility>
 #include <gtest/gtest.h>
-#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/global_mem.h>
 #include <zaf/base/windows/global_mem_view.h>
 
@@ -19,8 +18,10 @@ TEST(GlobalMemViewTest, DefaultConstructor) {
 }
 
 
-TEST(GlobalMemViewTest, Constructor_Precondition) {
-    ASSERT_THROW(GlobalMemView(nullptr), PreconditionError);
+TEST(GlobalMemViewTest, Constructor_NullHandle) {
+    GlobalMemView view{ nullptr };
+    ASSERT_FALSE(view);
+    ASSERT_EQ(view->Handle(), nullptr);
 }
 
 

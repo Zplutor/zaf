@@ -209,18 +209,13 @@ public:
     Constructs an instance with the specified `HGLOBAL`.
 
     @param handle
-        The `HGLOBAL` that will be managed by the instance.
-
-    @pre 
-        handle is not null.
-
-    @throw zaf::PreconditionError
+        The `HGLOBAL` that will be managed by the instance. It can be null.
 
     @details
         After constructing the instance, the ownership of the `HGLOBAL` is transferred to the 
         instance, it should not be freed manually.
     */
-    explicit GlobalMem(HGLOBAL handle);
+    explicit GlobalMem(HGLOBAL handle) noexcept;
 
     /**
     Destructs the instance by freeing the managed `HGLOBAL`.
@@ -246,14 +241,9 @@ public:
     /**
     Gets the size of the memory.
 
-    @pre
-        The instance is not null.
-
     @return
         The actual size of the memory. It may be larger than the requested allocation size. The 
         size of a discarded memory is zero.
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to get the size.
@@ -268,11 +258,6 @@ public:
 
     @param flags
         The flags that control how the memory is re-allocated.
-
-    @pre
-        The instance is not null.
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to re-allocate.
@@ -330,13 +315,8 @@ public:
     /**
     Indicates whether the memory is discarded.
 
-    @pre 
-        The instance is not null.
-
-    @return 
+    @return
         True if the memory is discarded; otherwise false.
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to check.
@@ -346,13 +326,8 @@ public:
     /**
     Locks the memory to gain read-write access to its content.
 
-    @pre
-        The instance is not null.
-
-    @return 
+    @return
         The lock instance. Call its `Pointer()` method to obtain the pointer to the memory buffer.
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to lock. A discarded memory cannot be locked.
@@ -363,13 +338,8 @@ public:
     /**
     Locks the memory to gain read-only access to its content.
 
-    @pre
-        The instance is not null.
-
     @return 
         The lock instance. Call its `Pointer()` method to obtain the pointer to the memory buffer.
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to lock. A discarded memory cannot be locked.
@@ -380,15 +350,10 @@ public:
     /**
     Interprets the content in the memory as a null-terminated string and converts it to a string.
 
-    @pre
-        The instance is not null.
-
     @return
         The string that is converted from the content in the memory.
 
     @throw std::bad_alloc
-
-    @throw zaf::PreconditionError
 
     @throw zaf::Win32Error
         Thrown if fails to access the memory.

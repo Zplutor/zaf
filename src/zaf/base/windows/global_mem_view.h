@@ -31,14 +31,9 @@ public:
 
     @param handle
         The `HGLOBAL` that will be viewed by the instance. Its ownership will not be transferred to
-        the instance, it should outlive the instance.
-
-    @pre
-        handle is not null.
-
-    @throw zaf::PreconditionError
+        the instance, it should outlive the instance. It can be null.
     */
-    explicit GlobalMemView(HGLOBAL handle);
+    explicit GlobalMemView(HGLOBAL handle) noexcept;
 
     /**
     Destructs the instance without freeing the `HGLOBAL`.

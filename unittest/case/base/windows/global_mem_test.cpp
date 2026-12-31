@@ -1,7 +1,6 @@
 #include <utility>
 #include <gtest/gtest.h>
 #include <zaf/base/error/invalid_data_error.h>
-#include <zaf/base/error/precondition_error.h>
 #include <zaf/base/windows/win32_error.h>
 #include <zaf/base/windows/global_mem.h>
 
@@ -289,8 +288,10 @@ TEST(GlobalMemTest, DefaultConstructor) {
 }
 
 
-TEST(GlobalMemTest, Constructor_Precondition) {
-    ASSERT_THROW(GlobalMem(nullptr), PreconditionError);
+TEST(GlobalMemTest, Constructor_NullHandle) {
+    GlobalMem mem{ nullptr };
+    ASSERT_FALSE(mem);
+    ASSERT_EQ(mem.Handle(), nullptr);
 }
 
 
@@ -403,20 +404,6 @@ TEST(GlobalMemTest, MoveAssignment_Self) {
 }
 
 
-TEST(GlobalMemTest, Size_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.Size(), PreconditionError);
-}
-
-
-TEST(GlobalMemTest, ReAlloc_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.ReAlloc(1), PreconditionError);
-}
-
-
 /*
 According to the documentation, a fixed global memory can only be reallocated in place, which means
 the starting address of the memory will not changed. So the reallocation may fail if the starting
@@ -498,23 +485,6 @@ TEST(GlobalMemTest, ReAlloc_NoZeroInit) {
 }
 
 
-TEST(GlobalMemTest, IsDiscarded_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.IsDiscarded(), PreconditionError);
-}
-
-
-TEST(GlobalMemTest, Lock_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.Lock().Pointer(), PreconditionError);
-
-    const GlobalMem const_mem;
-    ASSERT_THROW(const_mem.Lock().Pointer(), PreconditionError);
-}
-
-
 TEST(GlobalMemTest, Lock_LockCount) {
 
     auto memory = zaf::GlobalMem::AllocMovable(10);
@@ -536,13 +506,6 @@ TEST(GlobalMemTest, Lock_LockCount) {
 
     flags = GlobalFlags(memory.Handle());
     ASSERT_EQ(flags & GMEM_LOCKCOUNT, 0);
-}
-
-
-TEST(GlobalMemTest, InterpretAsString_Precondition) {
-
-    GlobalMem mem;
-    ASSERT_THROW(mem.InterpretAsString(), PreconditionError);
 }
 
 
