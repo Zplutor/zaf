@@ -6,14 +6,8 @@
 
 namespace zaf {
 
-DataObject DataObject::FromPtr(COMPtr<IDataObject> ptr) {
-    ZAF_EXPECT(ptr);
-    return DataObject{ std::move(ptr) };
-}
-
-
-DataObject::DataObject(COMPtr<IDataObject> ptr) noexcept : ptr_(std::move(ptr)) {
-
+DataObject::DataObject(COMPtr<IDataObject> ptr) : ptr_(std::move(ptr)) {
+    ZAF_EXPECT(ptr_);
 }
 
 

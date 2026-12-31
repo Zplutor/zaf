@@ -25,7 +25,7 @@ void ImmutableDataObjectBuilder::AddText(std::wstring text) {
 DataObject ImmutableDataObjectBuilder::Build() {
 
     auto ptr = MakeCOMPtr<internal::ImmutableDataObject>(std::move(data_list_));
-    return DataObject::FromPtr(std::move(ptr));
+    return DataObject{ std::move(ptr) };
 }
 
 }

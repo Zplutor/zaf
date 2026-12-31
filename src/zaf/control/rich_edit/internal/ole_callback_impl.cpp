@@ -83,7 +83,7 @@ HRESULT OLECallbackImpl::QueryAcceptData(
         return E_NOTIMPL;
     }
 
-    auto data_object = DataObject::FromPtr(RetainCOMPtr(lpdataobj));
+    auto data_object = DataObject{ RetainCOMPtr(lpdataobj) };
 
     auto expected_format_type = static_cast<ClipboardFormat>(*lpcfFormat);
 

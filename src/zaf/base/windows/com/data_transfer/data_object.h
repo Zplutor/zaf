@@ -25,9 +25,31 @@ as clipboard and drag-and-drop.
 */
 class DataObject {
 public:
-    static DataObject FromPtr(COMPtr<IDataObject> ptr);
+    /**
+    Constructs an instance from the specified `IDataObject` COM pointer.
 
-public:
+    @param ptr
+        The `IDataObject` COM pointer. Its ownership will be transferred to the instance.
+
+    @pre
+        The `IDataObject` COM pointer is not null.
+
+    @throw zaf::PreconditionError
+    */
+    explicit DataObject(COMPtr<IDataObject> ptr);
+
+    DataObject(const DataObject&) noexcept = default;
+    DataObject& operator=(const DataObject&) noexcept = default;
+
+    DataObject(DataObject&&) noexcept = default;
+    DataObject& operator=(DataObject&&) noexcept = default;
+
+    /**
+    Gets the underlying `IDataObject` COM pointer without transferring its ownership.
+
+    @return
+        The underlying `IDataObject` COM pointer.
+    */
     const COMPtr<IDataObject>& Ptr() const noexcept;
     
     /**
@@ -178,9 +200,6 @@ public:
         `zaf::ClipboardFormat::Text` format.
     */
     void SetText(std::wstring text);
-
-protected:
-    explicit DataObject(COMPtr<IDataObject> ptr) noexcept;
 
 private:
     COMPtr<IDataObject> ptr_;
