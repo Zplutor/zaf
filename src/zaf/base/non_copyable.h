@@ -7,14 +7,14 @@ An utility base class to indicate that a class is non copyable but movable.
 */
 class NonCopyable {
 public:
-    NonCopyable() = default;
+    NonCopyable() noexcept = default;
     ~NonCopyable() = default;
 
     NonCopyable(const NonCopyable&) = delete;
     NonCopyable& operator=(const NonCopyable&) = delete;
 
-    NonCopyable(NonCopyable&&) = default;
-    NonCopyable& operator=(NonCopyable&&) = default;
+    NonCopyable(NonCopyable&&) noexcept = default;
+    NonCopyable& operator=(NonCopyable&&) noexcept = default;
 };
 
 
@@ -23,7 +23,7 @@ An utility base class to indicate that a class is non copyable and non movable.
 */
 class NonCopyableNonMovable {
 public:
-    NonCopyableNonMovable() = default;
+    NonCopyableNonMovable() noexcept = default;
     ~NonCopyableNonMovable() = default;
 
     NonCopyableNonMovable(const NonCopyableNonMovable&) = delete;
