@@ -1,0 +1,11 @@
+/**
+@dir
+    Provides fundamental types, utilities, and system abstractions that extend the C++ standard 
+    library and encapsulate platform-specific APIs.
+
+@details
+    This is a low-level module that depends only on the C++ standard library and operating system
+    APIs. It does not depend on any third-party libraries or other ZAF modules.
+
+    This module is designed to be reusable independently of ZAF in other projects.
+*/
